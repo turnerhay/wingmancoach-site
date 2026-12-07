@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wingman Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, sure, a little cinematic; plain words, short sentences.
+   IDEA: the app's own hangar at dusk: gunmetal, glass, one magenta course line.
+   PICTURE: the clay figure under a spotlight with the live rest timer floating over it; the living W.
+   COLOUR and TYPE: Hangar greys, avionics magenta only for actions and live things; Geist words, Doto big numbers.
+   LAYOUT: HangarSlot rhythm: nav, hero, ticker, four jobs, the app, the logo, the list, privacy, questions, close. */
+:root{color-scheme:dark;--night:#13181D;--hull:#1B2127;--rivet:#2C343C;--seam:rgba(255,255,255,.08);
+--tx:#ECEFF2;--mist:#8D98A2;--dim:#5E6872;--mag:#C21CA8;--mag-hi:#E04BC6;--mag-soft:rgba(194,28,168,.16);
+--food:#E5A440;--water:#3FC6DC;--done:#4FD27E;
+--glass:rgba(30,36,43,.5);--r:22px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--night);color:var(--tx);font:400 16px/1.55 Geist,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.num{font-family:Doto,monospace;font-weight:800;letter-spacing:.02em}
+.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--seam);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 8px 0 22px;border-radius:999px;font:500 15px Geist,sans-serif;text-decoration:none;border:0;cursor:pointer;color:var(--tx)}
+.pill .go{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16)}
+.pill.solid{background:var(--mag);box-shadow:0 10px 30px -8px rgba(194,28,168,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.pill.solid:hover{background:#cf25b4}
+.pill.ghost{padding:0 22px;background:rgba(255,255,255,.06);border:1px solid var(--seam)}
+.pill.ghost:hover{background:rgba(255,255,255,.1)}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--mag-hi);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,56px);line-height:1.04;letter-spacing:-.03em}
+h2 span,h1 span{color:rgba(236,239,242,.5)}
+.lede{color:var(--mist);font-size:17px;max-width:560px;margin:18px 0 0}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mist);margin-bottom:18px}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--mag-hi);box-shadow:0 0 0 4px var(--mag-soft)}
+section{padding:clamp(72px,10vw,128px) 0}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(19,24,29,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.lined{border-color:var(--seam)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;letter-spacing:-.01em}
+.brand .m{width:30px;height:30px}
+.brand b{font-weight:300;color:var(--mist)}
+.links{display:flex;gap:26px;margin:0 auto;font-size:14.5px;color:var(--mist)}
+.links a{text-decoration:none}.links a:hover{color:var(--tx)}
+.snd{min-height:40px;padding:0 14px;gap:8px;font-size:13.5px;background:rgba(255,255,255,.06);border:1px solid var(--seam)}
+.snd svg{width:16px;height:16px}
+.snd[aria-pressed=true]{background:var(--mag-soft);border-color:rgba(224,75,198,.45)}
+@media(max-width:860px){.links{display:none}.snd{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;padding:clamp(40px,6vw,72px) 0 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 40%,rgba(194,28,168,.13),transparent 60%),radial-gradient(40% 50% at 70% 30%,rgba(255,255,255,.06),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center;position:relative}
+h1{font-size:clamp(44px,5.8vw,82px);line-height:.98;letter-spacing:-.045em;font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.stage{position:relative;height:clamp(520px,64vw,720px)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s}.stage.live canvas{opacity:1}.stage.nogl img{opacity:1}
+.stage img{opacity:0;transition:opacity 1s;position:absolute;left:50%;bottom:0;height:100%;transform:translateX(-50%);--m1:radial-gradient(58% 64% at 50% 46%,#000 58%,transparent 100%);--m2:linear-gradient(180deg,transparent 0,#000 12%,#000 82%,transparent 100%);-webkit-mask-image:var(--m1),var(--m2);mask-image:var(--m1),var(--m2);-webkit-mask-composite:source-in;mask-composite:intersect;filter:contrast(1.06) brightness(.95)}
+.floor{position:absolute;left:10%;right:10%;bottom:6%;height:60px;background:radial-gradient(50% 50% at 50% 50%,rgba(194,28,168,.28),transparent 70%);filter:blur(10px)}
+.rest{position:absolute;left:0;bottom:14%;display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border-radius:999px;width:min(360px,100%)}
+.ring{width:58px;height:58px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--mist)}
+.rest .num{font-size:46px;line-height:1}
+.rest small{display:block;color:var(--mist);font-size:12.5px;margin-top:4px}
+.rest.go .num{color:var(--done)}
+.chip{position:absolute;right:2%;top:16%;padding:12px 16px;border-radius:18px;font-size:13px;line-height:1.35;min-width:178px;transition:opacity .4s}.chip.fade{opacity:0}.chip .mus{display:block;color:var(--mist);font-size:12px;margin-top:6px}
+.chip .num{font-size:26px;display:block;margin:2px 0}
+.tag{white-space:nowrap;display:inline-block;height:20px;line-height:20px;padding:0 9px;border-radius:999px;font-size:11px;background:var(--mag-soft);color:#F1A6E3}
+.tag.ok{background:rgba(79,210,126,.14);color:#8BE5AA}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stage{height:500px;margin-top:8px}.chip{right:0;min-width:0;padding:10px 12px}.stage canvas{transform:translateX(-24%)}.stage img{left:26%}}
+
+/* ticker */
+.ticker{border-block:1px solid var(--seam);overflow:hidden;padding:18px 0;background:var(--hull)}
+.ticker div{display:flex;gap:40px;width:max-content;animation:tick 48s linear infinite;color:var(--mist);font-size:15px;white-space:nowrap}
+.ticker span::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--mag);margin-left:40px;vertical-align:middle}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* four jobs */
+.head{text-align:center;max-width:720px;margin:0 auto 56px}.head .lede{margin-inline:auto}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--hull);border:1px solid rgba(255,255,255,.05);border-radius:26px;padding:16px 16px 24px;display:flex;flex-direction:column}
+.card .vig{background:var(--night);border:1px solid rgba(255,255,255,.05);border-radius:18px;padding:14px;height:244px;margin-bottom:22px;overflow:hidden;position:relative}
+.card .vig.shot{padding:0;height:auto;aspect-ratio:1/0.9}.card .vig.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
+.card h3{font-size:19px;letter-spacing:-.01em;padding:0 6px}
+.card p{margin:8px 0 0;padding:0 6px;color:var(--mist);font-size:15px}
+.card .lab{padding:0 6px;color:var(--dim);font-size:13px;margin-bottom:6px}
+@media(max-width:1020px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}}
+.set{white-space:nowrap;gap:8px;display:flex;align-items:center;justify-content:space-between;height:44px;border-bottom:1px solid var(--seam);font-size:12px;color:var(--mist);padding:0 6px}
+.set .num{font-size:22px;color:var(--tx)}
+.set.on{border:1px solid var(--mag);border-radius:999px;background:rgba(194,28,168,.08);box-shadow:0 0 22px -6px rgba(194,28,168,.5);height:48px;margin:6px 0;padding:0 8px 0 12px}
+.card .set{height:40px}.card .set.on{height:44px}.card .tag{font-size:10.5px;padding:0 7px}.card .stop{height:41px}
+.vt{font-size:12.5px;color:var(--mist);margin-bottom:8px}
+.mac{display:grid;grid-template-columns:62px 1fr 42px;align-items:center;gap:8px;font-size:12px;color:var(--mist);margin-top:9px}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}.bar i{display:block;height:100%;background:var(--food);border-radius:9px}
+.line{position:relative;padding-left:58px}
+.line::before{content:"";position:absolute;left:46px;top:8px;bottom:8px;width:1.5px;background:var(--rivet)}
+.line .mg{position:absolute;left:46px;width:1.5px;background:var(--mag);top:118px;height:52px}
+.stop{position:relative;height:44px;display:flex;flex-direction:column;justify-content:center;font-size:13px}
+.stop em{position:absolute;left:-58px;width:36px;text-align:right;font-style:normal;font-size:11.5px;color:var(--dim)}
+.stop small{color:var(--dim);font-size:11.5px}
+.stop b{position:absolute;left:-17px;width:10px;height:10px;font-weight:400;background:var(--night);border:1.5px solid var(--mist);border-radius:50%}
+.stop b.sq{border-radius:2px}.stop b.am{border-color:var(--food)}
+.stop b.di{border-color:var(--mag-hi);background:var(--mag);transform:rotate(45deg);border-radius:2px}
+.stop.focus{background:rgba(255,255,255,.04);border-radius:12px;padding-left:10px;margin-left:-4px}
+.stop.focus b{left:-13px}.stop.focus em{left:-54px}
+
+/* app */
+.app .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(30px,6vw,90px);align-items:center}
+.tabs{margin-top:36px;display:grid;gap:8px}
+.tabs button{all:unset;cursor:pointer;display:block;padding:18px 22px;border-radius:20px;border:1px solid transparent;color:var(--mist)}
+.tabs button b{display:block;font-weight:500;font-size:19px;color:var(--tx);letter-spacing:-.01em}
+.tabs button p{margin:6px 0 0;font-size:15px;max-height:0;overflow:hidden;transition:max-height .4s}
+.tabs button[aria-selected=true]{background:var(--hull);border-color:rgba(255,255,255,.06)}
+.tabs button[aria-selected=true] p{max-height:120px}
+.tabs button:focus-visible{outline:2px solid var(--mag-hi)}
+.phone{width:min(360px,100%);aspect-ratio:1206/2622;margin:0 auto;border-radius:52px;padding:11px;background:linear-gradient(160deg,#3a4149,#171b20);box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06),0 0 90px -30px rgba(194,28,168,.35)}
+.scr{position:relative;height:100%;border-radius:42px;overflow:hidden;background:var(--night)}
+.scr .v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s;pointer-events:none}
+.scr .v.on{opacity:1;transform:none}
+.isl{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000;z-index:3}
+.sb{position:absolute;top:15px;left:32px;right:30px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;z-index:2}
+.sky{position:absolute;inset:0 0 auto;height:230px;background:linear-gradient(180deg,#2a2440,#4a3350 45%,#13181D)}
+.sky svg{position:absolute;bottom:0;width:100%;height:120px}
+.v .t{font-size:13px;color:var(--mist);position:relative}
+.v h4{margin:2px 0 14px;font-weight:300;font-size:27px;letter-spacing:-.02em;position:relative}
+.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;margin-bottom:14px}
+.gl div{padding:10px;border-radius:16px;font-size:11px;color:var(--mist)}
+.gl .num{display:block;font-size:24px;color:var(--tx);line-height:1.1}
+.tb{position:absolute;left:14px;right:14px;bottom:16px;height:58px;border-radius:999px;display:flex;justify-content:space-around;align-items:center;font-size:10px;color:var(--mist)}
+.tb span{display:grid;justify-items:center;gap:3px}.tb span::before{content:"";width:18px;height:18px;border-radius:6px;border:1.6px solid currentColor}
+.tb .a{color:var(--mag-hi)}
+.food-pic{height:170px;border-radius:22px;background:radial-gradient(circle at 50% 55%,#e9dcc6 0 32%,#8a6a45 33% 36%,#2a2f35 37%);position:relative;overflow:hidden}
+.food-pic::before{content:"";position:absolute;inset:26% 30% 22% 30%;border-radius:50%;background:radial-gradient(circle at 35% 40%,#d38f4a 0 18%,transparent 19%),radial-gradient(circle at 62% 38%,#7fae5a 0 15%,transparent 16%),radial-gradient(circle at 55% 66%,#f3efe6 0 22%,transparent 23%),radial-gradient(circle at 30% 68%,#c45b3e 0 12%,transparent 13%)}
+.food-pic i{position:absolute;left:0;right:0;height:2px;background:var(--mag-hi);box-shadow:0 0 16px 4px rgba(224,75,198,.6);animation:scan 2.4s ease-in-out infinite alternate}
+@keyframes scan{from{top:8%}to{top:92%}}
+.mbtn{margin-top:16px;height:48px;border-radius:999px;background:var(--mag);display:grid;place-items:center;font-weight:500;font-size:15px}
+@media(max-width:860px){.app .wrap{grid-template-columns:1fr}}
+
+/* logo */
+
+.markbox{aspect-ratio:1;max-width:520px;width:100%;margin:0 auto;display:grid;place-items:center;border-radius:40px;background:radial-gradient(circle at 50% 45%,rgba(194,28,168,.16),transparent 65%),var(--hull);border:1px solid rgba(255,255,255,.05);position:relative}
+.markbox .bm{width:62%}
+@media(max-width:860px){.logo .wrap{grid-template-columns:1fr}}
+
+/* body band */
+.bodyb{background:var(--hull);border-block:1px solid var(--seam);padding:0;overflow:hidden}
+.bodyb .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px}
+.torso{position:relative;height:clamp(380px,46vw,560px)}
+.torso img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:radial-gradient(56% 58% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(56% 58% at 50% 50%,#000 45%,transparent 100%)}
+.torso .glow{position:absolute;inset:0;background:radial-gradient(22% 14% at 36% 32%,rgba(208,42,182,.85),transparent 70%),radial-gradient(22% 14% at 64% 32%,rgba(208,42,182,.85),transparent 70%);mix-blend-mode:color;animation:breathe 2.6s ease-in-out infinite;-webkit-mask-image:radial-gradient(56% 58% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(56% 58% at 50% 50%,#000 45%,transparent 100%)}
+@keyframes breathe{50%{opacity:.45}}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:14px;color:var(--mist)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0}
+@media(max-width:760px){.bodyb .wrap{grid-template-columns:1fr}.bodyb .txt{padding:56px 0 0}}
+
+/* gallery */
+.galhead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px}
+.galbtn{display:flex;gap:8px}.galbtn .pill{width:48px;padding:0;justify-content:center}
+.strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;--pad:calc(max(0px,(100vw - 1200px)/2) + max(5vw,18px));padding:0 var(--pad) 10px;scroll-padding-inline:var(--pad);scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:none;width:clamp(210px,22vw,260px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:1206/2622;object-fit:cover;border-radius:32px;display:block;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.strip figcaption{font-size:14px;color:var(--mist);margin-top:12px;padding-right:10px}
+/* list */
+.list{max-width:920px;margin:0 auto}
+details{border-top:1px solid var(--seam)}
+details:last-child{border-bottom:1px solid var(--seam)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:16px;align-items:center;padding:26px 4px}
+summary::-webkit-details-marker{display:none}
+summary b{font-weight:500;font-size:clamp(21px,2.4vw,26px);letter-spacing:-.02em;display:block}
+summary small{display:block;color:var(--mist);font-size:15px;margin-top:4px}
+summary .pm{width:40px;height:40px;border-radius:50%;border:1px solid var(--seam);display:grid;place-items:center;transition:transform .3s,background .3s}
+details[open] .pm{transform:rotate(45deg);background:var(--mag);border-color:var(--mag)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;padding:4px 4px 34px}
+.items div b{font-weight:500;display:block}
+.items div{color:var(--mist);font-size:15px}
+@media(max-width:620px){.items{grid-template-columns:1fr}}
+
+/* privacy */
+.priv{text-align:center}
+.priv .big{font-size:clamp(38px,6vw,76px);line-height:1;letter-spacing:-.04em;font-weight:500;max-width:900px;margin:0 auto}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px;text-align:left}
+.facts div{padding:24px;border-radius:22px;background:var(--hull);border:1px solid rgba(255,255,255,.05);color:var(--mist);font-size:15px}
+.facts b{display:block;color:var(--tx);font-weight:500;font-size:17px;margin-bottom:6px}
+@media(max-width:760px){.facts{grid-template-columns:1fr}}
+
+/* faq + close */
+.faq summary b{font-size:19px}
+.faq p{margin:0;padding:0 4px 26px;color:var(--mist);max-width:680px}
+.close{text-align:center;padding-bottom:40px;background:radial-gradient(50% 60% at 50% 30%,rgba(194,28,168,.14),transparent 70%)}
+.close .cm{width:160px;height:160px;margin:0 auto 34px}
+.close h2{font-size:clamp(40px,6vw,72px)}
+footer{border-top:1px solid var(--seam);margin-top:90px;padding:28px 0;color:var(--dim);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* coming soon banner */
+.soon{background:linear-gradient(90deg,rgba(194,28,168,.22),rgba(194,28,168,.1));border-bottom:1px solid rgba(224,75,198,.3);font-size:14px;color:var(--tx)}
+.soon .wrap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px;text-align:center;padding-top:8px;padding-bottom:8px}
+.soon i{width:7px;height:7px;flex:none;border-radius:50%;background:var(--mag-hi);box-shadow:0 0 0 4px var(--mag-soft)}
+.soon span{color:var(--mist)}
+footer nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;display:flex;gap:18px}
+footer a{text-decoration:none}footer a:hover{color:var(--tx)}
+</style>
+</head>
+<body>
+
+<div class="soon" role="note"><div class="wrap"><i></i><b>Coming soon.</b> <span>Wingman Coach is being built now for iPhone.</span></div></div>
+
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top"><span class="m" id="navMark"></span>Wingman <b>Coach</b></a>
+  <div class="links"><a href="#jobs">What it does</a><a href="#app">The app</a><a href="#logo">The W</a><a href="#list">Everything</a><a href="#faq">Questions</a></div>
+  <button class="pill snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h3l5-4v14l-5-4H4z"/><path id="sndW" d="M16 9l5 6M21 9l-5 6"/></svg><span>Sound off</span></button>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="kicker"><i></i>Coming soon to iPhone</div>
+    <h1>Your day, planned.<br><span>Your training, coached.</span></h1>
+    <p class="lede">Wingman plans your workouts, your meals and the rest of your day around how you slept and how you feel. One calm app in place of four.</p>
+    <div class="cta">
+      <a class="pill solid" href="#app">See the app <span class="go">→</span></a>
+      <button class="pill ghost" id="tryRest">Hear the rest timer</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="floor"></div>
+    <img src="assets/fig.webp" alt="Wingman's sculpted training figure" width="390" height="737">
+    <canvas id="fig3d" aria-hidden="true"></canvas>
+    <div class="chip glass" id="chip"><span style="color:var(--mist)" id="chEx">Bench press, set 3</span><span class="num" id="chW">190 lb</span><span class="tag">+5 lb, Wingman</span><span class="mus" id="chM">Chest, shoulders, triceps</span></div>
+    <div class="rest glass" id="heroRest">
+      <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3.2"/><circle id="ringArc" cx="20" cy="20" r="16" fill="none" stroke="#C21CA8" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="0"/></svg><span id="ringLab">Rest</span></div>
+      <div><div class="num" id="restNum">1:30</div><small id="restNext">Next: set 3, 190 lb × 8</small></div>
+    </div>
+  </div>
+</div></header>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section id="jobs"><div class="wrap">
+  <div class="head rv"><h2>Four jobs.<br><span>One calm coach.</span></h2><p class="lede">The parts of getting fit that usually take four apps and a notebook, in one place that knows about all of them.</p></div>
+  <div class="grid4">
+    <article class="card rv">
+      <div class="vig shot"><img src="assets/app/c-train.webp" alt="A logged deadlift set and the rest timer from the app" loading="lazy"></div>
+      <div class="lab">Train</div><h3>Weights that make sense</h3><p>Every set is suggested from your last lift, your goal and how rested you are. Tap Done and the rest timer starts. What you type always wins.</p>
+    </article>
+    <article class="card rv">
+      <div class="vig shot"><img src="assets/app/c-eat.webp" alt="The week plan in Eat, with calories and protein on target" loading="lazy"></div>
+      <div class="lab">Eat</div><h3>Meals that hit your numbers</h3><p>Snap a plate or a label, or just say what you ate. Plan the week and Wingman fills it to your calories and protein.</p>
+    </article>
+    <article class="card rv">
+      <div class="vig shot"><img src="assets/app/c-recover.webp" alt="The 3D figure on a bench press, with muscle recovery bars" loading="lazy"></div>
+      <div class="lab">Recover</div><h3>Rest when it counts</h3><p>The figure lights what you worked, and each muscle shows how recovered it is. Sore spots stay out of tomorrow.</p>
+    </article>
+    <article class="card rv">
+      <div class="vig shot"><img src="assets/app/c-plan.webp" alt="The week strip on Plan, with workouts, runs and reminders" loading="lazy"></div>
+      <div class="lab">Plan</div><h3>Your week at a glance</h3><p>Workouts, runs, reminders and more on one strip, with Wingman fitting training around the rest of your life.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="app" id="app" style="padding-top:0"><div class="wrap">
+  <div class="rv">
+    <h2>The real app.<br><span>Only what's next.</span></h2>
+    <p class="lede">Five tabs: Today, Train, Eat, Body and Plan. Big numbers you can read mid-set, and nothing you have to dig for. These are real screens.</p>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-selected="true" data-v="0"><b>Today</b><p>Your day from the top: start the workout, log food, water and weight, then the morning briefing.</p></button>
+      <button role="tab" aria-selected="false" data-v="1"><b>Train</b><p>Today's workout with the muscles it hits, a length that fits your time, and supersets built in.</p></button>
+      <button role="tab" aria-selected="false" data-v="2"><b>A set</b><p>The suggested weight, the plates for each side, and the rest timer counting down in big numbers.</p></button>
+      <button role="tab" aria-selected="false" data-v="3"><b>Eat</b><p>The week of meals, filled to your calories and protein with one tap.</p></button>
+      <button role="tab" aria-selected="false" data-v="4"><b>Body</b><p>The figure shows each exercise and how recovered every muscle is.</p></button>
+      <button role="tab" aria-selected="false" data-v="5"><b>Plan</b><p>Your week of workouts, runs and reminders, and a weekly look back with three changes for next week.</p></button>
+    </div>
+  </div>
+  <div class="phone rv"><div class="scr">
+    <div class="isl"></div>
+    <img class="v on" src="assets/app/today.webp" alt="Wingman Today screen" >
+    <img class="v" src="assets/app/train-today.webp" alt="Wingman Train screen" loading="lazy" >
+    <img class="v" src="assets/app/workout-rest.webp" alt="Wingman A set screen" loading="lazy" >
+    <img class="v" src="assets/app/eat-week.webp" alt="Wingman Eat screen" loading="lazy" >
+    <img class="v" src="assets/app/figure.webp" alt="Wingman Body screen" loading="lazy" >
+    <img class="v" src="assets/app/plan.webp" alt="Wingman Plan screen" loading="lazy" >
+  </div></div>
+</div></section>
+
+<section class="bodyb"><div class="wrap">
+  <div class="torso"><img src="assets/torso.webp" alt="The figure's chest lit magenta after a push day" loading="lazy"><div class="glow"></div></div>
+  <div class="txt rv" style="padding-block:40px">
+    <h2>See what you worked.<br><span>Watch it recover.</span></h2>
+    <p class="lede">After every workout the figure lights up the muscles you hit, then lets them fade as they recover. Wingman uses the same picture to choose what you train next.</p>
+    <div class="legend"><span><i style="background:var(--mag)"></i>Worked today</span><span><i style="background:#7a4f73"></i>Recovering</span><span><i style="background:#cfd3d8"></i>Ready</span></div>
+  </div>
+</div></section>
+
+<section class="logo" id="logo"><div class="wrap">
+  <div class="markbox rv" aria-label="The Wingman logo playing its animations"><div class="bm" id="bigMark"></div></div>
+</div></section>
+
+<section class="gal" id="more" style="padding-top:0"><div class="wrap">
+  <div class="galhead rv"><h2>And plenty more.</h2><div class="galbtn"><button class="pill ghost" id="gPrev" aria-label="Previous screens">←</button><button class="pill ghost" id="gNext" aria-label="Next screens">→</button></div></div>
+</div>
+<div class="strip" id="strip" tabindex="0" aria-label="More app screens">
+  <figure><img src="assets/app/swim.webp" alt="A swim from Apple Watch: lengths, strokes and pace" loading="lazy"><figcaption>A swim from Apple Watch: lengths, strokes and pace</figcaption></figure>
+  <figure><img src="assets/app/habit-streak.webp" alt="A habit streak with its month" loading="lazy"><figcaption>A habit streak with its month</figcaption></figure>
+  <figure><img src="assets/app/stamps-earned.webp" alt="Stamps earned in the logbook" loading="lazy"><figcaption>Stamps earned in the logbook</figcaption></figure>
+  <figure><img src="assets/app/stamps-secret.webp" alt="Secret stamps, found by surprise" loading="lazy"><figcaption>Secret stamps, found by surprise</figcaption></figure>
+  <figure><img src="assets/app/stamps.webp" alt="Levels: every hour you train counts" loading="lazy"><figcaption>Levels: every hour you train counts</figcaption></figure>
+  <figure><img src="assets/app/body-findings.webp" alt="What lines up with your best workouts" loading="lazy"><figcaption>What lines up with your best workouts</figcaption></figure>
+  <figure><img src="assets/app/habits.webp" alt="Habits that tick themselves" loading="lazy"><figcaption>Habits that tick themselves</figcaption></figure>
+  <figure><img src="assets/app/train-program.webp" alt="A program that moves when life does" loading="lazy"><figcaption>A program that moves when life does</figcaption></figure>
+  <figure><img src="assets/app/recipe.webp" alt="Recipes with the numbers done" loading="lazy"><figcaption>Recipes with the numbers done</figcaption></figure>
+</div></section>
+
+<section id="list"><div class="wrap">
+  <div class="head rv"><h2>The long list.</h2><p class="lede">Everything it does, in five parts. Switch off any part you don't want, and the app forgets it's there.</p></div>
+  <div class="list" id="groups"></div>
+</div></section>
+
+<section class="priv" style="background:var(--hull);border-block:1px solid var(--seam)"><div class="wrap rv">
+  <p class="big">Your health data stays on your phone.<br><span style="color:rgba(236,239,242,.5)">And in your own iCloud.</span></p>
+  <div class="facts">
+    <div><b>Private by default</b>No ads, and nothing sold. Your workouts and meals sync through your private iCloud.</div>
+    <div><b>Free when it's simple</b>Everyday questions run on your iPhone's own AI. Bigger jobs, like scanning a food photo, use AI credits.</div>
+    <div><b>Only what's needed leaves</b>When a photo is scanned, just that photo goes out, for that one scan.</div>
+  </div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+  <div class="head rv"><h2>Questions.</h2></div>
+  <div class="list" id="faqs"></div>
+</div></section>
+
+<section class="close"><div class="wrap rv">
+  <div class="cm" id="closeMark"></div>
+  <h2>Ready when you are.</h2>
+  <p class="lede" style="margin-inline:auto">Wingman Coach is coming soon to iPhone.</p>
+  <div class="cta" style="justify-content:center"><a class="pill solid" href="#top">Back to the top <span class="go">↑</span></a></div>
+</div>
+<footer><div class="wrap"><span>© 2026 Wingman Coach</span><nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/data-deletion">Deleting your data</a><a href="mailto:support@wingmancoach.net">support@wingmancoach.net</a></nav><span>Screens show sample data.</span></div></footer>
+</section>
+
+<script src="wingman-mark.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// sound: off until the visitor turns it on
+const S={};['rest_done','rest_warning','set_start','stamp','workout_done'].forEach(n=>{S[n]=new Audio('assets/'+n+'.mp3');S[n].preload='auto'});
+let soundOn=false;
+const play=n=>{if(!soundOn||!S[n])return;try{S[n].currentTime=0;S[n].play().catch(()=>{})}catch(e){}};
+const setSound=v=>{soundOn=v;const b=$('#snd');b.setAttribute('aria-pressed',v);b.querySelector('span').textContent=v?'Sound on':'Sound off';
+  $('#sndW').setAttribute('d',v?'M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12':'M16 9l5 6M21 9l-5 6');};
+$('#snd').addEventListener('click',()=>{setSound(!soundOn);if(soundOn)play('set_start')});
+
+// marks
+const M=window.WingmanMark;
+const nav=M&&M.mount($('#navMark'),{small:true,size:30});
+const big=M&&M.mount($('#bigMark'),{});
+const close=M&&M.mount($('#closeMark'),{icon:true,size:160});
+if(nav)nav.play('boot',{hold:.2});
+
+// hero rest timer
+const arc=$('#ringArc'),num=$('#restNum'),hr=$('#heroRest');
+let restT=null,left=90,total=90;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const drawRest=()=>{num.textContent=left>0?fmt(left):'Go';arc.style.strokeDashoffset=(100.5*(1-left/total)).toFixed(1);};
+function runRest(sec,cue){clearInterval(restT);total=left=sec;hr.classList.remove('go');arc.setAttribute('stroke','#C21CA8');$('#ringLab').textContent='Rest';drawRest();
+  restT=setInterval(()=>{left--;if(cue&&left===3)play('rest_warning');
+    if(left<=0){clearInterval(restT);hr.classList.add('go');arc.setAttribute('stroke','#4FD27E');$('#ringLab').textContent='Go';drawRest();if(cue)play('rest_done');
+      setTimeout(()=>runRest(90,false),2600);return}drawRest()},1000)}
+if(!RM)runRest(90,false);
+$('#tryRest').addEventListener('click',()=>{if(!soundOn)setSound(true);runRest(6,true)});
+
+// hero figure: the app's 3D athlete turning, with each exercise's muscles lit in turn
+{
+const cv=$('#fig3d'),stage=cv.parentElement;
+const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false});
+// muscles: 1 traps 2 shoulders 3 chest 4 biceps 5 triceps 6 forearms 7 abs 8 obliques 9 back 10 lower back 11 glutes 12 quads 13 hamstrings 14 calves
+const EX=[
+ ['Bench press, set 3','190 lb','Chest, shoulders, triceps',{3:1,2:.5,5:.5}],
+ ['Barbell row, set 2','155 lb','Back, biceps, rear shoulders',{9:1,1:.6,4:.5,10:.35,6:.3}],
+ ['Back squat, set 4','245 lb','Quads, glutes, hamstrings',{12:1,11:.7,13:.4,10:.3}],
+ ['Romanian deadlift, set 1','205 lb','Hamstrings, glutes, lower back',{13:1,11:.8,10:.6}],
+ ['Dumbbell curl, set 2','35 lb','Biceps, forearms',{4:1,6:.55}],
+ ['Overhead press, set 3','95 lb','Shoulders, triceps, traps',{2:1,5:.5,1:.5}],
+ ['Cable crunch, set 1','70 lb','Abs, obliques',{7:1,8:.6}],
+ ['Standing calf raise, set 2','180 lb','Calves',{14:1}]];
+const ext=gl&&gl.getExtension('OES_element_index_uint');
+if(gl&&ext){new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='assets/athlete-figure.js';sc.onload=()=>{const t=atob(window.WM_FIGURE),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);ok(u.buffer)};sc.onerror=no;document.body.appendChild(sc)}).then(buf=>{
+  const dv=new DataView(buf),nv=dv.getUint32(4,true),nf=dv.getUint32(8,true);
+  const lo=[0,1,2].map(i=>dv.getFloat32(12+i*4,true)),hi=[0,1,2].map(i=>dv.getFloat32(24+i*4,true));
+  const q=new Uint16Array(buf,36,nv*3),mu=new Uint8Array(buf,36+nv*6,nv*4),fo=36+nv*10;
+  const F=nv>65535?new Uint32Array(buf.slice(fo,fo+nf*12)):new Uint16Array(buf.slice(fo,fo+nf*6));
+  const P=new Float32Array(nv*3),N=new Float32Array(nv*3);
+  for(let i=0;i<nv*3;i++){const k=i%3;P[i]=lo[k]+q[i]/65535*(hi[k]-lo[k]);}
+  for(let i=0;i<nv;i++)P[i*3+1]-=.9;
+  for(let f=0;f<nf*3;f+=3){const a=F[f]*3,b=F[f+1]*3,c=F[f+2]*3;
+    const ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],wx=P[c]-P[a],wy=P[c+1]-P[a+1],wz=P[c+2]-P[a+2];
+    const nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;for(const v of[a,b,c]){N[v]+=nx;N[v+1]+=ny;N[v+2]+=nz;}}
+  const M=new Float32Array(nv*4);for(let i=0;i<nv*4;i++)M[i]=mu[i];
+  const vs=`attribute vec3 p,n;attribute vec4 m;uniform mat4 mvp;uniform float c,s;uniform float hot[15];varying vec3 vn;varying float vh;
+  void main(){vec3 q=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);vn=normalize(vec3(c*n.x+s*n.z,n.y,-s*n.x+c*n.z));
+   vh=hot[int(m.x+.5)]*m.y/255.+hot[int(m.z+.5)]*m.w/255.;gl_Position=mvp*vec4(q,1.);}`;
+  const fs=`precision mediump float;varying vec3 vn;varying float vh;uniform float pulse;
+  void main(){vec3 n=normalize(vn);vec3 L=normalize(vec3(-.45,.6,.75)),L2=normalize(vec3(.8,.2,-.5));
+   float k=max(dot(n,L),0.),k2=max(dot(n,L2),0.),fr=pow(1.-max(n.z,0.),2.5);
+   vec3 body=vec3(.66,.68,.71)*(.2+.72*k+.08*n.y)+vec3(.55,.6,.68)*k2*.35;
+   float h=clamp(vh,0.,1.),w=smoothstep(.06,.4,h);
+   vec3 work=vec3(.6,.03,.46),help=vec3(.72,.42,.66),mc=mix(help,work,smoothstep(.45,.9,h));
+   vec3 lit=mc*(.22+.85*k)+mc*k2*.25+work*(.06+.12*pulse)*smoothstep(.5,1.,h);
+   vec3 col=mix(body,lit,w)+fr*mix(vec3(.38,.4,.45),vec3(.9,.25,.8),w)*.55;
+   gl_FragColor=vec4(col,1.);}`;
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const att=(name,data,size)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0)};
+  att('p',P,3);att('n',N,3);att('m',M,4);
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,F,gl.STATIC_DRAW);
+  const U=n=>gl.getUniformLocation(pr,n),uM=U('mvp'),uC=U('c'),uS=U('s'),uH=U('hot'),uP=U('pulse');
+  gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
+  let W=0,H=0;
+  const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=cv.width=Math.round(r.width*d);H=cv.height=Math.round(r.height*d);gl.viewport(0,0,W,H)};
+  const ro=new ResizeObserver(size);ro.observe(cv);size();
+  const mvp=a=>{const f=1/Math.tan(.25),nr=.5,fr=10,z=-4.4,A=(fr+nr)/(nr-fr),B=2*fr*nr/(nr-fr);
+    return new Float32Array([f/a,0,0,0, 0,f,0,0, 0,0,A,-1, 0,f*-.03,A*z+B,-z]);};
+  const cur=new Float32Array(15),chip=$('#chip');let shown=-1,t0=performance.now(),vis=true;
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(stage);
+  const PER=6; // seconds per exercise; half a turn each, switching side-on
+  const frame=now=>{requestAnimationFrame(frame);if(!vis||!W)return;
+    const t=(now-t0)/1000,yaw=RM?0:t/(PER*2)*Math.PI*2,gi=Math.floor((RM?t/4:(t+PER/2)/PER))%EX.length;
+    if(gi!==shown){shown=gi;chip.classList.add('fade');setTimeout(()=>{$('#chEx').textContent=EX[gi][0];$('#chW').textContent=EX[gi][1];$('#chM').textContent=EX[gi][2];chip.classList.remove('fade')},380)}
+    const tgt=EX[gi][3];for(let i=0;i<15;i++)cur[i]+=((tgt[i]||0)-cur[i])*.08;
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix4fv(uM,false,mvp(W/H));gl.uniform1f(uC,Math.cos(yaw));gl.uniform1f(uS,Math.sin(yaw));gl.uniform1fv(uH,cur);gl.uniform1f(uP,RM?.5:.5+.5*Math.sin(t*2.4));
+    gl.drawElements(gl.TRIANGLES,nf*3,nv>65535?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0);};
+  requestAnimationFrame(frame);stage.classList.add('live');
+}).catch(e=>{stage.classList.add('nogl');console.warn('figure',e)});}else stage.classList.add('nogl');
+}
+
+// ticker
+const T=['Workouts','Weight suggestions','Rest timer','Food photo scan','Water','Recovery','Morning briefing','Evening wind-down','Runs and walks','Swims','Habits','Stamps','Widgets','Siri','Programs','Recipes'];
+$('#tick').innerHTML=[...T,...T].map(t=>'<span>'+t+'</span>').join('');
+
+// app tabs
+const views=$$('.scr .v'),tabs=$$('#tabs button');
+function show(i){tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===i));views.forEach((v,j)=>v.classList.toggle('on',j===i));
+  }
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();const n=(i+d+tabs.length)%tabs.length;tabs[n].focus();show(n)}})});
+
+// logo: plays every animation in turn, on repeat
+const seq=[['boot',{hold:.6}],['rep',{reps:2}],['setDone',{}],['rest',{seconds:5}],['save',{}],['scan',{duration:2.4}],['trace',{duration:2.4}],['pulse',{bpm:96,duration:2.5}],['progress',{level:.6}],['celebrate',{}],['sleep',{}]];
+let si=0,started=false;
+const next=()=>{const [n,o]=seq[si++%seq.length];big.play(n,Object.assign({},o,{onDone:()=>setTimeout(next,450)}))};
+// gallery buttons
+{const st=$('#strip'),step=()=>st.querySelector('figure').offsetWidth+22;
+$('#gPrev').addEventListener('click',()=>st.scrollBy({left:-step()*2,behavior:RM?'auto':'smooth'}));
+$('#gNext').addEventListener('click',()=>st.scrollBy({left:step()*2,behavior:RM?'auto':'smooth'}));
+st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();st.scrollBy({left:step()})}if(e.key==='ArrowLeft'){e.preventDefault();st.scrollBy({left:-step()})}});}
+
+// long list and questions
+const G=[
+ ['Training','Programs, suggestions, rest and heart rate',[['Weights that adapt','Each set is suggested from your last lift, your goal and your recovery.'],['Swap anything','Press and hold an exercise to change it, remove it or pick one that fits the day.'],['No repeats','The same exercise never shows up twice in one workout.'],['Programs','Follow one as written, let it adapt, or let Wingman decide. Bring your own from a photo or a paste.'],['Live heart rate','From AirPods Pro or a chest strap, right next to your set.'],['Deloads','An easier week when your body asks for one, not only on a schedule.']]],
+ ['Food','Photos, labels, recipes and water',[['Three ways to log','Describe it, photograph the plate, or photograph the label.'],['Recipes and a meal plan','Plan the week, fill the gaps with one tap, and get a grocery list.'],['Water and supplements','Quick taps for glasses, and what is in your pre-workout.'],['Apple Health','Meals go to Apple Health, and food from other apps comes in.']]],
+ ['Body','The figure, recovery and progress',[['The figure','A sculpted 3D body that lights the muscles each exercise works.'],['Recovery by muscle','Sore spots you mark are kept out of tomorrow.'],['Weight and body fat','Trends from a smart scale through Apple Health.'],['Baselines','Your best lifts and how they have moved, in one place.']]],
+ ['Your day','Briefing, wind-down, calendar and habits',[['Morning briefing','The weather, your day and your workout before you get up.'],['Evening wind-down','Tomorrow at a glance, with reminders set in one tap.'],['Calendar and Reminders','Training fits around what is already on your day.'],['Habits','Reading, steps, water or anything else, with days off that do not break the run.'],['Ask your Wingman','Ask about your training or your week in plain words.']]],
+ ['Extras','Runs, swims, stamps and the Lock Screen',[['Runs, walks, hikes and rides','Big buttons while you move, then a glowing map of the route.'],['Swims','Pool lengths and strokes from your Apple Watch, or logged by hand.'],['Stamps','Lots of them. Some silly, some hard, many hidden.'],['Widgets and Live Activities','Your rest timer and your day on the Lock Screen.'],['Siri and Shortcuts','"Log a glass of water." "Start my workout."']]]];
+$('#groups').innerHTML=G.map((g,i)=>'<details'+(i===0?' open':'')+'><summary><span><b>'+g[0]+'</b><small>'+g[1]+'</small></span><span class="pm">+</span></summary><div class="items">'+g[2].map(x=>'<div><b>'+x[0]+'</b>'+x[1]+'</div>').join('')+'</div></details>').join('');
+const F=[
+ ['Do I need an Apple Watch?','No. Wingman reads Apple Health from whatever you already have, or nothing at all. A Watch app comes later.'],
+ ['Can I use it only for workouts?','Yes. Every part can be switched off: use it just to train, just to log food, or just to plan your day.'],
+ ['Will it push me too hard?','Every suggestion is checked before you see it, so weights, sets and reps always make sense, and sleep and soreness come first. Anything you type wins over a suggestion.'],
+ ['Can I bring my old workouts?','Yes. Import your history from another app\'s export file, and Wingman starts from where you left off.'],
+ ['What does the AI cost?','Simple questions run on your iPhone for free. Bigger jobs, like reading a food photo or importing a program, use AI credits. Prices come with the launch.'],
+ ['When can I get it?','It is being built now for iPhone. This page will say when it is ready.']];
+$('#faqs').innerHTML=F.map((f,i)=>'<details'+(i===0?' open':'')+'><summary><span><b>'+f[0]+'</b></span><span class="pm">+</span></summary><p>'+f[1]+'</p></details>').join('');
+
+// reveal on scroll, nav hairline, closing mark
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+  if(e.target.contains($('#closeMark'))&&close)close.play('boot',{hold:.3});
+  if(e.target.contains($('#bigMark'))&&big&&!started){started=true;if(!RM)next()}}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>$('#nav').classList.toggle('lined',scrollY>10),{passive:true});
+}
+</script>
+</body>
+</html>
