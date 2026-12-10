@@ -161,6 +161,22 @@ h1{font-size:clamp(44px,5.8vw,82px);line-height:.98;letter-spacing:-.045em;font-
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0}
 @media(max-width:760px){.bodyb .wrap{grid-template-columns:1fr}.bodyb .txt{padding:56px 0 0}}
 
+/* new: friends and reels */
+.duo{padding-block:110px 40px}
+.feat{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.feat+.feat{margin-top:120px}
+.feat.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.feat.flip .ftxt{order:2}
+.feat h2{margin:0;font-size:clamp(34px,3.6vw,48px)}
+.feat ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px;max-width:520px}
+.feat li{color:var(--mist);font-size:15.5px;padding-left:22px;position:relative}
+.feat li b{color:var(--tx);font-weight:500}
+.feat li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--mag)}
+.shots{display:flex;gap:18px;justify-content:center;align-items:flex-start}
+.shots figure{margin:0;flex:1 1 0;max-width:230px}
+.shots figure:nth-child(2){margin-top:44px}
+.shots img{width:100%;aspect-ratio:1206/2622;object-fit:cover;border-radius:30px;display:block;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 70px -40px rgba(194,28,168,.35)}
+.shots figcaption{font-size:13.5px;color:var(--mist);margin-top:12px}
+@media(max-width:900px){.feat,.feat.flip{grid-template-columns:1fr;gap:40px}.feat.flip .ftxt{order:0}.shots{overflow-x:auto;justify-content:flex-start;scroll-snap-type:x mandatory;padding-bottom:6px}.shots figure{flex:0 0 62%;scroll-snap-align:start}.shots figure:nth-child(2){margin-top:0}}
 /* gallery */
 .galhead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px}
 .galbtn{display:flex;gap:8px}.galbtn .pill{width:48px;padding:0;justify-content:center}
@@ -220,7 +236,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--tx)}
 
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#top"><span class="m" id="navMark"></span>Wingman <b>Coach</b></a>
-  <div class="links"><a href="#jobs">What it does</a><a href="#app">The app</a><a href="#logo">The W</a><a href="#list">Everything</a><a href="#faq">Questions</a></div>
+  <div class="links"><a href="#jobs">What it does</a><a href="#friends">Friends</a><a href="#reels">Reels</a><a href="#app">The app</a><a href="#logo">The W</a><a href="#list">Everything</a><a href="#faq">Questions</a></div>
   <button class="pill snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h3l5-4v14l-5-4H4z"/><path id="sndW" d="M16 9l5 6M21 9l-5 6"/></svg><span>Sound off</span></button>
 </div></nav>
 
@@ -267,6 +283,45 @@ footer a{text-decoration:none}footer a:hover{color:var(--tx)}
       <div class="vig shot"><img src="assets/app/c-plan.webp" alt="The week strip on Plan, with workouts, runs and reminders" loading="lazy"></div>
       <div class="lab">Plan</div><h3>Your week at a glance</h3><p>Workouts, runs, reminders and more on one strip, with Wingman fitting training around the rest of your life.</p>
     </article>
+  </div>
+</div></section>
+
+<section class="duo" id="friends"><div class="wrap">
+  <div class="feat">
+    <div class="ftxt rv">
+      <div class="kicker"><i></i>New: Friends</div>
+      <h2>Train with friends.<br><span>Even when you're apart.</span></h2>
+      <p class="lede">Share a finished workout with a tag for how it went. Your friends can do the same one, and you both hear about it when they finish.</p>
+      <ul>
+        <li><b>Do this workout.</b> The same lifts in the same order, with weights from your own history and anything your gym can't do swapped.</li>
+        <li><b>Done together.</b> When a friend finishes your workout, you both see a full-screen moment with your sets side by side.</li>
+        <li><b>A weekly board.</b> Effort points from workouts you share, with your friends or with everyone.</li>
+        <li><b>Private to start.</b> Only people you accept see your workouts, points and streak. Never your health data.</li>
+      </ul>
+    </div>
+    <div class="shots rv">
+      <figure><img src="assets/app/friends-shared.webp" alt="A friend's shared leg day with a Do this workout button" loading="lazy"><figcaption>A friend's workout, ready to do</figcaption></figure>
+      <figure><img src="assets/app/friends-finish.webp" alt="Workout done together: your sets, pounds moved and minutes beside your friend's" loading="lazy"><figcaption>Done together</figcaption></figure>
+      <figure><img src="assets/app/friends-board.webp" alt="This week's friends board with effort points" loading="lazy"><figcaption>This week's board</figcaption></figure>
+    </div>
+  </div>
+  <div class="feat flip" id="reels">
+    <div class="ftxt rv">
+      <div class="kicker"><i></i>New: Instagram reels</div>
+      <h2>Saw it on Instagram?<br><span>Save it to Wingman.</span></h2>
+      <p class="lede">Share a reel to Wingman and choose Recipe or Workout. The recipe or workout in the caption becomes something you can use.</p>
+      <ul>
+        <li><b>Recipes with the numbers done.</b> Ingredients, steps, calories and protein, ready to log or add to your week.</li>
+        <li><b>Workouts and circuits.</b> Saved as workouts you can start, or a circuit with its rounds.</li>
+        <li><b>The reel stays with it.</b> Show the reel right on the recipe, or open it in Instagram.</li>
+        <li><b>Undo in one tap.</b> A short note says what was saved, with Open and Undo.</li>
+      </ul>
+    </div>
+    <div class="shots rv">
+      <figure><img src="assets/app/reel-saved.webp" alt="A Saved from Instagram note on Today with Open and Undo" loading="lazy"><figcaption>Saved from Instagram</figcaption></figure>
+      <figure><img src="assets/app/reel-recipe.webp" alt="High protein pancakes saved from a reel, 310 kcal and 28 g protein a serving" loading="lazy"><figcaption>The recipe, numbers done</figcaption></figure>
+      <figure><img src="assets/app/reel-source.webp" alt="The recipe's ingredients, steps and its Instagram reel" loading="lazy"><figcaption>With the reel it came from</figcaption></figure>
+    </div>
   </div>
 </div></section>
 
@@ -323,7 +378,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--tx)}
 </div></section>
 
 <section id="list"><div class="wrap">
-  <div class="head rv"><h2>The long list.</h2><p class="lede">Everything it does, in five parts. Switch off any part you don't want, and the app forgets it's there.</p></div>
+  <div class="head rv"><h2>The long list.</h2><p class="lede">Everything it does, in six parts. Switch off any part you don't want, and the app forgets it's there.</p></div>
   <div class="list" id="groups"></div>
 </div></section>
 
@@ -471,9 +526,10 @@ st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();st
 // long list and questions
 const G=[
  ['Training','Programs, suggestions, rest and heart rate',[['Weights that adapt','Each set is suggested from your last lift, your goal and your recovery.'],['Swap anything','Press and hold an exercise to change it, remove it or pick one that fits the day.'],['No repeats','The same exercise never shows up twice in one workout.'],['Programs','Follow one as written, let it adapt, or let Wingman decide. Bring your own from a photo or a paste.'],['Live heart rate','From AirPods Pro or a chest strap, right next to your set.'],['Deloads','An easier week when your body asks for one, not only on a schedule.']]],
- ['Food','Photos, labels, recipes and water',[['Three ways to log','Describe it, photograph the plate, or photograph the label.'],['Recipes and a meal plan','Plan the week, fill the gaps with one tap, and get a grocery list.'],['Water and supplements','Quick taps for glasses, and what is in your pre-workout.'],['Apple Health','Meals go to Apple Health, and food from other apps comes in.']]],
+ ['Food','Photos, labels, recipes and water',[['Three ways to log','Describe it, photograph the plate, or photograph the label.'],['Recipes from Instagram','Share a reel to Wingman and the recipe in its caption becomes a recipe card.'],['Recipes and a meal plan','Plan the week, fill the gaps with one tap, and get a grocery list.'],['Water and supplements','Quick taps for glasses, and what is in your pre-workout.'],['Apple Health','Meals go to Apple Health, and food from other apps comes in.']]],
  ['Body','The figure, recovery and progress',[['The figure','A sculpted 3D body that lights the muscles each exercise works.'],['Recovery by muscle','Sore spots you mark are kept out of tomorrow.'],['Weight and body fat','Trends from a smart scale through Apple Health.'],['Baselines','Your best lifts and how they have moved, in one place.']]],
  ['Your day','Briefing, wind-down, calendar and habits',[['Morning briefing','The weather, your day and your workout before you get up.'],['Evening wind-down','Tomorrow at a glance, with reminders set in one tap.'],['Calendar and Reminders','Training fits around what is already on your day.'],['Habits','Reading, steps, water or anything else, with days off that do not break the run.'],['Ask your Wingman','Ask about your training or your week in plain words.']]],
+ ['Friends','Shared workouts, boards and doing a friend\'s workout',[['Share a workout','With a tag for how it went, or keep it to yourself.'],['Do this workout','A friend\'s workout with your own weights, swapped for your gym.'],['Done together','A moment for both of you when a friend finishes your workout.'],['Weekly boards','Effort points with your friends, or with everyone.'],['Find people','By username, from your contacts, or with a follow link.'],['Private to start','Report or block anyone. Health data never goes to Friends.']]],
  ['Extras','Runs, swims, stamps and the Lock Screen',[['Runs, walks, hikes and rides','Big buttons while you move, then a glowing map of the route.'],['Swims','Pool lengths and strokes from your Apple Watch, or logged by hand.'],['Stamps','Lots of them. Some silly, some hard, many hidden.'],['Widgets and Live Activities','Your rest timer and your day on the Lock Screen.'],['Siri and Shortcuts','"Log a glass of water." "Start my workout."']]]];
 $('#groups').innerHTML=G.map((g,i)=>'<details'+(i===0?' open':'')+'><summary><span><b>'+g[0]+'</b><small>'+g[1]+'</small></span><span class="pm">+</span></summary><div class="items">'+g[2].map(x=>'<div><b>'+x[0]+'</b>'+x[1]+'</div>').join('')+'</div></details>').join('');
 const F=[
