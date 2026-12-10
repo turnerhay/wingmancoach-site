@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["3SB5BK479H.com.jhaviation.wingmancoach"],
+        "components": [
+          { "/": "/u/*", "comment": "Follow links: wingmancoach.net/u/<username>" }
+        ]
+      }
+    ]
+  }
+}

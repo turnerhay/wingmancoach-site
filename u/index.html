@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow on Wingman Coach</title>
+<meta name="description" content="Open this profile in Wingman Coach.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#13181D;--hull:#1B2127;--seam:rgba(255,255,255,.08);--tx:#ECEFF2;--mist:#8D98A2;--dim:#5E6872;--mag:#C21CA8;--mag-hi:#E04BC6;--mag-soft:rgba(194,28,168,.16)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--night);color:var(--tx);font:400 16.5px/1.65 Geist,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--mag-hi)}
+a:focus-visible{outline:2px solid var(--mag-hi);outline-offset:3px}
+header{border-bottom:1px solid var(--seam)}
+header .wrap{display:flex;align-items:center;height:68px}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 max(5vw,18px)}
+.brand{color:var(--tx);text-decoration:none;font-weight:500;letter-spacing:-.01em}
+.brand b{font-weight:300;color:var(--mist)}
+main{flex:1;display:grid;align-content:center;padding:56px 0}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:500;margin:0 0 14px;text-wrap:balance}
+p{color:#C9D0D6;margin:0 0 28px;max-width:34em}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.pill{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font:500 15px Geist,sans-serif;text-decoration:none;color:var(--tx)}
+.pill.solid{background:var(--mag);box-shadow:0 10px 30px -8px rgba(194,28,168,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+.pill.solid:hover{background:#cf25b4}
+.pill.ghost{background:rgba(255,255,255,.06);border:1px solid var(--seam)}
+footer{border-top:1px solid var(--seam);padding:28px 0;color:var(--dim);font-size:13.5px}
+footer a{color:var(--dim);text-decoration:none}footer a:hover{color:var(--tx)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../">Wingman <b>Coach</b></a></div></header>
+<main><div class="wrap">
+<h1 id="title">Follow a friend on Wingman</h1>
+<p>If Wingman Coach is on your iPhone, this link opens it on their profile. If not, get the app first, then open the link again.</p>
+<div class="row">
+<a class="pill solid" id="open" href="wingman://u/">Open in Wingman</a>
+<!-- TODO: the App Store link isn't known yet (no App Store URL anywhere in the site or the repo). Replace "../" with the app's App Store URL once it exists. -->
+<a class="pill ghost" id="store" href="../">Get Wingman Coach</a>
+</div>
+</div></main>
+<footer><div class="wrap"><a href="../">Home</a> &nbsp;·&nbsp; <a href="../privacy">Privacy</a></div></footer>
+<script>
+// /u/<username> -> "Follow @username on Wingman", and the button opens that profile in the app.
+(function(){
+  var name=(location.pathname.split('/u/')[1]||'').split('/')[0].toLowerCase();
+  if(!/^[a-z0-9._]{3,20}$/.test(name))return;
+  document.getElementById('title').textContent='Follow @'+name+' on Wingman';
+  document.getElementById('open').href='wingman://u/'+name;
+})();
+</script>
+</body>
+</html>
