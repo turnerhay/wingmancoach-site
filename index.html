@@ -60,7 +60,11 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
 h1{font-size:clamp(44px,5.8vw,82px);line-height:.98;letter-spacing:-.045em;font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .stage{position:relative;height:clamp(520px,64vw,720px)}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s}.stage.live canvas{opacity:1}.stage.nogl img{opacity:1}
+.nogl .stage img,.nogl .story .fallback{opacity:1}
+#figLayer{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity .25s}
+#figShadow{position:fixed;left:0;top:0;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),rgba(194,28,168,.12) 55%,transparent 72%);opacity:0;will-change:transform}
+header,section,footer,.ticker{position:relative}
+.hero::before{z-index:-1}
 .stage img{opacity:0;transition:opacity 1s;position:absolute;left:50%;bottom:0;height:100%;transform:translateX(-50%);--m1:radial-gradient(58% 64% at 50% 46%,#000 58%,transparent 100%);--m2:linear-gradient(180deg,transparent 0,#000 12%,#000 82%,transparent 100%);-webkit-mask-image:var(--m1),var(--m2);mask-image:var(--m1),var(--m2);-webkit-mask-composite:source-in;mask-composite:intersect;filter:contrast(1.06) brightness(.95)}
 .floor{position:absolute;left:10%;right:10%;bottom:6%;height:60px;background:radial-gradient(50% 50% at 50% 50%,rgba(194,28,168,.28),transparent 70%);filter:blur(10px)}
 .rest{position:absolute;left:0;bottom:14%;display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border-radius:999px;width:min(360px,100%)}
@@ -74,7 +78,45 @@ h1{font-size:clamp(44px,5.8vw,82px);line-height:.98;letter-spacing:-.045em;font-
 .chip .num{font-size:26px;display:block;margin:2px 0}
 .tag{white-space:nowrap;display:inline-block;height:20px;line-height:20px;padding:0 9px;border-radius:999px;font-size:11px;background:var(--mag-soft);color:#F1A6E3}
 .tag.ok{background:rgba(79,210,126,.14);color:#8BE5AA}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stage{height:500px;margin-top:8px}.chip{right:0;min-width:0;padding:10px 12px}.stage canvas{transform:translateX(-24%)}.stage img{left:26%}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stage{height:500px;margin-top:8px}.chip{right:0;min-width:0;padding:10px 12px}.stage img{left:26%}}
+
+/* the lift story: the figure lifts as you scroll */
+.story{height:calc(100vh + 7*80vh);padding:0}
+.story .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.story .pin::before{content:"";position:absolute;inset:0;background:radial-gradient(38% 56% at 72% 52%,rgba(194,28,168,.12),transparent 70%),radial-gradient(30% 40% at 72% 40%,rgba(255,255,255,.05),transparent 70%);pointer-events:none}
+.story .pin>.wrap{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;padding-top:68px}
+.storytxt{display:grid;grid-template-columns:18px minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:center}
+.rail{position:relative;height:min(46vh,360px);display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.rail::before,.rail b{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.1);border-radius:2px}
+.rail b{background:var(--mag);transform-origin:top;transform:scaleY(0)}
+.rail i{position:relative;width:12px;height:12px;border-radius:50%;background:var(--night);border:2px solid rgba(255,255,255,.22);transition:.3s}
+.rail i:nth-child(3),.rail i:nth-child(7){border-radius:3px;transform:rotate(45deg) scale(.85)}.rail i:nth-child(5){border-radius:2px}
+.rail i.on{border-color:var(--mag-hi);background:var(--mag);box-shadow:0 0 0 5px var(--mag-soft)}
+.panes{display:grid}
+.pane{grid-area:1/1;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s;pointer-events:none}
+.pane.on{opacity:1;transform:none;pointer-events:auto}
+.pane h2{font-size:clamp(34px,4.2vw,54px)}
+.pane .big{display:flex;align-items:baseline;gap:14px;margin:22px 0 4px}
+.pane .big .num{font-size:clamp(58px,7.4vw,104px);line-height:.9}
+.pane .big small{font-size:15px;color:var(--mist)}
+.pane .lede{margin-top:14px;max-width:440px}
+.pane .kicker{margin-bottom:14px}
+#slotStory{position:absolute;right:0;top:calc(68px + 4vh);bottom:3vh;width:52%}
+.story .fallback{position:absolute;right:8%;bottom:3vh;height:80vh;opacity:0;-webkit-mask-image:radial-gradient(58% 64% at 50% 46%,#000 58%,transparent 100%);mask-image:radial-gradient(58% 64% at 50% 46%,#000 58%,transparent 100%)}
+.anchor{display:block;height:1px}
+#slotClose{position:absolute;right:max(3vw,calc((100vw - 1200px)/2));top:4%;height:clamp(420px,52vw,600px);width:min(26vw,320px);pointer-events:none}
+
+@media(max-width:760px){
+ .story .pin>.wrap{grid-template-columns:1fr;align-items:end;padding-bottom:22px}
+ .story .pin::before{background:radial-gradient(60% 40% at 50% 34%,rgba(194,28,168,.14),transparent 70%)}
+ #slotStory{left:0;width:100%;top:66px;bottom:auto;height:min(58vh,560px)}
+ .storytxt{grid-template-columns:1fr;padding:18px 18px 20px;border-radius:24px;background:rgba(27,33,39,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--seam)}
+ .rail{flex-direction:row;height:auto;width:120px;order:-1;margin-bottom:-6px}
+ .rail::before,.rail b{left:0;right:0;top:50%;bottom:auto;width:auto;height:2px;margin:-1px 0 0}
+ .rail b{transform-origin:left}
+ .pane h2{font-size:28px}.pane .big{margin:12px 0 0}.pane .big .num{font-size:52px}.pane .lede{font-size:15px;margin-top:8px}.pane .kicker{display:none}
+ .story .fallback{right:auto;left:50%;transform:translateX(-50%);height:56vh;top:66px}
+}
 
 /* ticker */
 .ticker{border-block:1px solid var(--seam);overflow:hidden;padding:18px 0;background:var(--hull)}
@@ -208,6 +250,16 @@ details[open] .pm{transform:rotate(45deg);background:var(--mag);border-color:var
 .facts b{display:block;color:var(--tx);font-weight:500;font-size:17px;margin-bottom:6px}
 @media(max-width:760px){.facts{grid-template-columns:1fr}}
 
+.neonpair{display:flex;justify-content:center;align-items:flex-end;gap:clamp(0px,1vw,16px);align-self:end;margin-top:44px}
+.neonb{position:relative;flex:0 1 auto;height:clamp(400px,42vw,540px);aspect-ratio:672/1376}
+.neonb.f{aspect-ratio:667/1376}.neonb.f img.g{animation-delay:-1.4s}
+@media(max-width:760px){.neonb{height:auto;width:48%}}
+.neonb img,.neonb canvas{position:absolute;inset:0;width:100%;height:100%}
+.neonb img.g{opacity:.55;animation:neonbreath 3.2s ease-in-out infinite}
+@keyframes neonbreath{50%{opacity:.85}}
+@media(prefers-reduced-motion:reduce){.neonb img.g{animation:none}}
+.bodyb .legend i{box-shadow:0 0 8px currentColor}
+
 /* faq + close */
 .faq summary b{font-size:19px}
 .faq p{margin:0;padding:0 4px 26px;color:var(--mist);max-width:680px}
@@ -220,19 +272,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
-
-/* coming soon banner */
-.soon{background:linear-gradient(90deg,rgba(194,28,168,.22),rgba(194,28,168,.1));border-bottom:1px solid rgba(224,75,198,.3);font-size:14px;color:var(--tx)}
-.soon .wrap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:40px;text-align:center;padding-top:8px;padding-bottom:8px}
-.soon i{width:7px;height:7px;flex:none;border-radius:50%;background:var(--mag-hi);box-shadow:0 0 0 4px var(--mag-soft)}
-.soon span{color:var(--mist)}
-footer nav{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;display:flex;gap:18px}
-footer a{text-decoration:none}footer a:hover{color:var(--tx)}
 </style>
 </head>
 <body>
-
-<div class="soon" role="note"><div class="wrap"><i></i><b>Coming soon.</b> <span>Wingman Coach is being built now for iPhone.</span></div></div>
+<canvas id="figLayer" aria-hidden="true"></canvas><div id="figShadow" aria-hidden="true"></div>
 
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#top"><span class="m" id="navMark"></span>Wingman <b>Coach</b></a>
@@ -253,7 +296,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--tx)}
   <div class="stage">
     <div class="floor"></div>
     <img src="assets/fig.webp" alt="Wingman's sculpted training figure" width="390" height="737">
-    <canvas id="fig3d" aria-hidden="true"></canvas>
     <div class="chip glass" id="chip"><span style="color:var(--mist)" id="chEx">Bench press, set 3</span><span class="num" id="chW">190 lb</span><span class="tag">+5 lb, Wingman</span><span class="mus" id="chM">Chest, shoulders, triceps</span></div>
     <div class="rest glass" id="heroRest">
       <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3.2"/><circle id="ringArc" cx="20" cy="20" r="16" fill="none" stroke="#C21CA8" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="0"/></svg><span id="ringLab">Rest</span></div>
@@ -264,7 +306,47 @@ footer a{text-decoration:none}footer a:hover{color:var(--tx)}
 
 <div class="ticker" aria-hidden="true"><div id="tick"></div></div>
 
-<section id="jobs"><div class="wrap">
+<section class="story" id="story" aria-label="How Wingman coaches a workout">
+ <div class="pin"><div class="wrap">
+  <div class="storytxt">
+   <div class="rail" aria-hidden="true"><b></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="panes">
+    <div class="pane on"><div class="kicker"><i></i>Back squat, set 4 of 5</div>
+     <h2>It picks the weight.<br><span>You lift it.</span></h2>
+     <div class="big"><span class="num">245</span><small>lb × 5 <span class="tag">+5 lb, Wingman</span></small></div>
+     <p class="lede">You slept well and your legs have had three days off, so today goes up 5 lb. Type your own number and yours wins.</p></div>
+    <div class="pane"><div class="kicker"><i></i>Deadlift, set 2 of 3</div>
+     <h2>It reads your recovery.<br><span>Then it plans.</span></h2>
+     <div class="big"><span class="num">315</span><small>lb × 3 <span class="tag ok">Held, sore back</span></small></div>
+     <p class="lede">You marked your lower back sore on Tuesday, so the pull stays where it was. Sleep, rest and soreness all count before a number shows up.</p></div>
+    <div class="pane"><div class="kicker"><i></i>Barbell row, set 2 of 4</div>
+     <h2>It balances your week.<br><span>Push and pull.</span></h2>
+     <div class="big"><span class="num">155</span><small>lb × 8, back and biceps</small></div>
+     <p class="lede">Wingman keeps count of the work each muscle gets, so your back keeps up with your chest and nothing is left behind.</p></div>
+    <div class="pane"><div class="kicker"><i></i>Overhead press, set 3 of 4</div>
+     <h2>It times your rest.<br><span>Right for each lift.</span></h2>
+     <div class="big"><span class="num" id="storyRest">1:30</span><small>rest, then 95 lb × 8</small></div>
+     <p class="lede">Tap done on a set and the timer starts at the right length for that lift. It chimes when you are ready, even from the Lock Screen.</p></div>
+    <div class="pane"><div class="kicker"><i></i>Barbell curl, set 1 of 3</div>
+     <h2>It shows what's working.<br><span>Muscle by muscle.</span></h2>
+     <div class="big"><span class="num">75</span><small>lb × 10, biceps and forearms</small></div>
+     <p class="lede">Every exercise lights up the muscles it works on your own 3D figure, so you can see where today's effort went and what needs rest.</p></div>
+    <div class="pane"><div class="kicker"><i></i>Split squat, set 1 of 3</div>
+     <h2>Swap anything.<br><span>It's your workout.</span></h2>
+     <div class="big"><span class="num">10</span><small>each leg, body weight</small></div>
+     <p class="lede">Not in the mood for split squats? Press and hold to change one for another that fits the day. The same exercise never shows up twice.</p></div>
+    <div class="pane"><div class="kicker"><i></i>Easy run, mile 2</div>
+     <h2>Runs and rides too.<br><span>Swims and hikes as well.</span></h2>
+     <div class="big"><span class="num">8:12</span><small>a mile, 2.4 mi so far</small></div>
+     <p class="lede">Big buttons while you move, live pace and laps, then a glowing map of where you went.</p></div>
+   </div>
+  </div>
+  <div id="slotStory"></div>
+  <img class="fallback" src="assets/fig.webp" alt="" width="390" height="737">
+ </div></div>
+</section>
+
+<section id="jobs"><i class="anchor" id="awayOut"></i><div class="wrap">
   <div class="head rv"><h2>Four jobs.<br><span>One calm coach.</span></h2><p class="lede">The parts of getting fit that usually take four apps and a notebook, in one place that knows about all of them.</p></div>
   <div class="grid4">
     <article class="card rv">
@@ -350,7 +432,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--tx)}
 </div></section>
 
 <section class="bodyb"><div class="wrap">
-  <div class="torso"><img src="assets/torso.webp" alt="The figure's chest lit magenta after a push day" loading="lazy"><div class="glow"></div></div>
+  <div class="neonpair"><div class="neonb"><img class="g" src="assets/neon-body-glow.webp" alt="" loading="lazy"><img src="assets/neon-body.webp" alt="Wingman's neon line drawing of a man's body, with light running along its lines" loading="lazy" width="672" height="1376"><canvas data-neon="m" aria-hidden="true"></canvas></div><div class="neonb f"><img class="g" src="assets/neon-body-f-glow.webp" alt="" loading="lazy"><img src="assets/neon-body-f.webp" alt="Wingman's neon line drawing of a woman's body, with light running along its lines" loading="lazy" width="667" height="1376"><canvas data-neon="f" aria-hidden="true"></canvas></div></div>
   <div class="txt rv" style="padding-block:40px">
     <h2>See what you worked.<br><span>Watch it recover.</span></h2>
     <p class="lede">After every workout the figure lights up the muscles you hit, then lets them fade as they recover. Wingman uses the same picture to choose what you train next.</p>
@@ -394,18 +476,19 @@ footer a{text-decoration:none}footer a:hover{color:var(--tx)}
 <section class="faq" id="faq"><div class="wrap">
   <div class="head rv"><h2>Questions.</h2></div>
   <div class="list" id="faqs"></div>
-</div></section>
+</div><i class="anchor" id="awayIn"></i></section>
 
-<section class="close"><div class="wrap rv">
+<section class="close"><div id="slotClose" aria-hidden="true"></div><div class="wrap rv">
   <div class="cm" id="closeMark"></div>
   <h2>Ready when you are.</h2>
   <p class="lede" style="margin-inline:auto">Wingman Coach is coming soon to iPhone.</p>
   <div class="cta" style="justify-content:center"><a class="pill solid" href="#top">Back to the top <span class="go">↑</span></a></div>
 </div>
-<footer><div class="wrap"><span>© 2026 Wingman Coach</span><nav aria-label="Legal"><a href="privacy">Privacy</a><a href="data-deletion">Deleting your data</a><a href="mailto:support@wingmancoach.net">support@wingmancoach.net</a></nav><span>Screens show sample data.</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Wingman Coach</span><nav aria-label="Legal"><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="data-deletion">Deleting your data</a><a href="mailto:support@wingmancoach.net">support@wingmancoach.net</a></nav><span>Screens show sample data.</span></div></footer>
 </section>
 
 <script src="wingman-mark.js"></script>
+<script src="figure-scroll.js" defer></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -438,70 +521,7 @@ function runRest(sec,cue){clearInterval(restT);total=left=sec;hr.classList.remov
 if(!RM)runRest(90,false);
 $('#tryRest').addEventListener('click',()=>{if(!soundOn)setSound(true);runRest(6,true)});
 
-// hero figure: the app's 3D athlete turning, with each exercise's muscles lit in turn
-{
-const cv=$('#fig3d'),stage=cv.parentElement;
-const gl=cv.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:false});
-// muscles: 1 traps 2 shoulders 3 chest 4 biceps 5 triceps 6 forearms 7 abs 8 obliques 9 back 10 lower back 11 glutes 12 quads 13 hamstrings 14 calves
-const EX=[
- ['Bench press, set 3','190 lb','Chest, shoulders, triceps',{3:1,2:.5,5:.5}],
- ['Barbell row, set 2','155 lb','Back, biceps, rear shoulders',{9:1,1:.6,4:.5,10:.35,6:.3}],
- ['Back squat, set 4','245 lb','Quads, glutes, hamstrings',{12:1,11:.7,13:.4,10:.3}],
- ['Romanian deadlift, set 1','205 lb','Hamstrings, glutes, lower back',{13:1,11:.8,10:.6}],
- ['Dumbbell curl, set 2','35 lb','Biceps, forearms',{4:1,6:.55}],
- ['Overhead press, set 3','95 lb','Shoulders, triceps, traps',{2:1,5:.5,1:.5}],
- ['Cable crunch, set 1','70 lb','Abs, obliques',{7:1,8:.6}],
- ['Standing calf raise, set 2','180 lb','Calves',{14:1}]];
-const ext=gl&&gl.getExtension('OES_element_index_uint');
-if(gl&&ext){new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='assets/athlete-figure.js';sc.onload=()=>{const t=atob(window.WM_FIGURE),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);ok(u.buffer)};sc.onerror=no;document.body.appendChild(sc)}).then(buf=>{
-  const dv=new DataView(buf),nv=dv.getUint32(4,true),nf=dv.getUint32(8,true);
-  const lo=[0,1,2].map(i=>dv.getFloat32(12+i*4,true)),hi=[0,1,2].map(i=>dv.getFloat32(24+i*4,true));
-  const q=new Uint16Array(buf,36,nv*3),mu=new Uint8Array(buf,36+nv*6,nv*4),fo=36+nv*10;
-  const F=nv>65535?new Uint32Array(buf.slice(fo,fo+nf*12)):new Uint16Array(buf.slice(fo,fo+nf*6));
-  const P=new Float32Array(nv*3),N=new Float32Array(nv*3);
-  for(let i=0;i<nv*3;i++){const k=i%3;P[i]=lo[k]+q[i]/65535*(hi[k]-lo[k]);}
-  for(let i=0;i<nv;i++)P[i*3+1]-=.9;
-  for(let f=0;f<nf*3;f+=3){const a=F[f]*3,b=F[f+1]*3,c=F[f+2]*3;
-    const ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],wx=P[c]-P[a],wy=P[c+1]-P[a+1],wz=P[c+2]-P[a+2];
-    const nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;for(const v of[a,b,c]){N[v]+=nx;N[v+1]+=ny;N[v+2]+=nz;}}
-  const M=new Float32Array(nv*4);for(let i=0;i<nv*4;i++)M[i]=mu[i];
-  const vs=`attribute vec3 p,n;attribute vec4 m;uniform mat4 mvp;uniform float c,s;uniform float hot[15];varying vec3 vn;varying float vh;
-  void main(){vec3 q=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);vn=normalize(vec3(c*n.x+s*n.z,n.y,-s*n.x+c*n.z));
-   vh=hot[int(m.x+.5)]*m.y/255.+hot[int(m.z+.5)]*m.w/255.;gl_Position=mvp*vec4(q,1.);}`;
-  const fs=`precision mediump float;varying vec3 vn;varying float vh;uniform float pulse;
-  void main(){vec3 n=normalize(vn);vec3 L=normalize(vec3(-.45,.6,.75)),L2=normalize(vec3(.8,.2,-.5));
-   float k=max(dot(n,L),0.),k2=max(dot(n,L2),0.),fr=pow(1.-max(n.z,0.),2.5);
-   vec3 body=vec3(.66,.68,.71)*(.2+.72*k+.08*n.y)+vec3(.55,.6,.68)*k2*.35;
-   float h=clamp(vh,0.,1.),w=smoothstep(.06,.4,h);
-   vec3 work=vec3(.6,.03,.46),help=vec3(.72,.42,.66),mc=mix(help,work,smoothstep(.45,.9,h));
-   vec3 lit=mc*(.22+.85*k)+mc*k2*.25+work*(.06+.12*pulse)*smoothstep(.5,1.,h);
-   vec3 col=mix(body,lit,w)+fr*mix(vec3(.38,.4,.45),vec3(.9,.25,.8),w)*.55;
-   gl_FragColor=vec4(col,1.);}`;
-  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);return o};
-  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
-  const att=(name,data,size)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,name);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,0,0)};
-  att('p',P,3);att('n',N,3);att('m',M,4);
-  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,F,gl.STATIC_DRAW);
-  const U=n=>gl.getUniformLocation(pr,n),uM=U('mvp'),uC=U('c'),uS=U('s'),uH=U('hot'),uP=U('pulse');
-  gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);gl.clearColor(0,0,0,0);
-  let W=0,H=0;
-  const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=cv.width=Math.round(r.width*d);H=cv.height=Math.round(r.height*d);gl.viewport(0,0,W,H)};
-  const ro=new ResizeObserver(size);ro.observe(cv);size();
-  const mvp=a=>{const f=1/Math.tan(.25),nr=.5,fr=10,z=-4.4,A=(fr+nr)/(nr-fr),B=2*fr*nr/(nr-fr);
-    return new Float32Array([f/a,0,0,0, 0,f,0,0, 0,0,A,-1, 0,f*-.03,A*z+B,-z]);};
-  const cur=new Float32Array(15),chip=$('#chip');let shown=-1,t0=performance.now(),vis=true;
-  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(stage);
-  const PER=6; // seconds per exercise; half a turn each, switching side-on
-  const frame=now=>{requestAnimationFrame(frame);if(!vis||!W)return;
-    const t=(now-t0)/1000,yaw=RM?0:t/(PER*2)*Math.PI*2,gi=Math.floor((RM?t/4:(t+PER/2)/PER))%EX.length;
-    if(gi!==shown){shown=gi;chip.classList.add('fade');setTimeout(()=>{$('#chEx').textContent=EX[gi][0];$('#chW').textContent=EX[gi][1];$('#chM').textContent=EX[gi][2];chip.classList.remove('fade')},380)}
-    const tgt=EX[gi][3];for(let i=0;i<15;i++)cur[i]+=((tgt[i]||0)-cur[i])*.08;
-    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.uniformMatrix4fv(uM,false,mvp(W/H));gl.uniform1f(uC,Math.cos(yaw));gl.uniform1f(uS,Math.sin(yaw));gl.uniform1fv(uH,cur);gl.uniform1f(uP,RM?.5:.5+.5*Math.sin(t*2.4));
-    gl.drawElements(gl.TRIANGLES,nf*3,nv>65535?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT,0);};
-  requestAnimationFrame(frame);stage.classList.add('live');
-}).catch(e=>{stage.classList.add('nogl');console.warn('figure',e)});}else stage.classList.add('nogl');
-}
+// the figure: figure-scroll.js
 
 // ticker
 const T=['Workouts','Weight suggestions','Rest timer','Food photo scan','Water','Recovery','Morning briefing','Evening wind-down','Runs and walks','Swims','Habits','Stamps','Widgets','Siri','Programs','Recipes'];
@@ -540,6 +560,23 @@ const F=[
  ['What does the AI cost?','Simple questions run on your iPhone for free. Bigger jobs, like reading a food photo or importing a program, use AI credits. Prices come with the launch.'],
  ['When can I get it?','It is being built now for iPhone. This page will say when it is ready.']];
 $('#faqs').innerHTML=F.map((f,i)=>'<details'+(i===0?' open':'')+'><summary><span><b>'+f[0]+'</b></span><span class="pm">+</span></summary><p>'+f[1]+'</p></details>').join('');
+
+// "See what you worked": the progress page's neon body, with lights racing along its lines
+{const NL={m:[[[682,227],[677,243],[661,247],[643,247],[615,241],[597,240],[570,226],[568,222],[551,215],[531,203],[528,193],[533,174],[518,172],[509,169],[494,153],[472,142],[472,121],[478,113],[484,112],[515,112],[525,107],[524,100],[516,94],[518,91],[510,86],[510,75],[500,73],[479,63],[482,56],[494,51],[509,48],[530,49],[562,67],[577,67]],[[781,121],[777,124],[777,131],[762,140],[762,158],[747,162],[734,171],[738,200],[732,203],[711,203],[708,205]],[[707,108],[702,102],[692,99],[682,86],[686,79],[702,69],[701,63],[683,65],[655,73],[662,87],[680,86]],[[417,239],[438,214],[436,206],[458,183],[458,170],[464,164],[464,160],[452,159],[439,164]],[[268,260],[271,255],[280,251],[400,223],[427,210],[433,209]],[[786,49],[793,51],[807,60],[808,72],[790,84],[765,82],[756,86],[744,89],[741,97],[728,105],[728,115]],[[774,596],[778,584],[778,570],[774,566],[766,565],[771,563],[762,549],[734,520],[734,506],[738,504],[738,483],[729,465],[717,450],[707,441],[705,437],[698,433],[658,427],[619,411],[577,403],[567,398],[565,392],[574,387],[560,383],[562,373],[557,369],[555,363],[568,355]],[[671,354],[677,351],[665,347],[665,344],[658,341],[638,334],[628,326],[624,326],[618,330],[618,340],[606,339],[580,340],[548,347],[546,350],[554,354],[574,355],[573,361]],[[448,427],[442,429],[417,428],[396,425],[385,427],[369,424],[359,419],[356,415],[315,398],[286,376]],[[768,357],[760,384],[744,395],[732,388],[713,370],[695,363],[688,355],[679,352]],[[793,286],[732,272],[701,272],[692,266],[643,252],[640,247]],[[527,598],[484,596],[454,591],[439,592],[412,585],[385,581],[371,566],[363,555],[350,529],[348,517],[293,483],[268,460],[268,453],[262,447],[251,444],[275,402],[278,391],[278,372],[272,371],[262,371]],[[185,274],[174,278],[153,296],[143,300],[125,322],[122,336],[125,372],[113,376],[103,382],[85,415],[83,424],[86,426],[88,445],[80,449],[74,478],[71,499],[74,513]],[[101,488],[100,496],[94,499],[91,505],[73,516],[74,536],[65,541],[64,555],[73,561],[77,594],[91,632],[118,664],[126,681],[137,685],[143,693]],[[884,444],[884,442],[891,438],[891,435],[888,423],[882,415],[854,386],[835,383],[844,378],[847,363],[847,346],[842,331],[829,321],[808,294],[795,286],[796,283],[781,276]],[[314,760],[299,755],[277,737],[234,719],[223,702],[208,658],[208,650],[202,645],[201,639]],[[208,647],[214,605],[213,580],[202,551],[198,548],[199,517],[195,515]],[[902,465],[909,464],[914,467],[927,485],[924,497],[911,512],[911,515],[900,520],[900,523],[909,525],[906,532],[874,549],[860,552],[841,549],[832,541]],[[312,819],[304,815],[292,817],[283,814],[281,809],[271,800],[266,783],[272,778],[275,777],[283,779],[290,786],[293,795],[302,802],[315,809],[332,810],[338,805],[327,797]],[[129,684],[128,688],[140,708],[141,722],[159,736],[159,759],[165,775],[164,791],[171,796]],[[435,654],[390,651],[379,647],[374,647],[359,640],[351,640],[345,635],[347,629],[359,626],[362,613],[379,593],[385,582]],[[713,484],[707,499],[713,507],[713,517],[707,529],[726,554],[729,561],[728,580]],[[564,645],[464,639],[426,638],[391,634]],[[933,939],[935,898],[929,895],[927,890],[923,834],[900,785],[900,779],[869,730],[860,727],[850,711],[850,706],[839,693],[833,690],[824,680],[823,670],[807,636],[801,634],[780,601],[772,599],[771,596],[762,594],[762,591]],[[551,707],[568,713],[577,719],[610,732],[632,751],[631,778],[621,819],[616,823],[609,844],[600,855],[597,866],[583,878],[574,901],[573,916],[564,933],[551,941]],[[359,692],[348,697],[350,699],[332,707],[311,711],[305,722],[310,745],[317,754],[317,759],[312,763],[314,774],[327,792],[327,797],[317,800],[320,805]],[[726,643],[676,647],[667,650],[652,650],[643,648],[568,646],[546,629],[546,625]],[[305,842],[308,845],[321,915],[333,944]],[[693,911],[695,908],[652,866],[635,839],[632,837],[629,839],[625,834],[616,831]],[[409,687],[427,688],[435,690],[448,691],[451,693],[528,704],[567,718],[574,717],[576,719],[573,719]],[[626,722],[534,695],[478,685]]],f:[[[343,705],[361,697],[382,693],[403,691],[424,692],[445,693],[466,695],[487,698],[508,701],[529,705],[550,711],[571,719],[592,724],[613,733],[621,743],[634,752],[640,762],[631,772],[628,782],[630,792],[625,802],[622,812],[619,823],[615,833],[609,843],[603,853],[595,863],[588,873],[583,883],[580,893],[576,903],[574,913],[562,922],[567,932],[565,942],[561,952],[549,961],[543,969]],[[438,205],[420,215],[409,225],[388,227],[367,234],[369,243],[379,254],[390,264],[399,274],[408,284],[417,294],[426,305],[435,315],[445,325],[463,334],[484,342],[505,347],[526,350],[547,350],[564,345],[582,341],[603,339],[624,342],[645,345],[666,349],[687,353],[708,359],[717,369],[726,379],[738,390],[756,398],[774,408],[775,417],[789,427],[801,434]],[[193,545],[198,555],[202,565],[207,575],[211,585],[208,595],[208,605],[208,616],[205,626],[204,636],[205,646],[204,656],[207,666],[210,677],[216,687],[219,697],[222,707],[231,717],[249,727],[270,735],[277,741],[292,751],[303,761],[310,771],[316,781],[324,791],[331,802],[327,810],[306,806],[291,796],[285,786],[271,777],[265,767],[265,765]],[[174,521],[186,511],[198,503],[214,494],[225,484],[231,474],[237,464],[243,453],[250,443],[253,433],[259,423],[276,416],[297,408],[312,398],[324,388],[333,378],[339,368],[348,358],[352,347],[357,337],[357,327],[355,317],[352,307],[349,297],[345,286],[340,276],[333,266],[324,256],[309,249],[321,241],[342,237],[363,235],[363,235]],[[741,485],[735,496],[735,506],[736,516],[744,526],[754,536],[763,547],[772,556],[781,566],[783,576],[781,586],[778,597],[787,606],[793,616],[804,626],[807,636],[816,645],[819,656],[823,666],[829,676],[817,685],[796,693],[781,703],[765,711],[757,722],[747,732],[744,735]],[[504,25],[520,18],[541,12],[562,15],[582,17],[603,22],[616,32],[613,42],[598,47],[577,44],[556,46],[535,49],[517,53],[505,63],[484,62],[477,52],[469,42],[478,33],[498,28],[517,23],[538,25],[559,29],[570,37],[565,42]],[[736,73],[754,76],[772,85],[777,95],[783,105],[774,113],[769,123],[769,133],[766,143],[766,153],[753,161],[736,167],[736,177],[738,188],[744,198],[724,203],[703,207],[711,215],[690,217],[669,214],[652,212]],[[67,494],[66,504],[63,515],[67,525],[67,535],[58,545],[58,555],[60,565],[67,575],[69,585],[72,595],[73,605],[76,616],[81,626],[90,636],[97,646],[105,656],[112,666],[123,677],[133,687],[138,695]],[[841,680],[847,690],[856,700],[865,710],[873,720],[880,730],[886,741],[894,751],[895,761],[901,771],[906,781],[910,791],[916,802],[921,812],[925,822],[934,831],[939,842],[942,852],[943,862],[946,872],[946,874]],[[573,390],[570,399],[591,405],[612,408],[630,416],[651,424],[672,430],[693,432],[708,440],[718,450],[726,460],[733,470],[739,480],[747,491],[748,501],[756,510],[766,520],[784,529],[804,537],[820,543],[820,543]],[[249,449],[264,457],[274,467],[288,477],[295,488],[307,496],[327,502],[337,512],[345,522],[339,532],[352,539],[358,549],[364,560],[372,570],[384,580],[405,584],[426,589],[444,596],[465,601],[466,601]],[[510,88],[511,97],[517,108],[523,116],[541,125],[553,134],[568,143],[552,149],[532,157],[522,163],[502,172],[492,182],[484,193],[486,203],[493,213],[493,223],[487,233],[471,243],[469,243]],[[862,380],[862,389],[873,399],[883,409],[891,419],[903,429],[907,439],[904,448],[913,458],[910,466],[897,461],[876,453],[855,450],[834,448],[816,438],[799,427],[786,417],[780,414]],[[159,275],[168,281],[154,291],[141,301],[129,310],[121,320],[117,331],[115,341],[117,351],[118,361],[118,371],[102,379],[94,390],[85,400],[81,410],[78,420],[66,430],[66,430]],[[679,267],[700,271],[721,273],[742,274],[763,279],[784,283],[805,290],[816,300],[825,310],[834,320],[846,331],[850,341],[852,351],[852,361],[847,371],[840,382],[840,386]],[[622,252],[643,256],[664,262],[679,270],[688,281],[700,291],[711,301],[721,311],[730,321],[741,331],[750,342],[756,352],[772,359],[780,350],[778,340],[775,336]],[[450,54],[448,64],[469,70],[487,78],[481,89],[465,94],[457,105],[447,113],[439,123],[427,132],[429,142],[442,152],[459,158],[478,163],[490,158]],[[444,475],[465,472],[486,470],[507,467],[528,464],[549,464],[570,462],[591,461],[612,461],[627,461],[648,461],[669,461],[690,462],[711,465],[721,470]],[[606,249],[625,255],[639,265],[648,275],[657,286],[663,296],[667,306],[670,316],[672,326],[666,336],[648,338],[633,328],[619,334],[622,340]],[[925,466],[930,472],[930,482],[934,492],[927,502],[918,512],[918,523],[912,533],[894,542],[874,550],[853,550],[835,542],[816,536],[804,536]],[[508,608],[525,616],[543,626],[556,636],[568,646],[589,648],[610,648],[631,649],[652,647],[673,646],[694,645],[715,644],[736,642],[742,642]],[[105,669],[111,679],[117,689],[126,698],[133,708],[135,718],[142,728],[154,738],[154,748],[154,758],[156,768],[162,778],[163,786]],[[318,837],[307,842],[304,852],[306,863],[309,873],[312,883],[313,893],[316,903],[318,914],[322,924],[328,934],[330,944],[330,945]],[[159,778],[159,788],[168,797],[186,805],[198,815],[208,825],[226,830],[247,834],[268,836],[289,838],[310,835],[328,839],[328,839]],[[616,46],[637,48],[657,44],[678,44],[699,49],[720,57],[729,67],[739,77],[742,87],[754,96],[762,104],[753,110]],[[621,820],[634,828],[640,839],[646,849],[651,859],[658,869],[667,879],[678,890],[693,899],[703,909],[715,919],[718,927]],[[715,483],[714,493],[715,504],[717,514],[712,524],[711,534],[718,544],[729,554],[732,564],[732,574],[730,584],[730,591]],[[351,628],[372,631],[393,634],[414,637],[435,638],[456,640],[477,640],[498,640],[519,642],[540,644],[561,645],[565,645]],[[291,717],[303,708],[306,698],[309,688],[312,677],[315,667],[321,657],[324,647],[334,637],[339,626],[342,622]],[[925,825],[927,835],[930,845],[931,855],[933,866],[934,876],[931,886],[931,896],[930,906],[931,915]]]};
+if(!RM)$$('canvas[data-neon]').forEach((cvn,ci)=>{const cx=cvn.getContext('2d'),L=NL[cvn.dataset.neon];let vis=false,w=0,h=0;
+ // each line as evenly spaced points, so a light moves at a steady speed
+ const P=L.map(l=>{const o=[];for(let i=0;i<l.length-1;i++){const a=l[i],b=l[i+1],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],(b[1]-a[1])*2.05)/6));for(let k=0;k<n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}o.push(l[l.length-1]);return o});
+ const fit=()=>{const r=cvn.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=cvn.width=Math.round(r.width*d);h=cvn.height=Math.round(r.height*d)};
+ new ResizeObserver(fit).observe(cvn);fit();
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cvn);
+ const draw=now=>{requestAnimationFrame(draw);if(!vis||!w)return;cx.clearRect(0,0,w,h);const t=now/1000+ci*.7;cx.lineCap='round';cx.lineJoin='round';
+  P.forEach((p,i)=>{const lap=1.5+(i%5)*.22,turn=((t/lap+i*.37)%1)*1.9,tail=.3;if(turn>1+tail)return;
+   const a=Math.max(0,turn-tail),b=Math.min(1,turn),i0=Math.floor(a*(p.length-1)),i1=Math.ceil(b*(p.length-1));if(i1<=i0)return;
+   const fade=Math.sin(Math.min(1,turn/(1+tail))*Math.PI);
+   for(const[lw,col,blur]of[[w*.016,'rgba(224,75,198,'+(.5*fade)+')',w*.03],[w*.006,'rgba(255,235,250,'+fade+')',w*.012]]){
+    cx.beginPath();cx.moveTo(p[i0][0]/1000*w,p[i0][1]/1000*h);for(let k=i0+1;k<=i1;k++)cx.lineTo(p[k][0]/1000*w,p[k][1]/1000*h);
+    cx.lineWidth=lw;cx.strokeStyle=col;cx.shadowColor='rgba(224,75,198,.9)';cx.shadowBlur=blur;cx.stroke()}});};
+ requestAnimationFrame(draw)})}
 
 // reveal on scroll, nav hairline, closing mark
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
