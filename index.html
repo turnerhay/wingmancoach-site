@@ -272,6 +272,76 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* Dec 12, 2026: the app's instrument-panel look. One surface with hairlines, graphite with magenta only for the
+   thing to do, sharper corners, mono labels, and pictures that fade into the page instead of sitting in boxes. */
+:root{--r:12px;--dim:#808B95;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace}
+.pill{border-radius:12px;padding:0 10px 0 20px}.pill .go{border-radius:8px}
+.pill.solid{box-shadow:none}.pill.ghost{padding:0 20px}
+.snd{padding:0 14px}.snd[aria-pressed=true]{background:rgba(255,255,255,.08);border-color:rgba(236,239,242,.55)}
+button:focus-visible,a:focus-visible,summary:focus-visible,.tabs button:focus-visible{outline-color:var(--tx)}
+.kicker{font:400 12.5px/1.4 var(--mono)}.kicker i{width:6px;height:6px;background:var(--mist);box-shadow:none}
+.hero::before{background:radial-gradient(42% 52% at 70% 30%,rgba(255,255,255,.075),transparent 70%)}
+.floor{background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.1),transparent 70%)}
+#figShadow{background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),rgba(255,255,255,.04) 55%,transparent 72%)}
+.rest,.chip{border-radius:12px}.rest small,.chip .mus{font-family:var(--mono);font-size:11.5px}
+.tag{border-radius:6px;background:rgba(255,255,255,.08);color:var(--tx);font-family:var(--mono);font-size:10.5px}
+.story .pin::before{background:radial-gradient(30% 42% at 72% 40%,rgba(255,255,255,.06),transparent 70%)}
+.rail b{background:var(--tx)}.rail i.on{border-color:var(--tx);background:var(--tx);box-shadow:0 0 0 5px rgba(255,255,255,.08)}
+.pane .big small{font-family:var(--mono);font-size:13px}
+.ticker{background:none}.ticker div{font:400 13px var(--mono)}.ticker span::after{background:var(--dim);width:4px;height:4px}
+.card{background:none;border:0;border-top:1px solid var(--seam);border-radius:0;padding:22px 0 0}
+.card .vig{border:0;border-radius:0;background:none}
+.card .vig.shot img{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.card h3,.card p,.card .lab{padding:0}.card .lab{font:400 12px var(--mono);color:var(--mist)}
+.tabs button{border-radius:12px}.tabs button[aria-selected=true]{background:rgba(255,255,255,.05);border-color:rgba(236,239,242,.35)}
+.phone{box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06)}
+.shots img{box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.shots figcaption,.strip figcaption{font:400 12px/1.4 var(--mono)}
+.feat li::before{width:6px;height:6px;border-radius:1px;background:var(--mist)}
+.markbox{border:0;border-radius:0;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.07),transparent 62%)}
+.bodyb{background:none}
+/* the Progress figure: light grey outlines, magenta neon lights running through them */
+.neonb img{filter:grayscale(1) brightness(1.35)}.neonb img.g{opacity:.3}
+@keyframes neonbreath{50%{opacity:.45}}
+.neonb{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+summary .pm{border-radius:10px}details[open] .pm{background:rgba(255,255,255,.1);border-color:rgba(236,239,242,.4)}
+.facts div{background:none;border:0;border-top:1px solid var(--seam);border-radius:0;padding:22px 0 0}
+.close{background:radial-gradient(50% 60% at 50% 30%,rgba(255,255,255,.06),transparent 70%)}
+footer{font-family:var(--mono);font-size:12px}
+@media(max-width:760px){.storytxt{border-radius:12px}}
+
+/* six skies */
+.skies{padding-bottom:0}
+.skyrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;max-width:1500px;margin:0 auto;padding:0 max(3vw,18px)}
+.skyrow figure{margin:0}
+.skyrow img{display:block;width:100%;aspect-ratio:1206/1180;object-fit:cover;object-position:50% 0;border-radius:12px 12px 0 0;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+.skyrow figcaption{margin-top:2px;font:400 12px/1.5 var(--mono);color:var(--mist)}.skyrow figcaption b{display:block;font:500 16px Geist,sans-serif;color:var(--tx)}
+@media(max-width:1020px){.skyrow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}}
+@media(max-width:560px){.skyrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* up close: the worked muscle, lit from one side and falling into the dark page */
+.upclose{overflow:hidden}
+.upclose .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,70px);align-items:center}
+.lit{position:relative;aspect-ratio:1/1;max-width:640px;width:100%;margin-left:auto}
+.lit::before{content:"";position:absolute;inset:-8%;background:radial-gradient(46% 46% at 58% 40%,rgba(255,255,255,.08),transparent 72%)}
+.lit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;
+ --m1:radial-gradient(50% 50% at 56% 44%,#000 30%,transparent 100%);--m2:linear-gradient(90deg,rgba(0,0,0,.25),#000 70%);
+ -webkit-mask-image:var(--m1),var(--m2);mask-image:var(--m1),var(--m2);-webkit-mask-composite:source-in;mask-composite:intersect}
+.lit img.on{opacity:1}
+.coach{position:absolute;left:0;bottom:9%;width:min(330px,88%);padding:16px 18px;border-radius:12px}
+.coach .who{display:flex;justify-content:space-between;gap:12px;font:400 11.5px var(--mono);color:var(--mist)}
+.coach b{display:block;font:500 21px/1.2 Geist,sans-serif;margin:8px 0 2px;letter-spacing:-.01em}
+.coach p{margin:0;font-size:13.5px;color:var(--mist)}
+.coach .gauge{position:relative;height:1px;background:rgba(255,255,255,.22);margin:18px 0 8px}
+.coach .gauge i{position:absolute;top:-1px;height:3px;background:var(--tx);border-radius:2px;left:0;transition:width .9s}
+.coach .ends{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--mist)}
+.musrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:34px;max-width:560px}
+.musrow button{all:unset;cursor:pointer;text-align:center;font:400 11px var(--mono);color:var(--mist);border-radius:10px;padding-bottom:6px}
+.musrow button img{display:block;width:100%;aspect-ratio:1;object-fit:cover;-webkit-mask-image:radial-gradient(50% 50% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(50% 50% at 50% 50%,#000 40%,transparent 100%);opacity:.55;transition:opacity .3s}
+.musrow button[aria-pressed=true]{color:var(--tx)}.musrow button[aria-pressed=true] img,.musrow button:hover img{opacity:1}
+.musrow button:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+@media(max-width:860px){.upclose .wrap{grid-template-columns:1fr}.lit{margin:0 auto}}
 </style>
 </head>
 <body>
@@ -279,7 +349,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#top"><span class="m" id="navMark"></span>Wingman <b>Coach</b></a>
-  <div class="links"><a href="#jobs">What it does</a><a href="#friends">Friends</a><a href="#reels">Reels</a><a href="#app">The app</a><a href="#logo">The W</a><a href="#list">Everything</a><a href="#faq">Questions</a></div>
+  <div class="links"><a href="#jobs">What it does</a><a href="#friends">Friends</a><a href="#reels">Reels</a><a href="#upclose">Up close</a><a href="#app">The app</a><a href="#logo">The W</a><a href="#list">Everything</a><a href="#faq">Questions</a></div>
   <button class="pill snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h3l5-4v14l-5-4H4z"/><path id="sndW" d="M16 9l5 6M21 9l-5 6"/></svg><span>Sound off</span></button>
 </div></nav>
 
@@ -298,7 +368,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
     <img src="assets/fig.webp" alt="Wingman's sculpted training figure" width="390" height="737">
     <div class="chip glass" id="chip"><span style="color:var(--mist)" id="chEx">Bench press, set 3</span><span class="num" id="chW">190 lb</span><span class="tag">+5 lb, Wingman</span><span class="mus" id="chM">Chest, shoulders, triceps</span></div>
     <div class="rest glass" id="heroRest">
-      <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3.2"/><circle id="ringArc" cx="20" cy="20" r="16" fill="none" stroke="#C21CA8" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="0"/></svg><span id="ringLab">Rest</span></div>
+      <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3.2"/><circle id="ringArc" cx="20" cy="20" r="16" fill="none" stroke="#ECEFF2" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="0"/></svg><span id="ringLab">Rest</span></div>
       <div><div class="num" id="restNum">1:30</div><small id="restNext">Next: set 3, 190 lb × 8</small></div>
     </div>
   </div>
@@ -358,13 +428,44 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
       <div class="lab">Eat</div><h3>Meals that hit your numbers</h3><p>Snap a plate or a label, or just say what you ate. Plan the week and Wingman fills it to your calories and protein.</p>
     </article>
     <article class="card rv">
-      <div class="vig shot"><img src="assets/app/c-recover.webp" alt="The 3D figure on a bench press, with muscle recovery bars" loading="lazy"></div>
+      <div class="vig shot"><img src="assets/app/c-recover.webp" alt="The figure, front and back, lit for the muscles in today's workout" loading="lazy"></div>
       <div class="lab">Recover</div><h3>Rest when it counts</h3><p>The figure lights what you worked, and each muscle shows how recovered it is. Sore spots stay out of tomorrow.</p>
     </article>
     <article class="card rv">
       <div class="vig shot"><img src="assets/app/c-plan.webp" alt="The week strip on Plan, with workouts, runs and reminders" loading="lazy"></div>
       <div class="lab">Plan</div><h3>Your week at a glance</h3><p>Workouts, runs, reminders and more on one strip, with Wingman fitting training around the rest of your life.</p>
     </article>
+  </div>
+</div></section>
+
+<section class="upclose" id="upclose"><div class="wrap">
+  <div class="rv">
+    <div class="kicker"><i></i>On every exercise</div>
+    <h2>Every lift.<br><span>Up close.</span></h2>
+    <p class="lede">Open a set and the muscle it works is there behind it, lit and close, so you know where you should feel it. Pick a muscle to see it.</p>
+    <div class="musrow" id="musrow" role="group" aria-label="Muscle close-ups">
+      <button aria-pressed="true" data-m="hamstrings" data-ex="Conventional deadlift" data-w="305 lb × 5" data-h="Hamstrings, glutes, lower back" data-p="62"><img src="assets/closeup/hamstrings-s.webp" alt="" loading="lazy">Hamstrings</button>
+      <button aria-pressed="false" data-m="chest" data-ex="Bench press" data-w="190 lb × 8" data-h="Chest, shoulders, triceps" data-p="78"><img src="assets/closeup/chest-s.webp" alt="" loading="lazy">Chest</button>
+      <button aria-pressed="false" data-m="back" data-ex="Lat pulldown" data-w="120 lb × 8" data-h="Back, biceps" data-p="45"><img src="assets/closeup/back-s.webp" alt="" loading="lazy">Back</button>
+      <button aria-pressed="false" data-m="shoulders" data-ex="Overhead press" data-w="120 lb × 5" data-h="Shoulders, triceps" data-p="70"><img src="assets/closeup/shoulders-s.webp" alt="" loading="lazy">Shoulders</button>
+      <button aria-pressed="false" data-m="abs" data-ex="Hanging knee raise" data-w="Bodyweight × 10" data-h="Abs" data-p="30"><img src="assets/closeup/abs-s.webp" alt="" loading="lazy">Abs</button>
+      <button aria-pressed="false" data-m="quads" data-ex="Back squat" data-w="245 lb × 5" data-h="Quads, glutes" data-p="85"><img src="assets/closeup/quads-s.webp" alt="" loading="lazy">Quads</button>
+    </div>
+  </div>
+  <div class="lit rv" id="lit">
+    <img class="on" data-m="hamstrings" src="assets/closeup/hamstrings.webp" alt="A close-up of the figure's hamstrings, lit magenta and fading into the dark" loading="lazy">
+    <img data-m="chest" src="assets/closeup/chest.webp" alt="A close-up of the figure's chest, lit magenta and fading into the dark" loading="lazy">
+    <img data-m="back" src="assets/closeup/back.webp" alt="A close-up of the figure's back, lit magenta and fading into the dark" loading="lazy">
+    <img data-m="shoulders" src="assets/closeup/shoulders.webp" alt="A close-up of the figure's shoulders, lit magenta and fading into the dark" loading="lazy">
+    <img data-m="abs" src="assets/closeup/abs.webp" alt="A close-up of the figure's abs, lit magenta and fading into the dark" loading="lazy">
+    <img data-m="quads" src="assets/closeup/quads.webp" alt="A close-up of the figure's quads, lit magenta and fading into the dark" loading="lazy">
+    <div class="coach glass" aria-live="polite">
+      <div class="who"><span id="coEx">Conventional deadlift</span><span>Suggested today</span></div>
+      <b id="coW">305 lb × 5</b>
+      <p id="coH">Hamstrings, glutes, lower back</p>
+      <div class="gauge"><i id="coG" style="width:62%"></i></div>
+      <div class="ends"><span>Recovery</span><span id="coP">62% recovered</span></div>
+    </div>
   </div>
 </div></section>
 
@@ -400,9 +501,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
       </ul>
     </div>
     <div class="shots rv">
-      <figure><img src="assets/app/reel-saved.webp" alt="A Saved from Instagram note on Today with Open and Undo" loading="lazy"><figcaption>Saved from Instagram</figcaption></figure>
-      <figure><img src="assets/app/reel-recipe.webp" alt="High protein pancakes saved from a reel, 310 kcal and 28 g protein a serving" loading="lazy"><figcaption>The recipe, numbers done</figcaption></figure>
-      <figure><img src="assets/app/reel-source.webp" alt="The recipe's ingredients, steps and its Instagram reel" loading="lazy"><figcaption>With the reel it came from</figcaption></figure>
+      <figure><img src="assets/app/reel-saved.webp" alt="A Saved from Instagram note on Today with Open and Undo, under the afternoon sky" loading="lazy"><figcaption>Saved from Instagram</figcaption></figure>
+      <figure><img src="assets/app/recipe.webp" alt="A recipe page with calories and protein a serving" loading="lazy"><figcaption>The recipe, numbers done</figcaption></figure>
     </div>
   </div>
 </div></section>
@@ -431,6 +531,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   </div></div>
 </div></section>
 
+<section class="skies" id="skies"><div class="wrap">
+  <div class="head rv"><h2>Six skies.<br><span>One for each part of the day.</span></h2><p class="lede">Today opens under the sky for the time it is. Scroll, and the mountains slide past the moon.</p></div>
+</div>
+<div class="skyrow rv">
+  <figure><img src="assets/app/sky-sunrise.webp" alt="Today under a sunrise sky" loading="lazy"><figcaption><b>Sunrise</b>5 to 8 am</figcaption></figure>
+  <figure><img src="assets/app/sky-morning.webp" alt="Today under a morning sky" loading="lazy"><figcaption><b>Morning</b>8 am to noon</figcaption></figure>
+  <figure><img src="assets/app/sky-afternoon.webp" alt="Today under an afternoon sky" loading="lazy"><figcaption><b>Afternoon</b>noon to 5 pm</figcaption></figure>
+  <figure><img src="assets/app/sky-sunset.webp" alt="Today under a sunset sky" loading="lazy"><figcaption><b>Sunset</b>5 to 7 pm</figcaption></figure>
+  <figure><img src="assets/app/sky-twilight.webp" alt="Today under a twilight sky with the first stars" loading="lazy"><figcaption><b>Twilight</b>7 to 9 pm</figcaption></figure>
+  <figure><img src="assets/app/sky-night.webp" alt="Today under a night sky with the Milky Way and a crescent moon" loading="lazy"><figcaption><b>Night</b>stars and the moon</figcaption></figure>
+</div></section>
+
 <section class="bodyb"><div class="wrap">
   <div class="neonpair"><div class="neonb"><img class="g" src="assets/neon-body-glow.webp" alt="" loading="lazy"><img src="assets/neon-body.webp" alt="Wingman's neon line drawing of a man's body, with light running along its lines" loading="lazy" width="672" height="1376"><canvas data-neon="m" aria-hidden="true"></canvas></div><div class="neonb f"><img class="g" src="assets/neon-body-f-glow.webp" alt="" loading="lazy"><img src="assets/neon-body-f.webp" alt="Wingman's neon line drawing of a woman's body, with light running along its lines" loading="lazy" width="667" height="1376"><canvas data-neon="f" aria-hidden="true"></canvas></div></div>
   <div class="txt rv" style="padding-block:40px">
@@ -451,7 +563,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   <figure><img src="assets/app/swim.webp" alt="A swim from Apple Watch: lengths, strokes and pace" loading="lazy"><figcaption>A swim from Apple Watch: lengths, strokes and pace</figcaption></figure>
   <figure><img src="assets/app/habit-streak.webp" alt="A habit streak with its month" loading="lazy"><figcaption>A habit streak with its month</figcaption></figure>
   <figure><img src="assets/app/stamps-earned.webp" alt="Stamps earned in the logbook" loading="lazy"><figcaption>Stamps earned in the logbook</figcaption></figure>
-  <figure><img src="assets/app/stamps-secret.webp" alt="Secret stamps, found by surprise" loading="lazy"><figcaption>Secret stamps, found by surprise</figcaption></figure>
   <figure><img src="assets/app/stamps.webp" alt="Levels: every hour you train counts" loading="lazy"><figcaption>Levels: every hour you train counts</figcaption></figure>
   <figure><img src="assets/app/body-findings.webp" alt="What lines up with your best workouts" loading="lazy"><figcaption>What lines up with your best workouts</figcaption></figure>
   <figure><img src="assets/app/habits.webp" alt="Habits that tick themselves" loading="lazy"><figcaption>Habits that tick themselves</figcaption></figure>
@@ -464,7 +575,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
   <div class="list" id="groups"></div>
 </div></section>
 
-<section class="priv" style="background:var(--hull);border-block:1px solid var(--seam)"><div class="wrap rv">
+<section class="priv" style="border-block:1px solid var(--seam)"><div class="wrap rv">
   <p class="big">Your health data stays on your phone.<br><span style="color:rgba(236,239,242,.5)">And in your own iCloud.</span></p>
   <div class="facts">
     <div><b>Private by default</b>No ads, and nothing sold. Your workouts and meals sync through your private iCloud.</div>
@@ -509,12 +620,19 @@ const big=M&&M.mount($('#bigMark'),{});
 const close=M&&M.mount($('#closeMark'),{icon:true,size:160});
 if(nav)nav.play('boot',{hold:.2});
 
+// up close: pick a muscle, and the big close-up and its card change
+{const lit=$('#lit');if(lit)$$('#musrow button').forEach(b=>b.addEventListener('click',()=>{
+  $$('#musrow button').forEach(o=>o.setAttribute('aria-pressed',o===b));
+  lit.querySelectorAll('img').forEach(i=>i.classList.toggle('on',i.dataset.m===b.dataset.m));
+  $('#coEx').textContent=b.dataset.ex;$('#coW').textContent=b.dataset.w;$('#coH').textContent=b.dataset.h;
+  $('#coG').style.width=b.dataset.p+'%';$('#coP').textContent=b.dataset.p+'% recovered';}));}
+
 // hero rest timer
 const arc=$('#ringArc'),num=$('#restNum'),hr=$('#heroRest');
 let restT=null,left=90,total=90;
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const drawRest=()=>{num.textContent=left>0?fmt(left):'Go';arc.style.strokeDashoffset=(100.5*(1-left/total)).toFixed(1);};
-function runRest(sec,cue){clearInterval(restT);total=left=sec;hr.classList.remove('go');arc.setAttribute('stroke','#C21CA8');$('#ringLab').textContent='Rest';drawRest();
+function runRest(sec,cue){clearInterval(restT);total=left=sec;hr.classList.remove('go');arc.setAttribute('stroke','#ECEFF2');$('#ringLab').textContent='Rest';drawRest();
   restT=setInterval(()=>{left--;if(cue&&left===3)play('rest_warning');
     if(left<=0){clearInterval(restT);hr.classList.add('go');arc.setAttribute('stroke','#4FD27E');$('#ringLab').textContent='Go';drawRest();if(cue)play('rest_done');
       setTimeout(()=>runRest(90,false),2600);return}drawRest()},1000)}
