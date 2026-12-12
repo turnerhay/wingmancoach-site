@@ -51,6 +51,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
 .snd{min-height:40px;padding:0 14px;gap:8px;font-size:13.5px;background:rgba(255,255,255,.06);border:1px solid var(--seam)}
 .snd svg{width:16px;height:16px}
 .snd[aria-pressed=true]{background:var(--mag-soft);border-color:rgba(224,75,198,.45)}
+.links a,.snd{white-space:nowrap}
+@media(max-width:1240px){.links{gap:18px;font-size:14px}.links a:nth-child(6),.links a:nth-child(7){display:none}}
+@media(max-width:1020px){.links a:nth-child(2),.links a:nth-child(3){display:none}}
 @media(max-width:860px){.links{display:none}.snd{margin-left:auto}}
 
 /* hero */
@@ -320,26 +323,28 @@ footer{font-family:var(--mono);font-size:12px}
 @media(max-width:1020px){.skyrow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}}
 @media(max-width:560px){.skyrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* up close: the worked muscle, lit from one side and falling into the dark page */
+/* up close: the line-drawn figure in each lift, its muscles glowing, fading into the dark page */
 .upclose{overflow:hidden}
 .upclose .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,70px);align-items:center}
 .lit{position:relative;aspect-ratio:1/1;max-width:640px;width:100%;margin-left:auto}
-.lit::before{content:"";position:absolute;inset:-8%;background:radial-gradient(46% 46% at 58% 40%,rgba(255,255,255,.08),transparent 72%)}
-.lit img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;
- --m1:radial-gradient(50% 50% at 56% 44%,#000 30%,transparent 100%);--m2:linear-gradient(90deg,rgba(0,0,0,.25),#000 70%);
- -webkit-mask-image:var(--m1),var(--m2);mask-image:var(--m1),var(--m2);-webkit-mask-composite:source-in;mask-composite:intersect}
+.lit::before{content:"";position:absolute;inset:-6%;background:radial-gradient(44% 44% at 52% 46%,rgba(255,255,255,.06),transparent 72%)}
+.lit img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s;
+ -webkit-mask-image:radial-gradient(52% 54% at 50% 48%,#000 62%,transparent 100%);mask-image:radial-gradient(52% 54% at 50% 48%,#000 62%,transparent 100%)}
 .lit img.on{opacity:1}
-.coach{position:absolute;left:0;bottom:9%;width:min(330px,88%);padding:16px 18px;border-radius:12px}
+.lit img{object-position:85% 40%}
+@media(max-width:560px){.lit img{object-position:50% 30%}.coach{position:relative;left:auto;bottom:auto;margin:-4% auto 0;width:100%}}
+.coach{position:absolute;left:0;bottom:4%;width:min(320px,86%);padding:16px 18px;border-radius:12px}
 .coach .who{display:flex;justify-content:space-between;gap:12px;font:400 11.5px var(--mono);color:var(--mist)}
 .coach b{display:block;font:500 21px/1.2 Geist,sans-serif;margin:8px 0 2px;letter-spacing:-.01em}
 .coach p{margin:0;font-size:13.5px;color:var(--mist)}
 .coach .gauge{position:relative;height:1px;background:rgba(255,255,255,.22);margin:18px 0 8px}
 .coach .gauge i{position:absolute;top:-1px;height:3px;background:var(--tx);border-radius:2px;left:0;transition:width .9s}
 .coach .ends{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--mist)}
-.musrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:34px;max-width:560px}
-.musrow button{all:unset;cursor:pointer;text-align:center;font:400 11px var(--mono);color:var(--mist);border-radius:10px;padding-bottom:6px}
-.musrow button img{display:block;width:100%;aspect-ratio:1;object-fit:cover;-webkit-mask-image:radial-gradient(50% 50% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(50% 50% at 50% 50%,#000 40%,transparent 100%);opacity:.55;transition:opacity .3s}
-.musrow button[aria-pressed=true]{color:var(--tx)}.musrow button[aria-pressed=true] img,.musrow button:hover img{opacity:1}
+.musrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;margin-top:34px;max-width:520px}
+.musrow button{all:unset;cursor:pointer;text-align:center;font:400 11.5px var(--mono);color:var(--mist);border-radius:10px;padding:4px 0 8px;border:1px solid transparent;white-space:nowrap}
+.musrow button img{display:block;width:100%;aspect-ratio:1;object-fit:contain;margin-bottom:4px;opacity:.5;transition:opacity .3s;-webkit-mask-image:radial-gradient(50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(50% 50% at 50% 50%,#000 55%,transparent 100%)}
+.musrow button[aria-pressed=true]{color:var(--tx);border-color:rgba(236,239,242,.35)}
+.musrow button[aria-pressed=true] img,.musrow button:hover img{opacity:1}
 .musrow button:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
 @media(max-width:860px){.upclose .wrap{grid-template-columns:1fr}.lit{margin:0 auto}}
 </style>
@@ -441,30 +446,34 @@ footer{font-family:var(--mono);font-size:12px}
 <section class="upclose" id="upclose"><div class="wrap">
   <div class="rv">
     <div class="kicker"><i></i>On every exercise</div>
-    <h2>Every lift.<br><span>Up close.</span></h2>
-    <p class="lede">Open a set and the muscle it works is there behind it, lit and close, so you know where you should feel it. Pick a muscle to see it.</p>
-    <div class="musrow" id="musrow" role="group" aria-label="Muscle close-ups">
-      <button aria-pressed="true" data-m="hamstrings" data-ex="Conventional deadlift" data-w="305 lb × 5" data-h="Hamstrings, glutes, lower back" data-p="62"><img src="assets/closeup/hamstrings-s.webp" alt="" loading="lazy">Hamstrings</button>
-      <button aria-pressed="false" data-m="chest" data-ex="Bench press" data-w="190 lb × 8" data-h="Chest, shoulders, triceps" data-p="78"><img src="assets/closeup/chest-s.webp" alt="" loading="lazy">Chest</button>
-      <button aria-pressed="false" data-m="back" data-ex="Lat pulldown" data-w="120 lb × 8" data-h="Back, biceps" data-p="45"><img src="assets/closeup/back-s.webp" alt="" loading="lazy">Back</button>
-      <button aria-pressed="false" data-m="shoulders" data-ex="Overhead press" data-w="120 lb × 5" data-h="Shoulders, triceps" data-p="70"><img src="assets/closeup/shoulders-s.webp" alt="" loading="lazy">Shoulders</button>
-      <button aria-pressed="false" data-m="abs" data-ex="Hanging knee raise" data-w="Bodyweight × 10" data-h="Abs" data-p="30"><img src="assets/closeup/abs-s.webp" alt="" loading="lazy">Abs</button>
-      <button aria-pressed="false" data-m="quads" data-ex="Back squat" data-w="245 lb × 5" data-h="Quads, glutes" data-p="85"><img src="assets/closeup/quads-s.webp" alt="" loading="lazy">Quads</button>
+    <h2>Every lift.<br><span>Lit where you feel it.</span></h2>
+    <p class="lede">Every exercise shows the muscles it works, glowing on the figure, and how recovered they are before you start. Pick a lift to see it.</p>
+    <div class="musrow" id="musrow" role="group" aria-label="Exercises">
+      <button aria-pressed="true" data-m="squat-m" data-ex="Back squat" data-w="245 lb × 5" data-h="Quads, glutes" data-p="85"><img src="assets/figures/squat-m-s.webp" alt="" loading="lazy">Squat</button>
+      <button aria-pressed="false" data-m="bench-m" data-ex="Bench press" data-w="190 lb × 8" data-h="Chest, shoulders, triceps" data-p="78"><img src="assets/figures/bench-m-s.webp" alt="" loading="lazy">Bench</button>
+      <button aria-pressed="false" data-m="rdl-f" data-ex="Romanian deadlift" data-w="155 lb × 8" data-h="Hamstrings, glutes, lower back" data-p="62"><img src="assets/figures/rdl-f-s.webp" alt="" loading="lazy">Hinge</button>
+      <button aria-pressed="false" data-m="pullup-m" data-ex="Pull-up" data-w="Bodyweight × 8" data-h="Back, biceps" data-p="45"><img src="assets/figures/pullup-m-s.webp" alt="" loading="lazy">Pull-up</button>
+      <button aria-pressed="false" data-m="press-f" data-ex="Overhead press" data-w="85 lb × 6" data-h="Shoulders, triceps" data-p="70"><img src="assets/figures/press-f-s.webp" alt="" loading="lazy">Press</button>
+      <button aria-pressed="false" data-m="curl-m" data-ex="Dumbbell curl" data-w="30 lb × 10" data-h="Biceps, forearms" data-p="90"><img src="assets/figures/curl-m-s.webp" alt="" loading="lazy">Curl</button>
+      <button aria-pressed="false" data-m="run-f" data-ex="Easy run" data-w="3.1 mi at 9:05" data-h="Calves, quads, hamstrings" data-p="55"><img src="assets/figures/run-f-s.webp" alt="" loading="lazy">Run</button>
+      <button aria-pressed="false" data-m="plank-f" data-ex="Plank" data-w="1:15 hold" data-h="Abs, obliques" data-p="100"><img src="assets/figures/plank-f-s.webp" alt="" loading="lazy">Plank</button>
     </div>
   </div>
   <div class="lit rv" id="lit">
-    <img class="on" data-m="hamstrings" src="assets/closeup/hamstrings.webp" alt="A close-up of the figure's hamstrings, lit magenta and fading into the dark" loading="lazy">
-    <img data-m="chest" src="assets/closeup/chest.webp" alt="A close-up of the figure's chest, lit magenta and fading into the dark" loading="lazy">
-    <img data-m="back" src="assets/closeup/back.webp" alt="A close-up of the figure's back, lit magenta and fading into the dark" loading="lazy">
-    <img data-m="shoulders" src="assets/closeup/shoulders.webp" alt="A close-up of the figure's shoulders, lit magenta and fading into the dark" loading="lazy">
-    <img data-m="abs" src="assets/closeup/abs.webp" alt="A close-up of the figure's abs, lit magenta and fading into the dark" loading="lazy">
-    <img data-m="quads" src="assets/closeup/quads.webp" alt="A close-up of the figure's quads, lit magenta and fading into the dark" loading="lazy">
+    <img class="on" data-m="squat-m" src="assets/figures/squat-m.webp" alt="Wingman's line-drawn figure squatting with a barbell, quads and glutes lit" loading="lazy">
+    <img data-m="bench-m" src="assets/figures/bench-m.webp" alt="Wingman's line-drawn figure bench pressing, chest lit" loading="lazy">
+    <img data-m="rdl-f" src="assets/figures/rdl-f.webp" alt="Wingman's line-drawn figure in a Romanian deadlift, hamstrings and glutes lit" loading="lazy">
+    <img data-m="pullup-m" src="assets/figures/pullup-m.webp" alt="Wingman's line-drawn figure doing a pull-up, back lit" loading="lazy">
+    <img data-m="press-f" src="assets/figures/press-f.webp" alt="Wingman's line-drawn figure pressing a barbell overhead, shoulders lit" loading="lazy">
+    <img data-m="curl-m" src="assets/figures/curl-m.webp" alt="Wingman's line-drawn figure curling a dumbbell, biceps lit" loading="lazy">
+    <img data-m="run-f" src="assets/figures/run-f.webp" alt="Wingman's line-drawn figure running, legs lit" loading="lazy">
+    <img data-m="plank-f" src="assets/figures/plank-f.webp" alt="Wingman's line-drawn figure holding a plank, abs lit" loading="lazy">
     <div class="coach glass" aria-live="polite">
-      <div class="who"><span id="coEx">Conventional deadlift</span><span>Suggested today</span></div>
-      <b id="coW">305 lb × 5</b>
-      <p id="coH">Hamstrings, glutes, lower back</p>
-      <div class="gauge"><i id="coG" style="width:62%"></i></div>
-      <div class="ends"><span>Recovery</span><span id="coP">62% recovered</span></div>
+      <div class="who"><span id="coEx">Back squat</span><span>Suggested today</span></div>
+      <b id="coW">245 lb × 5</b>
+      <p id="coH">Quads, glutes</p>
+      <div class="gauge"><i id="coG" style="width:85%"></i></div>
+      <div class="ends"><span>Recovery</span><span id="coP">85% recovered</span></div>
     </div>
   </div>
 </div></section>
