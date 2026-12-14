@@ -158,6 +158,25 @@ footer{border-top:1px solid var(--seam);margin-top:90px;padding:26px 0;color:var
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 footer .legal{display:flex;flex-wrap:wrap;gap:6px 20px}footer .legal a{color:var(--mist);text-decoration:none;min-height:24px}footer .legal a:hover{color:var(--tx)}
 
+/* what it does for you */
+.feats h2.top{margin:0 0 clamp(40px,6vw,84px)}
+.feat{align-items:center;row-gap:28px;padding:clamp(36px,5vw,64px) max(4vw,18px);border-top:1px solid var(--seam)}
+.feat .txt{grid-column:1/7}
+.feat .ph2{grid-column:8/12;justify-self:center}
+.feat.flip .txt{grid-column:7/13;grid-row:1}
+.feat.flip .ph2{grid-column:2/6;grid-row:1}
+.feat h3{font-size:clamp(26px,2.9vw,40px);line-height:1.08;letter-spacing:-.025em;font-weight:500;margin:0}
+.feat h3 span{color:var(--mist)}
+.feat .lede{max-width:460px}
+.feat .stat{max-width:460px}
+.ph2{width:min(100%,280px);aspect-ratio:660/1435;border-radius:34px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#13181D;box-shadow:0 50px 90px -30px #000}
+.ph2 img,.ph2 video{width:100%;height:100%;object-fit:cover;display:block}
+.feat.big .ph2{width:min(100%,330px);box-shadow:0 0 120px -20px rgba(194,28,168,.45),0 50px 90px -30px #000}
+@media(max-width:760px){
+ .feat .txt,.feat.flip .txt{grid-column:1/13;grid-row:1}
+ .feat .ph2,.feat.flip .ph2{grid-column:1/13;grid-row:2;width:min(72vw,280px)}
+ .feat.big .ph2{width:min(80vw,320px)}
+}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
@@ -186,7 +205,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 20px}footer .legal a{color:var
 <body>
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#top"><span class="m" id="navMark"></span>Wingman <b>Coach</b></a>
-  <div class="links"><a href="#scenes">What it does</a><a href="#more">The app</a><a href="#list">Everything</a><a href="#faq">Questions</a></div>
+  <div class="links"><a href="#scenes">What it does</a><a href="#features">Features</a><a href="#more">The app</a><a href="#list">Everything</a><a href="#faq">Questions</a></div>
   <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h3l5-4v14l-5-4H4z"/><path id="sndW" d="M16 9l5 6M21 9l-5 6"/></svg><span>Sound off</span></button>
 </div></nav>
 
@@ -198,7 +217,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 20px}footer .legal a{color:var
     <div class="herotxt">
       <p class="eyebrow">Coming soon to iPhone</p>
       <h1>Your day, planned.<br><span>Your training, coached.</span></h1>
-      <p class="lede">Wingman plans your workouts, your meals and the rest of your day around how you slept and how you feel. One calm app in place of four.</p>
+      <p class="lede">Wingman plans your workouts, your meals and the rest of your day around how you slept and how you feel. AI writes and updates your workouts, a photo logs your meal, and friends keep you going. One calm app in place of four.</p>
       <div class="cta"><a class="btn" href="#scenes">See what it does</a><button class="tlink" id="tryRest">Hear the rest timer</button></div>
     </div>
     <dl class="specs">
@@ -258,6 +277,52 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 20px}footer .legal a{color:var
   </div>
 </section>
 
+<section class="feats" id="features" aria-label="What Wingman does for you">
+  <div class="wrap rv"><h2 class="top">What it does for you.<br><span>Six things worth the download.</span></h2></div>
+  <div class="wrap g12 feat rv">
+    <div class="txt"><p class="idx">01</p>
+      <h3>Workouts written for you.<br><span>And rewritten as you go.</span></h3>
+      <p class="lede">Say what you feel like, such as “quick upper body, shoulder’s a bit sore,” and Wingman writes the workout. It sets every weight from your last lifts, then reshapes the plan when you’re tired, short on time or sore.</p>
+      <p class="stat"><span class="num">30</span><small>minutes, upper body, sore shoulder left out</small></p></div>
+    <div class="ph2"><img src="assets/app/feat-describe.webp" alt="Describe today’s workout: a quick upper body plan Wingman wrote from one sentence" loading="lazy"></div>
+  </div>
+  <div class="wrap g12 feat rv flip big">
+    <div class="txt"><p class="idx">02</p>
+      <h3>See every muscle work.<br><span>Turn him any way you like.</span></h3>
+      <p class="lede">The figure goes through each exercise with you and lights the muscles it works: quads and glutes on a squat, chest on the bench, back on a pull-up. Drag to turn him and see it from any side.</p>
+      <p class="stat"><span class="num">14</span><small>muscle groups, lit as you train</small></p></div>
+    <div class="ph2"><video id="figVid" muted loop playsinline preload="none" poster="assets/app/figure-moving.webp" aria-label="The Wingman figure doing a bench press, a pull-up, a Romanian deadlift and a squat, with the working muscles lit"><source src="assets/app/figure-moving.mp4" type="video/mp4"></video></div>
+  </div>
+  <div class="wrap g12 feat rv">
+    <div class="txt"><p class="idx">03</p>
+      <h3>Snap your plate.<br><span>Get the macros.</span></h3>
+      <p class="lede">Take a photo of your meal. Wingman lists each food with a portion, its calories and protein, and flags anything it had to guess so you can check it before it’s logged.</p>
+      <p class="stat"><span class="num">61 g</span><small>protein, read from one photo</small></p></div>
+    <div class="ph2"><img src="assets/app/feat-food.webp" alt="Photo of food: chicken, rice, broccoli and olive oil found, with calories and protein" loading="lazy"></div>
+  </div>
+  <div class="wrap g12 feat rv flip">
+    <div class="txt"><p class="idx">04</p>
+      <h3>Train with friends.<br><span>Keep each other going.</span></h3>
+      <p class="lede">Follow friends, see what they lifted, and copy a workout with one tap. Every week starts a new points board, so there’s always someone to catch.</p>
+      <p class="stat"><span class="num">1 tap</span><small>to copy a friend’s workout</small></p></div>
+    <div class="ph2"><img src="assets/app/extra-friends.webp" alt="Friends: this week’s points board and people you follow" loading="lazy"></div>
+  </div>
+  <div class="wrap g12 feat rv">
+    <div class="txt"><p class="idx">05</p>
+      <h3>Set a goal.<br><span>Wingman plans the way there.</span></h3>
+      <p class="lede">Pick a weight and body fat by a date. Wingman sets your daily calories, protein and pace to reach it, and shows how far you have left on the Body tab.</p>
+      <p class="stat"><span class="num">12</span><small>weeks to 178 lb at 14% body fat</small></p></div>
+    <div class="ph2"><img src="assets/app/feat-goal.webp" alt="Food plan: a goal of 178 pounds and 14% body fat by March, with the daily calories and protein that get there" loading="lazy"></div>
+  </div>
+  <div class="wrap g12 feat rv flip">
+    <div class="txt"><p class="idx">06</p>
+      <h3>Check your form.<br><span>Rep by rep.</span></h3>
+      <p class="lede">Film a set and Wingman scores every rep: the set-up, the drive, the stand and the way down, with a trace of how you moved.</p>
+      <p class="stat"><span class="num">100</span><small>on every rep of a clean Romanian deadlift</small></p></div>
+    <div class="ph2"><img src="assets/app/extra-form-report.webp" alt="A form report for a Romanian deadlift, scored rep by rep" loading="lazy"></div>
+  </div>
+</section>
+
 <section class="gal" id="more"><div class="wrap">
   <div class="galhead rv"><h2>The app.<br><span>Real screens, sample data.</span></h2><div class="galbtn"><button class="btn line" id="gPrev" aria-label="Previous screens">←</button><button class="btn line" id="gNext" aria-label="Next screens">→</button></div></div>
 </div>
@@ -284,7 +349,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 20px}footer .legal a{color:var
 </div></section>
 
 <section id="list" style="padding-top:0"><div class="wrap">
-  <div class="head g12 rv"><h2>The long list.</h2><p class="lede">Everything it does, in five parts. Switch off any part you don't want, and the app forgets it's there.</p></div>
+  <div class="head g12 rv"><h2>The long list.</h2><p class="lede">Everything it does, in six parts. Switch off any part you don't want, and the app forgets it's there.</p></div>
   <div class="list" id="groups"></div>
 </div></section>
 
@@ -392,6 +457,7 @@ const G=[
  ['Food','Photos, labels, recipes and water',[['Three ways to log','Describe it, photograph the plate, or photograph the label.'],['Recipes and a meal plan','Plan the week, fill the gaps with one tap, and get a grocery list.'],['Water and supplements','Quick taps for glasses, and what is in your pre-workout.'],['Apple Health','Meals go to Apple Health, and food from other apps comes in.']]],
  ['Body','The figure, recovery and progress',[['The figure','A sculpted 3D body that lights the muscles each exercise works.'],['Recovery by muscle','Sore spots you mark are kept out of tomorrow.'],['Weight and body fat','Trends from a smart scale through Apple Health.'],['Baselines','Your best lifts and how they have moved, in one place.']]],
  ['Your day','Briefing, wind-down, calendar and habits',[['Morning briefing','The weather, your day and your workout before you get up.'],['Evening wind-down','Tomorrow at a glance, with reminders set in one tap.'],['Calendar and Reminders','Training fits around what is already on your day.'],['Habits','Reading, steps, water or anything else, with days off that do not break the run.'],['Ask your Wingman','Ask about your training or your week in plain words.']]],
+ ['Friends','Follow, share and a weekly board',[['Follow friends','Find people from your contacts, or share a link. Profiles are private until you accept.'],['Share workouts','Friends see what you lifted, and copy a workout with one tap.'],['Weekly points','A new board every Monday, from the workouts you share.'],['Streaks','How many days in a row each friend has trained.']]],
  ['Extras','Runs, swims, stamps and the Lock Screen',[['Runs, walks, hikes and rides','Big buttons while you move, then a glowing map of the route.'],['Swims','Pool lengths and strokes from your Apple Watch, or logged by hand.'],['Stamps','Lots of them. Some silly, some hard, many hidden.'],['Widgets and Live Activities','Your rest timer and your day on the Lock Screen.'],['Siri and Shortcuts','"Log a glass of water." "Start my workout."']]]];
 $('#groups').innerHTML=G.map((g,i)=>'<details'+(i===0?' open':'')+'><summary><span><b>'+g[0]+'</b><small>'+g[1]+'</small></span><span class="pm">+</span></summary><div class="items">'+g[2].map(x=>'<div><b>'+x[0]+'</b>'+x[1]+'</div>').join('')+'</div></details>').join('');
 const F=[
@@ -408,6 +474,8 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
   if(e.target.contains($('#closeMark'))&&close)close.play('boot',{hold:.3});
   if(e.target.contains($('#bigMark'))&&big&&!started){started=true;if(!RM)next()}}}),{threshold:.15});
 $$('.rv').forEach(el=>io.observe(el));
+const fv=$('#figVid');
+if(fv&&!RM){fv.preload='auto';new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)fv.play().catch(()=>{});else fv.pause()}),{threshold:.35}).observe(fv)}
 addEventListener('scroll',()=>$('#nav').classList.toggle('lined',scrollY>10),{passive:true});
 }
 </script>
