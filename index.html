@@ -186,11 +186,49 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 20px}footer .legal a{color:var
 .feat .stat{max-width:460px}
 .ph2{width:min(100%,280px);aspect-ratio:660/1435;border-radius:34px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#13181D;box-shadow:0 50px 90px -30px #000}
 .ph2 img,.ph2 video{width:100%;height:100%;object-fit:cover;display:block}
-.feat.big .ph2{width:min(100%,330px);box-shadow:0 0 120px -20px rgba(194,28,168,.45),0 50px 90px -30px #000}
 @media(max-width:760px){
  .feat .txt,.feat.flip .txt{grid-column:1/13;grid-row:1}
  .feat .ph2,.feat.flip .ph2{grid-column:1/13;grid-row:2;width:min(72vw,280px)}
- .feat.big .ph2{width:min(80vw,320px)}
+}
+/* the lift story: the 3D figure lifts as you scroll (figure-scroll.js) */
+#figLayer{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity .25s}
+#figShadow{position:fixed;left:0;top:0;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),rgba(194,28,168,.12) 55%,transparent 72%);opacity:0;will-change:transform}
+.nogl .story .fallback{opacity:1}
+.story{height:calc(100vh + 7*80vh);position:relative;border-top:1px solid var(--seam)}
+.story .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.story .pin::before{content:"";position:absolute;inset:0;background:radial-gradient(38% 56% at 72% 52%,rgba(194,28,168,.14),transparent 70%);pointer-events:none}
+.story .pin>.wrap{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;padding-top:68px}
+.storytxt{display:grid;grid-template-columns:18px minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:center}
+.rail{position:relative;height:min(46vh,360px);display:flex;flex-direction:column;justify-content:space-between;align-items:center}
+.rail::before,.rail b{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.1);border-radius:2px}
+.rail b{background:var(--mag-hi);transform-origin:top;transform:scaleY(0)}
+.rail i{position:relative;width:12px;height:12px;border-radius:50%;background:var(--night);border:2px solid rgba(255,255,255,.22);transition:.3s}
+.rail i.on{border-color:var(--mag-hi);background:var(--mag);box-shadow:0 0 0 5px rgba(194,28,168,.18)}
+.lpanes{display:grid}
+.lpane{grid-area:1/1;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s;pointer-events:none}
+.lpane.on{opacity:1;transform:none;pointer-events:auto}
+.lpane h2{font-size:clamp(34px,4.2vw,54px)}
+.lkick{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mist);margin-bottom:14px}
+.lkick i{width:7px;height:7px;border-radius:50%;background:var(--mag-hi)}
+.lbig{display:flex;align-items:baseline;gap:14px;margin:22px 0 4px}
+.lbig .num{font-size:clamp(58px,7.4vw,104px);line-height:.9}
+.lbig small{font-size:15px;color:var(--mist)}
+.lpane .lede{margin-top:14px;max-width:440px}
+.ltag{white-space:nowrap;display:inline-block;height:20px;line-height:20px;padding:0 9px;border-radius:6px;font-size:11px;background:rgba(255,255,255,.08);color:var(--tx)}
+.ltag.ok{background:rgba(79,210,126,.14);color:#8BE5AA}
+#slotStory{position:absolute;right:0;top:calc(68px + 4vh);bottom:3vh;width:52%}
+.story .fallback{position:absolute;right:8%;bottom:3vh;height:80vh;opacity:0;-webkit-mask-image:radial-gradient(58% 64% at 50% 46%,#000 58%,transparent 100%);mask-image:radial-gradient(58% 64% at 50% 46%,#000 58%,transparent 100%)}
+.anchor{display:block;height:1px}
+@media(max-width:760px){
+ .story .pin>.wrap{grid-template-columns:1fr;align-items:end;padding-bottom:22px}
+ .story .pin::before{background:radial-gradient(60% 40% at 50% 34%,rgba(194,28,168,.16),transparent 70%)}
+ #slotStory{left:0;width:100%;top:66px;bottom:auto;height:min(58vh,560px)}
+ .storytxt{grid-template-columns:1fr;padding:18px 18px 20px;border-radius:24px;background:rgba(27,33,39,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--seam)}
+ .rail{flex-direction:row;height:auto;width:120px;order:-1;margin-bottom:-6px}
+ .rail::before,.rail b{left:0;right:0;top:50%;bottom:auto;width:auto;height:2px;margin:-1px 0 0}
+ .rail b{transform-origin:left}
+ .lpane h2{font-size:28px}.lbig{margin:12px 0 0}.lbig .num{font-size:52px}.lpane .lede{font-size:15px;margin-top:8px}.lkick{display:none}
+ .story .fallback{right:auto;left:50%;transform:translateX(-50%);height:56vh;top:66px}
 }
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .rv.in{opacity:1;transform:none}
@@ -218,6 +256,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 20px}footer .legal a{color:var
 </style>
 </head>
 <body>
+<canvas id="figLayer" aria-hidden="true"></canvas><div id="figShadow" aria-hidden="true"></div>
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#top"><span class="m" id="navMark"></span>Wingman <b>Coach</b></a>
   <div class="links"><a href="#scenes">What it does</a><a href="#features">Features</a><a href="#more">The app</a><a href="#list">Everything</a><a href="#faq">Questions</a></div>
@@ -301,36 +340,70 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 20px}footer .legal a{color:var
       <p class="stat"><span class="num">30</span><small>minutes, upper body, sore shoulder left out</small></p></div>
     <div class="ph2"><img src="assets/app/feat-describe.webp" alt="Describe today’s workout: a quick upper body plan Wingman wrote from one sentence" loading="lazy"></div>
   </div>
-  <div class="wrap g12 feat rv flip big">
-    <div class="txt"><p class="idx">02</p>
-      <h3>See every muscle work.<br><span>Turn him any way you like.</span></h3>
-      <p class="lede">The figure goes through each exercise with you and lights the muscles it works: quads and glutes on a squat, chest on the bench, back on a pull-up. Drag to turn him and see it from any side.</p>
-      <p class="stat"><span class="num">14</span><small>muscle groups, lit as you train</small></p></div>
-    <div class="ph2"><video id="figVid" muted loop playsinline preload="none" poster="assets/app/figure-moving.webp" aria-label="The Wingman figure doing a bench press, a pull-up, a Romanian deadlift and a squat, with the working muscles lit"><source src="assets/app/figure-moving.mp4" type="video/mp4"></video></div>
+<i class="anchor" id="awayIn"></i>
+<div class="story" id="story" aria-label="How Wingman coaches a workout">
+ <div class="pin"><div class="wrap">
+  <div class="storytxt">
+   <div class="rail" aria-hidden="true"><b></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="lpanes">
+    <div class="lpane on"><div class="lkick"><i></i>Back squat, set 4 of 5</div>
+     <h2>It picks the weight.<br><span>You lift it.</span></h2>
+     <div class="lbig"><span class="num">245</span><small>lb × 5 <span class="ltag">+5 lb, Wingman</span></small></div>
+     <p class="lede">You slept well and your legs have had three days off, so today goes up 5 lb. Type your own number and yours wins.</p></div>
+    <div class="lpane"><div class="lkick"><i></i>Deadlift, set 2 of 3</div>
+     <h2>It reads your recovery.<br><span>Then it plans.</span></h2>
+     <div class="lbig"><span class="num">315</span><small>lb × 3 <span class="ltag ok">Held, sore back</span></small></div>
+     <p class="lede">You marked your lower back sore on Tuesday, so the pull stays where it was. Sleep, rest and soreness all count before a number shows up.</p></div>
+    <div class="lpane"><div class="lkick"><i></i>Barbell row, set 2 of 4</div>
+     <h2>It balances your week.<br><span>Push and pull.</span></h2>
+     <div class="lbig"><span class="num">155</span><small>lb × 8, back and biceps</small></div>
+     <p class="lede">Wingman keeps count of the work each muscle gets, so your back keeps up with your chest and nothing is left behind.</p></div>
+    <div class="lpane"><div class="lkick"><i></i>Overhead press, set 3 of 4</div>
+     <h2>It times your rest.<br><span>Right for each lift.</span></h2>
+     <div class="lbig"><span class="num" id="storyRest">1:30</span><small>rest, then 95 lb × 8</small></div>
+     <p class="lede">Tap done on a set and the timer starts at the right length for that lift. It chimes when you are ready, even from the Lock Screen.</p></div>
+    <div class="lpane"><div class="lkick"><i></i>Barbell curl, set 1 of 3</div>
+     <h2>It shows what's working.<br><span>Muscle by muscle.</span></h2>
+     <div class="lbig"><span class="num">75</span><small>lb × 10, biceps and forearms</small></div>
+     <p class="lede">Every exercise lights up the muscles it works on your own 3D figure, so you can see where today's effort went and what needs rest.</p></div>
+    <div class="lpane"><div class="lkick"><i></i>Split squat, set 1 of 3</div>
+     <h2>Swap anything.<br><span>It's your workout.</span></h2>
+     <div class="lbig"><span class="num">10</span><small>each leg, body weight</small></div>
+     <p class="lede">Not in the mood for split squats? Press and hold to change one for another that fits the day. The same exercise never shows up twice.</p></div>
+    <div class="lpane"><div class="lkick"><i></i>Easy run, mile 2</div>
+     <h2>Runs and rides too.<br><span>Swims and hikes as well.</span></h2>
+     <div class="lbig"><span class="num">8:12</span><small>a mile, 2.4 mi so far</small></div>
+     <p class="lede">Big buttons while you move, live pace and laps, then a glowing map of where you went.</p></div>
+   </div>
   </div>
+  <div id="slotStory"></div>
+  <img class="fallback" src="assets/fig.webp" alt="" width="390" height="737">
+ </div></div>
+</div>
+<i class="anchor" id="awayOut"></i>
   <div class="wrap g12 feat rv">
-    <div class="txt"><p class="idx">03</p>
+    <div class="txt"><p class="idx">02</p>
       <h3>Snap your plate.<br><span>Get the macros.</span></h3>
       <p class="lede">Take a photo of your meal. Wingman lists each food with a portion, its calories and protein, and flags anything it had to guess so you can check it before it’s logged.</p>
       <p class="stat"><span class="num">61 g</span><small>protein, read from one photo</small></p></div>
     <div class="ph2"><img src="assets/app/feat-food.webp" alt="Photo of food: chicken, rice, broccoli and olive oil found, with calories and protein" loading="lazy"></div>
   </div>
   <div class="wrap g12 feat rv flip">
-    <div class="txt"><p class="idx">04</p>
+    <div class="txt"><p class="idx">03</p>
       <h3>Train with friends.<br><span>Keep each other going.</span></h3>
       <p class="lede">Follow friends, see what they lifted, and copy a workout with one tap. Every week starts a new points board, so there’s always someone to catch.</p>
       <p class="stat"><span class="num">1 tap</span><small>to copy a friend’s workout</small></p></div>
     <div class="ph2"><img src="assets/app/extra-friends.webp" alt="Friends: this week’s points board and people you follow" loading="lazy"></div>
   </div>
   <div class="wrap g12 feat rv">
-    <div class="txt"><p class="idx">05</p>
+    <div class="txt"><p class="idx">04</p>
       <h3>Set a goal.<br><span>Wingman plans the way there.</span></h3>
       <p class="lede">Pick a weight and body fat by a date. Wingman sets your daily calories, protein and pace to reach it, and shows how far you have left on the Body tab.</p>
       <p class="stat"><span class="num">12</span><small>weeks to 178 lb at 14% body fat</small></p></div>
     <div class="ph2"><img src="assets/app/feat-goal.webp" alt="Food plan: a goal of 178 pounds and 14% body fat by March, with the daily calories and protein that get there" loading="lazy"></div>
   </div>
   <div class="wrap g12 feat rv flip">
-    <div class="txt"><p class="idx">06</p>
+    <div class="txt"><p class="idx">05</p>
       <h3>Check your form.<br><span>Rep by rep.</span></h3>
       <p class="lede">Film a set and Wingman scores every rep: the set-up, the drive, the stand and the way down, with a trace of how you moved.</p>
       <p class="stat"><span class="num">100</span><small>on every rep of a clean Romanian deadlift</small></p></div>
@@ -393,6 +466,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 20px}footer .legal a{color:var
 
 <script src="wingman-mark.js"></script>
 <script src="neon-depth.js"></script>
+<script src="figure-scroll.js" defer></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -489,8 +563,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
   if(e.target.contains($('#closeMark'))&&close)close.play('boot',{hold:.3});
   if(e.target.contains($('#bigMark'))&&big&&!started){started=true;if(!RM)next()}}}),{threshold:.15});
 $$('.rv').forEach(el=>io.observe(el));
-const fv=$('#figVid');
-if(fv&&!RM){fv.preload='auto';new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)fv.play().catch(()=>{});else fv.pause()}),{threshold:.35}).observe(fv)}
 addEventListener('scroll',()=>$('#nav').classList.toggle('lined',scrollY>10),{passive:true});
 }
 </script>
