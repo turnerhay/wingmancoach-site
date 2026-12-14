@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wingman Coach</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -38,8 +41,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible,.strip:focus-visible{
 .paper{background:var(--paper);color:var(--ink);color-scheme:light}
 .paper h2 span{color:var(--inkmist)}.paper .lede,.paper .note{color:var(--inkmist)}
 
-nav{position:sticky;top:0;z-index:20;background:rgba(7,9,11,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:border-color .3s}
-nav.lined{border-color:var(--seam)}
+nav{position:sticky;top:0;z-index:20;background:rgba(7,9,11,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:border-color .3s,background-color .3s}
+nav.lined{border-color:var(--seam);background:rgba(7,9,11,.94)}
 nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;letter-spacing:-.01em}
 .brand .m{width:26px;height:26px}.brand b{font-weight:300;color:var(--mist)}
