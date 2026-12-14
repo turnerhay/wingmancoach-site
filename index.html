@@ -8,580 +8,285 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Doto:wght@800&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, sure, a little cinematic; plain words, short sentences.
-   IDEA: the app's own hangar at dusk: gunmetal, glass, one magenta course line.
-   PICTURE: the clay figure under a spotlight with the live rest timer floating over it; the living W.
-   COLOUR and TYPE: Hangar greys, avionics magenta only for actions and live things; Geist words, Doto big numbers.
-   LAYOUT: HangarSlot rhythm: nav, hero, ticker, four jobs, the app, the logo, the list, privacy, questions, close. */
-:root{color-scheme:dark;--night:#13181D;--hull:#1B2127;--rivet:#2C343C;--seam:rgba(255,255,255,.08);
---tx:#ECEFF2;--mist:#8D98A2;--dim:#5E6872;--mag:#C21CA8;--mag-hi:#E04BC6;--mag-soft:rgba(194,28,168,.16);
---food:#E5A440;--water:#3FC6DC;--done:#4FD27E;
---glass:rgba(30,36,43,.5);--r:22px}
+/* VOICE: calm, sure, plain words, short sentences.
+   IDEA: Wingman's own line drawings, up close, on black. They have depth: they turn a little as you scroll.
+   COLOUR: black, white and greys. Magenta only where something is live: the lights on the lines, the muscle you worked, the W.
+   TYPE: Geist in five styles (giant word, heading, body, small note, button); Doto for big numbers only.
+   LAYOUT: 12 columns. Dark close-ups, then pale paper bands. */
+:root{color-scheme:dark;--night:#07090B;--hull:#0E1114;--seam:rgba(255,255,255,.12);
+--tx:#F2F3F5;--mist:#9299A1;--dim:#5E6670;--mag:#C21CA8;--mag-hi:#E04BC6;--done:#4FD27E;
+--paper:#D6D9DC;--ink:#0B0D0F;--inkmist:#4C535A}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--night);color:var(--tx);font:400 16px/1.55 Geist,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(4vw,18px)}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,1.6vw,24px)}
 .num{font-family:Doto,monospace;font-weight:800;letter-spacing:.02em}
-.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--seam);box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
-.pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 8px 0 22px;border-radius:999px;font:500 15px Geist,sans-serif;text-decoration:none;border:0;cursor:pointer;color:var(--tx)}
-.pill .go{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16)}
-.pill.solid{background:var(--mag);box-shadow:0 10px 30px -8px rgba(194,28,168,.6),inset 0 1px 0 rgba(255,255,255,.25)}
-.pill.solid:hover{background:#cf25b4}
-.pill.ghost{padding:0 22px;background:rgba(255,255,255,.06);border:1px solid var(--seam)}
-.pill.ghost:hover{background:rgba(255,255,255,.1)}
-button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--mag-hi);outline-offset:3px}
 h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
-h2{font-size:clamp(34px,4.6vw,56px);line-height:1.04;letter-spacing:-.03em}
-h2 span,h1 span{color:rgba(236,239,242,.5)}
-.lede{color:var(--mist);font-size:17px;max-width:560px;margin:18px 0 0}
-.kicker{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mist);margin-bottom:18px}
-.kicker i{width:7px;height:7px;border-radius:50%;background:var(--mag-hi);box-shadow:0 0 0 4px var(--mag-soft)}
-section{padding:clamp(96px,13vw,168px) 0}
+h2{font-size:clamp(32px,4vw,54px);line-height:1.04;letter-spacing:-.03em}
+h2 span,h1 span{color:var(--mist)}
+.lede{color:var(--mist);font-size:16px;max-width:440px;margin:16px 0 0}
+.note{font-size:13px;color:var(--mist);margin:0}
+section{padding:clamp(72px,10vw,136px) 0;position:relative}
+button:focus-visible,a:focus-visible,summary:focus-visible,.strip:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:0;background:var(--tx);color:var(--ink);font:500 15px Geist,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#fff}
+.btn.line{background:none;color:var(--tx);border:1px solid var(--seam);min-width:48px;padding:0 14px}.btn.line:hover{background:rgba(255,255,255,.07)}
+.tlink{background:none;border:0;padding:0 2px;min-height:48px;color:var(--tx);font:400 15px Geist,sans-serif;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:5px;cursor:pointer}
+.tlink:hover{text-decoration-color:#fff}
+.paper{background:var(--paper);color:var(--ink);color-scheme:light}
+.paper h2 span{color:var(--inkmist)}.paper .lede,.paper .note{color:var(--inkmist)}
 
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(19,24,29,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav{position:sticky;top:0;z-index:20;background:rgba(7,9,11,.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:border-color .3s}
 nav.lined{border-color:var(--seam)}
-nav .wrap{display:flex;align-items:center;gap:20px;height:68px}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;letter-spacing:-.01em}
-.brand .m{width:30px;height:30px}
-.brand b{font-weight:300;color:var(--mist)}
-.links{display:flex;gap:26px;margin:0 auto;font-size:14.5px;color:var(--mist)}
+.brand .m{width:26px;height:26px}.brand b{font-weight:300;color:var(--mist)}
+.links{display:flex;gap:26px;margin-left:auto;font-size:14px;color:var(--mist)}
 .links a{text-decoration:none}.links a:hover{color:var(--tx)}
-.snd{min-height:40px;padding:0 14px;gap:8px;font-size:13.5px;background:rgba(255,255,255,.06);border:1px solid var(--seam)}
-.snd svg{width:16px;height:16px}
-.snd[aria-pressed=true]{background:var(--mag-soft);border-color:rgba(224,75,198,.45)}
-.links a,.snd{white-space:nowrap}
-@media(max-width:1100px){.links{gap:18px;font-size:14px}.links a:nth-child(3),.links a:nth-child(4){display:none}}
+.snd{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px;background:none;border:0;color:var(--mist);font:400 14px Geist,sans-serif;cursor:pointer}
+.snd:hover,.snd[aria-pressed=true]{color:var(--tx)}.snd svg{width:16px;height:16px}
 @media(max-width:860px){.links{display:none}.snd{margin-left:auto}}
 
+/* the drawings */
+.shot{position:absolute;inset:0;pointer-events:none}
+.shot canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}
+.shot.ready canvas{opacity:1}
+
 /* hero */
-.hero{position:relative;padding:clamp(40px,6vw,72px) 0 0;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 40%,rgba(194,28,168,.13),transparent 60%),radial-gradient(40% 50% at 70% 30%,rgba(255,255,255,.06),transparent 70%);pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:center;position:relative}
-h1{font-size:clamp(44px,5.8vw,82px);line-height:.98;letter-spacing:-.045em;font-weight:600}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.stage{position:relative;height:clamp(520px,64vw,720px)}
-.nogl .stage img,.nogl .story .fallback{opacity:1}
-#figLayer{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;pointer-events:none;opacity:0;transition:opacity .25s}
-#figShadow{position:fixed;left:0;top:0;z-index:0;pointer-events:none;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),rgba(194,28,168,.12) 55%,transparent 72%);opacity:0;will-change:transform}
-header,section,footer,.ticker{position:relative}
-.hero::before{z-index:-1}
-.stage img{opacity:0;transition:opacity 1s;position:absolute;left:50%;bottom:0;height:100%;transform:translateX(-50%);--m1:radial-gradient(58% 64% at 50% 46%,#000 58%,transparent 100%);--m2:linear-gradient(180deg,transparent 0,#000 12%,#000 82%,transparent 100%);-webkit-mask-image:var(--m1),var(--m2);mask-image:var(--m1),var(--m2);-webkit-mask-composite:source-in;mask-composite:intersect;filter:contrast(1.06) brightness(.95)}
-.floor{position:absolute;left:10%;right:10%;bottom:6%;height:60px;background:radial-gradient(50% 50% at 50% 50%,rgba(194,28,168,.28),transparent 70%);filter:blur(10px)}
-.rest{position:absolute;left:0;bottom:14%;display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border-radius:999px;width:min(360px,100%)}
-.ring{width:58px;height:58px;flex:none;position:relative}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--mist)}
-.rest .num{font-size:46px;line-height:1}
-.rest small{display:block;color:var(--mist);font-size:12.5px;margin-top:4px}
-.rest.go .num{color:var(--done)}
-.chip{position:absolute;right:2%;top:16%;padding:12px 16px;border-radius:18px;font-size:13px;line-height:1.35;min-width:178px;transition:opacity .4s}.chip.fade{opacity:0}.chip .mus{display:block;color:var(--mist);font-size:12px;margin-top:6px}
-.chip .num{font-size:26px;display:block;margin:2px 0}
-.tag{white-space:nowrap;display:inline-block;height:20px;line-height:20px;padding:0 9px;border-radius:999px;font-size:11px;background:var(--mag-soft);color:#F1A6E3}
-.tag.ok{background:rgba(79,210,126,.14);color:#8BE5AA}
-@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.stage{height:500px;margin-top:8px}.chip{right:0;min-width:0;padding:10px 12px}.stage img{left:26%}}
+.hero{position:relative;min-height:max(100vh,620px);min-height:max(100svh,620px);margin-top:-60px;overflow:hidden;background:#000}
+.word{position:absolute;left:0;right:0;top:9vh;text-align:center;font:600 24.5vw/.86 Geist,sans-serif;letter-spacing:-.06em;color:#E4E6E9;white-space:nowrap;will-change:transform;text-shadow:0 0 .28em rgba(255,255,255,.22);user-select:none}
+.hero .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82) 0,rgba(0,0,0,.5) 26%,transparent 48%),linear-gradient(0deg,#000 0,rgba(0,0,0,.82) 15%,transparent 36%);pointer-events:none}
+.hero .wrap{position:relative;min-height:inherit;grid-template-rows:1fr auto;align-items:end;padding-top:84px;padding-bottom:26px}
+.herotxt{grid-column:1/6;grid-row:1;padding-bottom:40px}
+.eyebrow{margin:0 0 16px;font-size:13px;color:var(--mist)}
+h1{font-size:clamp(30px,3.3vw,50px);line-height:1.04;letter-spacing:-.035em}
+.hero .lede{max-width:400px}
+.cta{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:26px}
+.chip{transition:opacity .45s}.chip.fade{opacity:0}
+.chip .mus{display:flex;align-items:center;gap:8px;color:var(--tx)}.chip .mus::before{content:"";width:7px;height:7px;background:var(--mag-hi);box-shadow:0 0 10px var(--mag-hi)}
+.specs{grid-column:1/13;grid-row:2;margin:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:inherit;border-top:1px solid var(--seam);padding-top:16px}
+.specs>div{grid-column:span 3}
+.specs dt{font-size:24px;line-height:1}.specs dd{margin:6px 0 0;font-size:12.5px;color:var(--mist);line-height:1.4;max-width:220px}
+#heroRest.go dt{color:var(--done)}
 
-/* the lift story: the figure lifts as you scroll */
-.story{height:calc(100vh + 7*80vh);padding:0}
-.story .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.story .pin::before{content:"";position:absolute;inset:0;background:radial-gradient(38% 56% at 72% 52%,rgba(194,28,168,.12),transparent 70%),radial-gradient(30% 40% at 72% 40%,rgba(255,255,255,.05),transparent 70%);pointer-events:none}
-.story .pin>.wrap{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;padding-top:68px}
-.storytxt{display:grid;grid-template-columns:18px minmax(0,1fr);gap:clamp(22px,3vw,40px);align-items:center}
-.rail{position:relative;height:min(46vh,360px);display:flex;flex-direction:column;justify-content:space-between;align-items:center}
-.rail::before,.rail b{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.1);border-radius:2px}
-.rail b{background:var(--mag);transform-origin:top;transform:scaleY(0)}
-.rail i{position:relative;width:12px;height:12px;border-radius:50%;background:var(--night);border:2px solid rgba(255,255,255,.22);transition:.3s}
-.rail i:nth-child(3),.rail i:nth-child(7){border-radius:3px;transform:rotate(45deg) scale(.85)}.rail i:nth-child(5){border-radius:2px}
-.rail i.on{border-color:var(--mag-hi);background:var(--mag);box-shadow:0 0 0 5px var(--mag-soft)}
-.panes{display:grid}
-.pane{grid-area:1/1;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s;pointer-events:none}
+/* four close-ups, pinned */
+.scenes{height:calc(100vh + 4*110vh);padding:0;background:#000}
+.scenes .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.swords span{position:absolute;left:0;right:0;top:50%;text-align:center;font:600 min(calc(150vw / var(--n)),52vh)/.86 Geist,sans-serif;letter-spacing:-.06em;color:#1A1E22;white-space:nowrap;opacity:0;will-change:transform,opacity;user-select:none}
+.scenes .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.94) 0,rgba(0,0,0,.8) 26%,transparent 50%);pointer-events:none}
+.scenes .pin>.wrap{height:100%;align-items:center;position:relative;padding-top:60px}
+.panes{grid-column:1/5;grid-row:1;display:grid}
+.pane{grid-area:1/1;opacity:0;transform:translateY(22px);transition:opacity .5s,transform .5s;pointer-events:none}
 .pane.on{opacity:1;transform:none;pointer-events:auto}
-.pane h2{font-size:clamp(34px,4.2vw,54px)}
-.pane .big{display:flex;align-items:baseline;gap:14px;margin:22px 0 4px}
-.pane .big .num{font-size:clamp(58px,7.4vw,104px);line-height:.9}
-.pane .big small{font-size:15px;color:var(--mist)}
-.pane .lede{margin-top:14px;max-width:440px}
-.pane .kicker{margin-bottom:14px}
-#slotStory{position:absolute;right:0;top:calc(68px + 4vh);bottom:3vh;width:52%}
-.story .fallback{position:absolute;right:8%;bottom:3vh;height:80vh;opacity:0;-webkit-mask-image:radial-gradient(58% 64% at 50% 46%,#000 58%,transparent 100%);mask-image:radial-gradient(58% 64% at 50% 46%,#000 58%,transparent 100%)}
-.anchor{display:block;height:1px}
-#slotClose{position:absolute;right:max(3vw,calc((100vw - 1200px)/2));top:4%;height:clamp(420px,52vw,600px);width:min(26vw,320px);pointer-events:none}
+.idx{margin:0 0 18px;font-size:13px;color:var(--mist)}
+.scenes h2{font-size:clamp(30px,3.4vw,50px)}
+.scenes .lede{max-width:360px}
+.stat{display:flex;align-items:baseline;gap:14px;margin:30px 0 0;padding-top:16px;border-top:1px solid var(--seam);max-width:360px}
+.stat .num{font-size:44px;line-height:1}.stat small{font-size:12.5px;color:var(--mist);line-height:1.4}
+.phs{grid-column:10/13;grid-row:1;display:grid;justify-items:end;align-items:center;perspective:900px}
+.ph{grid-area:1/1;width:min(100%,236px);aspect-ratio:660/1435;border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.16);background:#0d1114;box-shadow:0 50px 90px -30px #000;opacity:0;will-change:transform,opacity}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.meter{position:absolute;left:max(4vw,18px);bottom:26px;display:flex;align-items:center;gap:12px;font-size:20px;color:var(--mist)}
+.meter i{width:120px;height:1px;background:rgba(255,255,255,.18);display:block}.meter b{display:block;height:1px;background:var(--mag-hi);transform-origin:left;transform:scaleX(0)}
 
-@media(max-width:760px){
- .story .pin>.wrap{grid-template-columns:1fr;align-items:end;padding-bottom:22px}
- .story .pin::before{background:radial-gradient(60% 40% at 50% 34%,rgba(194,28,168,.14),transparent 70%)}
- #slotStory{left:0;width:100%;top:66px;bottom:auto;height:min(58vh,560px)}
- .storytxt{grid-template-columns:1fr;padding:18px 18px 20px;border-radius:24px;background:rgba(27,33,39,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--seam)}
- .rail{flex-direction:row;height:auto;width:120px;order:-1;margin-bottom:-6px}
- .rail::before,.rail b{left:0;right:0;top:50%;bottom:auto;width:auto;height:2px;margin:-1px 0 0}
- .rail b{transform-origin:left}
- .pane h2{font-size:28px}.pane .big{margin:12px 0 0}.pane .big .num{font-size:52px}.pane .lede{font-size:15px;margin-top:8px}.pane .kicker{display:none}
- .story .fallback{right:auto;left:50%;transform:translateX(-50%);height:56vh;top:66px}
-}
+/* paper band: what you worked */
+.bodyb{padding-bottom:0}
+.bodyb .top{align-items:end;row-gap:24px}
+.bodyb .top h2{grid-column:1/8}
+.bodyb .top .side{grid-column:9/13}
+.bodyb .top .lede{margin:0}
+.rows{margin:22px 0 0;padding:0;list-style:none;font-size:13.5px}
+.rows li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid rgba(11,13,15,.16)}
+.rows li span:last-child{color:var(--inkmist)}
+.rows i{display:inline-block;width:8px;height:8px;margin-right:10px}
+.band{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(40px,6vw,80px);border-top:1px solid rgba(11,13,15,.16)}
+.band figure{position:relative;margin:0;height:clamp(380px,46vw,660px);overflow:hidden}
+.band figure+figure{border-left:1px solid rgba(11,13,15,.16)}
+.band figcaption{position:absolute;left:max(4vw,18px);bottom:18px;font-size:13px;color:var(--inkmist);background:var(--paper);padding:8px 12px 8px 0}
+.band figcaption b{display:block;color:var(--ink);font-weight:500}
 
-/* ticker */
-.ticker{border-block:1px solid var(--seam);overflow:hidden;padding:18px 0;background:var(--hull)}
-.ticker div{display:flex;gap:40px;width:max-content;animation:tick 48s linear infinite;color:var(--mist);font-size:15px;white-space:nowrap}
-.ticker span::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--mag);margin-left:40px;vertical-align:middle}
-@keyframes tick{to{transform:translateX(-50%)}}
-
-/* four jobs */
-.head{text-align:center;max-width:720px;margin:0 auto 56px}.head .lede{margin-inline:auto}
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.card{background:var(--hull);border:1px solid rgba(255,255,255,.05);border-radius:26px;padding:16px 16px 24px;display:flex;flex-direction:column}
-.card .vig{background:var(--night);border:1px solid rgba(255,255,255,.05);border-radius:18px;padding:14px;height:244px;margin-bottom:22px;overflow:hidden;position:relative}
-.card .vig.shot{padding:0;height:auto;aspect-ratio:1/0.9}.card .vig.shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
-.card h3{font-size:19px;letter-spacing:-.01em;padding:0 6px}
-.card p{margin:8px 0 0;padding:0 6px;color:var(--mist);font-size:15px}
-.card .lab{padding:0 6px;color:var(--dim);font-size:13px;margin-bottom:6px}
-@media(max-width:1020px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.grid4{grid-template-columns:1fr}}
-.set{white-space:nowrap;gap:8px;display:flex;align-items:center;justify-content:space-between;height:44px;border-bottom:1px solid var(--seam);font-size:12px;color:var(--mist);padding:0 6px}
-.set .num{font-size:22px;color:var(--tx)}
-.set.on{border:1px solid var(--mag);border-radius:999px;background:rgba(194,28,168,.08);box-shadow:0 0 22px -6px rgba(194,28,168,.5);height:48px;margin:6px 0;padding:0 8px 0 12px}
-.card .set{height:40px}.card .set.on{height:44px}.card .tag{font-size:10.5px;padding:0 7px}.card .stop{height:41px}
-.vt{font-size:12.5px;color:var(--mist);margin-bottom:8px}
-.mac{display:grid;grid-template-columns:62px 1fr 42px;align-items:center;gap:8px;font-size:12px;color:var(--mist);margin-top:9px}
-.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}.bar i{display:block;height:100%;background:var(--food);border-radius:9px}
-.line{position:relative;padding-left:58px}
-.line::before{content:"";position:absolute;left:46px;top:8px;bottom:8px;width:1.5px;background:var(--rivet)}
-.line .mg{position:absolute;left:46px;width:1.5px;background:var(--mag);top:118px;height:52px}
-.stop{position:relative;height:44px;display:flex;flex-direction:column;justify-content:center;font-size:13px}
-.stop em{position:absolute;left:-58px;width:36px;text-align:right;font-style:normal;font-size:11.5px;color:var(--dim)}
-.stop small{color:var(--dim);font-size:11.5px}
-.stop b{position:absolute;left:-17px;width:10px;height:10px;font-weight:400;background:var(--night);border:1.5px solid var(--mist);border-radius:50%}
-.stop b.sq{border-radius:2px}.stop b.am{border-color:var(--food)}
-.stop b.di{border-color:var(--mag-hi);background:var(--mag);transform:rotate(45deg);border-radius:2px}
-.stop.focus{background:rgba(255,255,255,.04);border-radius:12px;padding-left:10px;margin-left:-4px}
-.stop.focus b{left:-13px}.stop.focus em{left:-54px}
-
-/* app */
-.app .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(30px,6vw,90px);align-items:center}
-.tabs{margin-top:36px;display:grid;gap:8px}
-.tabs button{all:unset;cursor:pointer;display:block;padding:18px 22px;border-radius:20px;border:1px solid transparent;color:var(--mist)}
-.tabs button b{display:block;font-weight:500;font-size:19px;color:var(--tx);letter-spacing:-.01em}
-.tabs button p{margin:6px 0 0;font-size:15px;max-height:0;overflow:hidden;transition:max-height .4s}
-.tabs button[aria-selected=true]{background:var(--hull);border-color:rgba(255,255,255,.06)}
-.tabs button[aria-selected=true] p{max-height:120px}
-.tabs button:focus-visible{outline:2px solid var(--mag-hi)}
-.phone{width:min(360px,100%);aspect-ratio:1206/2622;margin:0 auto;border-radius:52px;padding:11px;background:linear-gradient(160deg,#3a4149,#171b20);box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06),0 0 90px -30px rgba(194,28,168,.35)}
-.scr{position:relative;height:100%;border-radius:42px;overflow:hidden;background:var(--night)}
-.scr .v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s;pointer-events:none}
-.scr .v.on{opacity:1;transform:none}
-.isl{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:20px;background:#000;z-index:3}
-.sb{position:absolute;top:15px;left:32px;right:30px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;z-index:2}
-.sky{position:absolute;inset:0 0 auto;height:230px;background:linear-gradient(180deg,#2a2440,#4a3350 45%,#13181D)}
-.sky svg{position:absolute;bottom:0;width:100%;height:120px}
-.v .t{font-size:13px;color:var(--mist);position:relative}
-.v h4{margin:2px 0 14px;font-weight:300;font-size:27px;letter-spacing:-.02em;position:relative}
-.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;margin-bottom:14px}
-.gl div{padding:10px;border-radius:16px;font-size:11px;color:var(--mist)}
-.gl .num{display:block;font-size:24px;color:var(--tx);line-height:1.1}
-.tb{position:absolute;left:14px;right:14px;bottom:16px;height:58px;border-radius:999px;display:flex;justify-content:space-around;align-items:center;font-size:10px;color:var(--mist)}
-.tb span{display:grid;justify-items:center;gap:3px}.tb span::before{content:"";width:18px;height:18px;border-radius:6px;border:1.6px solid currentColor}
-.tb .a{color:var(--mag-hi)}
-.food-pic{height:170px;border-radius:22px;background:radial-gradient(circle at 50% 55%,#e9dcc6 0 32%,#8a6a45 33% 36%,#2a2f35 37%);position:relative;overflow:hidden}
-.food-pic::before{content:"";position:absolute;inset:26% 30% 22% 30%;border-radius:50%;background:radial-gradient(circle at 35% 40%,#d38f4a 0 18%,transparent 19%),radial-gradient(circle at 62% 38%,#7fae5a 0 15%,transparent 16%),radial-gradient(circle at 55% 66%,#f3efe6 0 22%,transparent 23%),radial-gradient(circle at 30% 68%,#c45b3e 0 12%,transparent 13%)}
-.food-pic i{position:absolute;left:0;right:0;height:2px;background:var(--mag-hi);box-shadow:0 0 16px 4px rgba(224,75,198,.6);animation:scan 2.4s ease-in-out infinite alternate}
-@keyframes scan{from{top:8%}to{top:92%}}
-.mbtn{margin-top:16px;height:48px;border-radius:999px;background:var(--mag);display:grid;place-items:center;font-weight:500;font-size:15px}
-@media(max-width:860px){.app .wrap{grid-template-columns:1fr}}
-
-/* logo */
-
-.markbox{aspect-ratio:1;max-width:520px;width:100%;margin:0 auto;display:grid;place-items:center;border-radius:40px;background:radial-gradient(circle at 50% 45%,rgba(194,28,168,.16),transparent 65%),var(--hull);border:1px solid rgba(255,255,255,.05);position:relative}
-.markbox .bm{width:62%}
-@media(max-width:860px){.logo .wrap{grid-template-columns:1fr}}
-
-/* body band */
-.bodyb{background:var(--hull);border-block:1px solid var(--seam);padding:0;overflow:hidden}
-.bodyb .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px}
-.torso{position:relative;height:clamp(380px,46vw,560px)}
-.torso img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:radial-gradient(56% 58% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(56% 58% at 50% 50%,#000 45%,transparent 100%)}
-.torso .glow{position:absolute;inset:0;background:radial-gradient(22% 14% at 36% 32%,rgba(208,42,182,.85),transparent 70%),radial-gradient(22% 14% at 64% 32%,rgba(208,42,182,.85),transparent 70%);mix-blend-mode:color;animation:breathe 2.6s ease-in-out infinite;-webkit-mask-image:radial-gradient(56% 58% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(56% 58% at 50% 50%,#000 45%,transparent 100%)}
-@keyframes breathe{50%{opacity:.45}}
-.legend{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font-size:14px;color:var(--mist)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0}
-@media(max-width:760px){.bodyb .wrap{grid-template-columns:1fr}.bodyb .txt{padding:56px 0 0}}
-
-/* new: friends and reels */
-.duo{padding-block:110px 40px}
-.feat{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
-.feat+.feat{margin-top:120px}
-.feat.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.feat.flip .ftxt{order:2}
-.feat h2{margin:0;font-size:clamp(34px,3.6vw,48px)}
-.feat ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px;max-width:520px}
-.feat li{color:var(--mist);font-size:15.5px;padding-left:22px;position:relative}
-.feat li b{color:var(--tx);font-weight:500}
-.feat li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--mag)}
-.shots{display:flex;gap:18px;justify-content:center;align-items:flex-start}
-.shots figure{margin:0;flex:1 1 0;max-width:230px}
-.shots figure:nth-child(2){margin-top:44px}
-.shots img{width:100%;aspect-ratio:1206/2622;object-fit:cover;border-radius:30px;display:block;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 60px -30px rgba(0,0,0,.8),0 0 70px -40px rgba(194,28,168,.35)}
-.shots figcaption{font-size:13.5px;color:var(--mist);margin-top:12px}
-@media(max-width:900px){.feat,.feat.flip{grid-template-columns:1fr;gap:40px}.feat.flip .ftxt{order:0}.shots{overflow-x:auto;justify-content:flex-start;scroll-snap-type:x mandatory;padding-bottom:6px}.shots figure{flex:0 0 62%;scroll-snap-align:start}.shots figure:nth-child(2){margin-top:0}}
-/* gallery */
+/* screens */
 .galhead{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px}
-.galbtn{display:flex;gap:8px}.galbtn .pill{width:48px;padding:0;justify-content:center}
-.strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;--pad:calc(max(0px,(100vw - 1200px)/2) + max(5vw,18px));padding:0 var(--pad) 10px;scroll-padding-inline:var(--pad);scrollbar-width:none}
+.galbtn{display:flex;gap:8px;flex:none}.galhead>h2{flex:1 1 0}
+.strip{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;--pad:calc(max(0px,(100vw - 1280px)/2) + max(4vw,18px));padding:0 var(--pad) 10px;scroll-padding-inline:var(--pad);scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
-.strip figure{flex:none;width:clamp(210px,22vw,260px);margin:0;scroll-snap-align:start}
-.strip img{width:100%;aspect-ratio:1206/2622;object-fit:cover;border-radius:32px;display:block;border:1px solid rgba(255,255,255,.08);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
-.strip figcaption{font-size:14px;color:var(--mist);margin-top:12px;padding-right:10px}
-/* list */
-.list{max-width:920px;margin:0 auto}
+.strip figure{flex:none;width:clamp(200px,20vw,244px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:1206/2622;object-fit:cover;border-radius:28px;display:block;border:1px solid rgba(255,255,255,.1)}
+.strip figcaption{font-size:13px;color:var(--mist);margin-top:12px;padding-right:10px}
+
+/* the W */
+.logo{padding-top:0}
+.markbox{aspect-ratio:1;max-width:440px;width:100%;margin:0 auto;display:grid;place-items:center}
+.markbox .bm{width:74%}
+
+/* lists */
+.head{margin:0 0 48px}.head h2{grid-column:1/8}.head .lede{grid-column:9/13;margin:0;align-self:end}
 details{border-top:1px solid var(--seam)}
 details:last-child{border-bottom:1px solid var(--seam)}
-summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:16px;align-items:center;padding:26px 4px}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:16px;align-items:center;padding:24px 0}
 summary::-webkit-details-marker{display:none}
-summary b{font-weight:500;font-size:clamp(21px,2.4vw,26px);letter-spacing:-.02em;display:block}
-summary small{display:block;color:var(--mist);font-size:15px;margin-top:4px}
-summary .pm{width:40px;height:40px;border-radius:50%;border:1px solid var(--seam);display:grid;place-items:center;transition:transform .3s,background .3s}
-details[open] .pm{transform:rotate(45deg);background:var(--mag);border-color:var(--mag)}
-.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 40px;padding:4px 4px 34px}
-.items div b{font-weight:500;display:block}
-.items div{color:var(--mist);font-size:15px}
-@media(max-width:620px){.items{grid-template-columns:1fr}}
-
-/* privacy */
-.priv{text-align:center}
-.priv .big{font-size:clamp(38px,6vw,76px);line-height:1;letter-spacing:-.04em;font-weight:500;max-width:900px;margin:0 auto}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px;text-align:left}
-.facts div{padding:24px;border-radius:22px;background:var(--hull);border:1px solid rgba(255,255,255,.05);color:var(--mist);font-size:15px}
-.facts b{display:block;color:var(--tx);font-weight:500;font-size:17px;margin-bottom:6px}
-@media(max-width:760px){.facts{grid-template-columns:1fr}}
-
-.neonpair{display:flex;justify-content:center;align-items:flex-end;gap:clamp(0px,1vw,16px);align-self:end;margin-top:44px}
-.neonb{position:relative;flex:0 1 auto;height:clamp(400px,42vw,540px);aspect-ratio:672/1376}
-.neonb.f{aspect-ratio:667/1376}.neonb.f img.g{animation-delay:-1.4s}
-@media(max-width:760px){.neonb{height:auto;width:48%}}
-.neonb img,.neonb canvas{position:absolute;inset:0;width:100%;height:100%}
-.neonb img.g{opacity:.55;animation:neonbreath 3.2s ease-in-out infinite}
-@keyframes neonbreath{50%{opacity:.85}}
-@media(prefers-reduced-motion:reduce){.neonb img.g{animation:none}}
-.bodyb .legend i{box-shadow:0 0 8px currentColor}
-
-/* faq + close */
+summary b{font-weight:500;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.02em;display:block}
+summary small{display:block;color:var(--mist);font-size:14.5px;margin-top:4px}
+summary .pm{width:40px;height:40px;border-radius:6px;border:1px solid var(--seam);display:grid;place-items:center;transition:transform .3s,background .3s,color .3s}
+details[open] .pm{transform:rotate(45deg);background:var(--tx);color:var(--ink);border-color:var(--tx)}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 32px;padding:4px 0 34px}
+.items div b{font-weight:500;display:block;color:var(--tx)}
+.items div{color:var(--mist);font-size:14.5px}
+@media(max-width:900px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.items{grid-template-columns:1fr}}
 .faq summary b{font-size:19px}
-.faq p{margin:0;padding:0 4px 26px;color:var(--mist);max-width:680px}
-.close{text-align:center;padding-bottom:40px;background:radial-gradient(50% 60% at 50% 30%,rgba(194,28,168,.14),transparent 70%)}
-.close .cm{width:160px;height:160px;margin:0 auto 34px}
-.close h2{font-size:clamp(40px,6vw,72px)}
-footer{border-top:1px solid var(--seam);margin-top:90px;padding:28px 0;color:var(--dim);font-size:13.5px}
+.faq p{margin:0;padding:0 0 26px;color:var(--mist);max-width:680px}
+
+/* privacy, on paper */
+.priv .big{grid-column:1/10;margin:0;font-size:clamp(34px,5.4vw,76px);line-height:1;letter-spacing:-.04em;font-weight:500}
+.priv .big span{color:var(--inkmist)}
+.facts{grid-column:1/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:inherit;margin-top:clamp(40px,6vw,72px)}
+.facts div{padding-top:16px;border-top:1px solid rgba(11,13,15,.2);color:var(--inkmist);font-size:14.5px}
+.facts b{display:block;color:var(--ink);font-weight:500;font-size:16px;margin-bottom:6px}
+@media(max-width:760px){.facts{grid-template-columns:1fr;row-gap:22px}.priv .big{grid-column:1/13}}
+
+.close{text-align:center;padding-bottom:40px}
+.close .cm{width:120px;height:120px;margin:0 auto 30px}
+.close h2{font-size:clamp(38px,6vw,76px)}
+.close .lede{margin-inline:auto}.close .cta{justify-content:center}
+footer{border-top:1px solid var(--seam);margin-top:90px;padding:26px 0;color:var(--dim);font-size:13px;text-align:left}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+footer .legal{display:flex;flex-wrap:wrap;gap:6px 20px}footer .legal a{color:var(--mist);text-decoration:none;min-height:24px}footer .legal a:hover{color:var(--tx)}
 
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 
-/* Dec 12, 2026: the app's instrument-panel look. One surface with hairlines, graphite with magenta only for the
-   thing to do, sharper corners, mono labels, and pictures that fade into the page instead of sitting in boxes. */
-:root{--r:12px;--dim:#808B95;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace}
-.pill{border-radius:12px;padding:0 10px 0 20px}.pill .go{border-radius:8px}
-.pill.solid{box-shadow:none}.pill.ghost{padding:0 20px}
-.snd{padding:0 14px}.snd[aria-pressed=true]{background:rgba(255,255,255,.08);border-color:rgba(236,239,242,.55)}
-button:focus-visible,a:focus-visible,summary:focus-visible,.tabs button:focus-visible{outline-color:var(--tx)}
-.kicker{font:400 12.5px/1.4 var(--mono)}.kicker i{width:6px;height:6px;background:var(--mist);box-shadow:none}
-.hero::before{background:radial-gradient(42% 52% at 70% 30%,rgba(255,255,255,.075),transparent 70%)}
-.floor{background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.1),transparent 70%)}
-#figShadow{background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.55),rgba(255,255,255,.04) 55%,transparent 72%)}
-.rest,.chip{border-radius:12px}.rest small,.chip .mus{font-family:var(--mono);font-size:11.5px}
-.tag{border-radius:6px;background:rgba(255,255,255,.08);color:var(--tx);font-family:var(--mono);font-size:10.5px}
-.story .pin::before{background:radial-gradient(30% 42% at 72% 40%,rgba(255,255,255,.06),transparent 70%)}
-.rail b{background:var(--tx)}.rail i.on{border-color:var(--tx);background:var(--tx);box-shadow:0 0 0 5px rgba(255,255,255,.08)}
-.pane .big small{font-family:var(--mono);font-size:13px}
-.ticker{background:none}.ticker div{font:400 13px var(--mono)}.ticker span::after{background:var(--dim);width:4px;height:4px}
-.card{background:none;border:0;border-top:1px solid var(--seam);border-radius:0;padding:22px 0 0}
-.card .vig{border:0;border-radius:0;background:none}
-.card .vig.shot img{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
-.card h3,.card p,.card .lab{padding:0}.card .lab{font:400 12px var(--mono);color:var(--mist)}
-.tabs button{border-radius:12px}.tabs button[aria-selected=true]{background:rgba(255,255,255,.05);border-color:rgba(236,239,242,.35)}
-.phone{box-shadow:0 60px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06)}
-.shots img{box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
-.shots figcaption,.strip figcaption{font:400 12px/1.4 var(--mono)}
-.feat li::before{width:6px;height:6px;border-radius:1px;background:var(--mist)}
-.markbox{border:0;border-radius:0;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.07),transparent 62%)}
-.bodyb{background:none}
-/* the Progress figure: light grey outlines, magenta neon lights running through them */
-.neonb img{filter:grayscale(1) brightness(1.35)}.neonb img.g{opacity:.3}
-@keyframes neonbreath{50%{opacity:.45}}
-.neonb{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
-summary .pm{border-radius:10px}details[open] .pm{background:rgba(255,255,255,.1);border-color:rgba(236,239,242,.4)}
-.facts div{background:none;border:0;border-top:1px solid var(--seam);border-radius:0;padding:22px 0 0}
-.close{background:radial-gradient(50% 60% at 50% 30%,rgba(255,255,255,.06),transparent 70%)}
-footer{font-family:var(--mono);font-size:12px}
-@media(max-width:760px){.storytxt{border-radius:12px}}
-
-/* six skies */
-.skies{padding-bottom:0}
-.skyrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;max-width:1500px;margin:0 auto;padding:0 max(3vw,18px)}
-.skyrow figure{margin:0}
-.skyrow img{display:block;width:100%;aspect-ratio:1206/1180;object-fit:cover;object-position:50% 0;border-radius:12px 12px 0 0;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
-.skyrow figcaption{margin-top:2px;font:400 12px/1.5 var(--mono);color:var(--mist)}.skyrow figcaption b{display:block;font:500 16px Geist,sans-serif;color:var(--tx)}
-@media(max-width:1020px){.skyrow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:34px}}
-@media(max-width:560px){.skyrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* up close: the line-drawn figure in each lift, its muscles glowing, fading into the dark page */
-.upclose{overflow:hidden}
-.upclose .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,70px);align-items:center}
-.lit{position:relative;aspect-ratio:1/1;max-width:640px;width:100%;margin-left:auto}
-.lit::before{content:"";position:absolute;inset:-6%;background:radial-gradient(44% 44% at 52% 46%,rgba(255,255,255,.06),transparent 72%)}
-.lit img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .9s;
- -webkit-mask-image:radial-gradient(52% 54% at 50% 48%,#000 62%,transparent 100%);mask-image:radial-gradient(52% 54% at 50% 48%,#000 62%,transparent 100%)}
-.lit img.on{opacity:1}
-.lit img{object-position:85% 40%}
-@media(max-width:560px){.lit{aspect-ratio:auto;padding-top:100%}.lit img{inset:0 0 auto 0;height:auto;aspect-ratio:1;object-position:50% 30%}.lit .coach{position:relative;left:auto;bottom:auto;margin:6px 0 0;width:100%}}
-.coach{position:absolute;left:0;bottom:4%;width:min(320px,86%);padding:16px 18px;border-radius:12px}
-.coach .who{display:flex;justify-content:space-between;gap:12px;font:400 11.5px var(--mono);color:var(--mist)}
-.coach b{display:block;font:500 21px/1.2 Geist,sans-serif;margin:8px 0 2px;letter-spacing:-.01em}
-.coach p{margin:0;font-size:13.5px;color:var(--mist)}
-.coach .gauge{position:relative;height:1px;background:rgba(255,255,255,.22);margin:18px 0 8px}
-.coach .gauge i{position:absolute;top:-1px;height:3px;background:var(--tx);border-radius:2px;left:0;transition:width .9s}
-.coach .ends{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--mist)}
-.musrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;margin-top:34px;max-width:520px}
-.musrow button{all:unset;cursor:pointer;text-align:center;font:400 11.5px var(--mono);color:var(--mist);border-radius:10px;padding:4px 0 8px;border:1px solid transparent;white-space:nowrap}
-.musrow button img{display:block;width:100%;aspect-ratio:1;object-fit:contain;margin-bottom:4px;opacity:.5;transition:opacity .3s;-webkit-mask-image:radial-gradient(50% 50% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(50% 50% at 50% 50%,#000 55%,transparent 100%)}
-.musrow button[aria-pressed=true]{color:var(--tx);border-color:rgba(236,239,242,.35)}
-.musrow button[aria-pressed=true] img,.musrow button:hover img{opacity:1}
-.musrow button:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
-@media(max-width:860px){.upclose .wrap{grid-template-columns:1fr}.lit{margin:0 auto}}
-
-/* minimal pass: one idea per screen, more air, the neon figure as the page's centre */
-
-.glowb{overflow:hidden;text-align:center;position:relative}
-.glowb::before{content:"";position:absolute;left:50%;top:58%;width:min(900px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,255,255,.05),transparent 70%);pointer-events:none}
-.glowb .txt{max-width:620px;margin:0 auto}.glowb .lede{margin-inline:auto}
-.glowb .neonpair{margin-top:56px;gap:clamp(8px,4vw,64px);will-change:transform}
-.glowb .neonb{height:clamp(440px,56vw,720px)}
-@media(max-width:760px){.glowb .neonb{height:auto;width:46%}}
-.glowb .legend{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-top:36px;font:400 12px var(--mono);color:var(--mist)}
-.glowb .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:middle;box-shadow:0 0 8px currentColor}
-.rv{transition-duration:1.1s}
+@media(max-width:900px){.herotxt{grid-column:1/8}.specs>div{grid-column:span 6;margin-bottom:14px}
+ .panes{grid-column:1/7}.phs{grid-column:10/13}
+ .bodyb .top h2,.head h2{grid-column:1/13}.bodyb .top .side,.head .lede{grid-column:1/13}}
+@media(max-width:760px){
+ .word{top:11vh;font-size:27vw}
+ .hero .scrim{background:linear-gradient(0deg,#000 0,#000 50%,transparent 64%)}
+ .herotxt{grid-column:1/13;padding-bottom:24px}
+ .hero .wrap{padding-bottom:18px}
+ .specs dt{font-size:19px}.specs dd{font-size:11.5px}
+ .scenes .scrim{background:linear-gradient(0deg,#000 0,rgba(0,0,0,.92) 38%,transparent 60%)}
+ .scenes .pin>.wrap{align-items:end;padding-bottom:62px}
+ .swords span{top:30%}
+ .panes{grid-column:1/13}
+ .scenes h2{font-size:27px}.scenes h2 br{display:none}.scenes .lede{font-size:14.5px;margin-top:8px;max-width:none}.idx{margin-bottom:8px}
+ .stat{margin-top:14px;padding-top:10px;max-width:none}.stat .num{font-size:30px}
+ .phs{display:none}
+ .meter{bottom:18px}
+ .band{grid-template-columns:1fr}.band figure{height:104vw}.band figure+figure{border-left:0;border-top:1px solid rgba(11,13,15,.16)}
+}
 </style>
 </head>
 <body>
-<canvas id="figLayer" aria-hidden="true"></canvas><div id="figShadow" aria-hidden="true"></div>
-
 <nav id="nav"><div class="wrap">
   <a class="brand" href="#top"><span class="m" id="navMark"></span>Wingman <b>Coach</b></a>
-  <div class="links"><a href="#jobs">What it does</a><a href="#upclose">Up close</a><a href="#progress">Body</a><a href="#friends">Friends</a><a href="#app">The app</a><a href="#faq">Questions</a></div>
-  <button class="pill snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h3l5-4v14l-5-4H4z"/><path id="sndW" d="M16 9l5 6M21 9l-5 6"/></svg><span>Sound off</span></button>
+  <div class="links"><a href="#scenes">What it does</a><a href="#more">The app</a><a href="#list">Everything</a><a href="#faq">Questions</a></div>
+  <button class="snd" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h3l5-4v14l-5-4H4z"/><path id="sndW" d="M16 9l5 6M21 9l-5 6"/></svg><span>Sound off</span></button>
 </div></nav>
 
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <div class="kicker"><i></i>Coming soon to iPhone</div>
-    <h1>Your day, planned.<br><span>Your training, coached.</span></h1>
-    <p class="lede">Wingman plans your workouts, your meals and the rest of your day around how you slept and how you feel. One calm app in place of four.</p>
-    <div class="cta">
-      <a class="pill solid" href="#app">See the app <span class="go">→</span></a>
-      <button class="pill ghost" id="tryRest">Hear the rest timer</button>
+<header class="hero" id="top">
+  <div class="word" id="heroWord" aria-hidden="true">Wingman</div>
+  <div class="shot" id="shotHero" data-fig="m" role="img" aria-label="Wingman's line drawing of a man, close up, with light running along its lines"></div>
+  <div class="scrim"></div>
+  <div class="wrap g12">
+    <div class="herotxt">
+      <p class="eyebrow">Coming soon to iPhone</p>
+      <h1>Your day, planned.<br><span>Your training, coached.</span></h1>
+      <p class="lede">Wingman plans your workouts, your meals and the rest of your day around how you slept and how you feel. One calm app in place of four.</p>
+      <div class="cta"><a class="btn" href="#scenes">See what it does</a><button class="tlink" id="tryRest">Hear the rest timer</button></div>
     </div>
+    <dl class="specs">
+      <div><dt class="num">4 in 1</dt><dd>Training, food, recovery and your day</dd></div>
+      <div><dt class="num">14</dt><dd>Muscle groups tracked on your figure</dd></div>
+      <div class="chip" id="chip"><dt class="num" id="chW">190 lb</dt><dd><span id="chEx">Bench press, set 3</span><span class="mus" id="chM">Chest, worked today</span></dd></div>
+      <div id="heroRest"><dt class="num" id="restNum">1:30</dt><dd><span id="ringLab">Rest</span> timer, live. <span id="restNext">Next: set 3, 190 lb × 8</span></dd></div>
+    </dl>
   </div>
-  <div class="stage">
-    <div class="floor"></div>
-    <img src="assets/fig.webp" alt="Wingman's sculpted training figure" width="390" height="737">
-    <div class="chip glass" id="chip"><span style="color:var(--mist)" id="chEx">Bench press, set 3</span><span class="num" id="chW">190 lb</span><span class="tag">+5 lb, Wingman</span><span class="mus" id="chM">Chest, shoulders, triceps</span></div>
-    <div class="rest glass" id="heroRest">
-      <div class="ring"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3.2"/><circle id="ringArc" cx="20" cy="20" r="16" fill="none" stroke="#ECEFF2" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="0"/></svg><span id="ringLab">Rest</span></div>
-      <div><div class="num" id="restNum">1:30</div><small id="restNext">Next: set 3, 190 lb × 8</small></div>
-    </div>
-  </div>
-</div></header>
+</header>
 
-<section class="story" id="story" aria-label="How Wingman coaches a workout">
- <div class="pin"><div class="wrap">
-  <div class="storytxt">
-   <div class="rail" aria-hidden="true"><b></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-   <div class="panes">
-    <div class="pane on"><div class="kicker"><i></i>Back squat, set 4 of 5</div>
-     <h2>It picks the weight.<br><span>You lift it.</span></h2>
-     <div class="big"><span class="num">245</span><small>lb × 5 <span class="tag">+5 lb, Wingman</span></small></div>
-     <p class="lede">You slept well and your legs have had three days off, so today goes up 5 lb. Type your own number and yours wins.</p></div>
-    <div class="pane"><div class="kicker"><i></i>Deadlift, set 2 of 3</div>
-     <h2>It reads your recovery.<br><span>Then it plans.</span></h2>
-     <div class="big"><span class="num">315</span><small>lb × 3 <span class="tag ok">Held, sore back</span></small></div>
-     <p class="lede">You marked your lower back sore on Tuesday, so the pull stays where it was. Sleep, rest and soreness all count before a number shows up.</p></div>
-    <div class="pane"><div class="kicker"><i></i>Barbell row, set 2 of 4</div>
-     <h2>It balances your week.<br><span>Push and pull.</span></h2>
-     <div class="big"><span class="num">155</span><small>lb × 8, back and biceps</small></div>
-     <p class="lede">Wingman keeps count of the work each muscle gets, so your back keeps up with your chest and nothing is left behind.</p></div>
-    <div class="pane"><div class="kicker"><i></i>Overhead press, set 3 of 4</div>
-     <h2>It times your rest.<br><span>Right for each lift.</span></h2>
-     <div class="big"><span class="num" id="storyRest">1:30</span><small>rest, then 95 lb × 8</small></div>
-     <p class="lede">Tap done on a set and the timer starts at the right length for that lift. It chimes when you are ready, even from the Lock Screen.</p></div>
-    <div class="pane"><div class="kicker"><i></i>Barbell curl, set 1 of 3</div>
-     <h2>It shows what's working.<br><span>Muscle by muscle.</span></h2>
-     <div class="big"><span class="num">75</span><small>lb × 10, biceps and forearms</small></div>
-     <p class="lede">Every exercise lights up the muscles it works on your own 3D figure, so you can see where today's effort went and what needs rest.</p></div>
-    <div class="pane"><div class="kicker"><i></i>Split squat, set 1 of 3</div>
-     <h2>Swap anything.<br><span>It's your workout.</span></h2>
-     <div class="big"><span class="num">10</span><small>each leg, body weight</small></div>
-     <p class="lede">Not in the mood for split squats? Press and hold to change one for another that fits the day. The same exercise never shows up twice.</p></div>
-    <div class="pane"><div class="kicker"><i></i>Easy run, mile 2</div>
-     <h2>Runs and rides too.<br><span>Swims and hikes as well.</span></h2>
-     <div class="big"><span class="num">8:12</span><small>a mile, 2.4 mi so far</small></div>
-     <p class="lede">Big buttons while you move, live pace and laps, then a glowing map of where you went.</p></div>
-   </div>
+<section class="scenes" id="scenes" aria-label="What Wingman does">
+ <div class="pin">
+  <div class="swords" aria-hidden="true"><span style="--n:5">Train</span><span style="--n:3">Eat</span><span style="--n:7">Recover</span><span style="--n:4">Plan</span></div>
+  <div class="shot" id="shotScenes" data-fig="f" role="img" aria-label="Wingman's line drawing of a woman, close up"></div>
+  <div class="scrim"></div>
+  <div class="wrap g12">
+  <div class="panes">
+   <div class="pane on"><p class="idx">01 / Train</p>
+    <h2>Weights that <br>make sense.</h2>
+    <p class="lede">Every set is suggested from your last lift, your goal and how rested you are. Tap done and the rest timer starts. What you type always wins.</p>
+    <p class="stat"><span class="num">245</span><small>lb × 5 today, up 5 from last week</small></p></div>
+   <div class="pane"><p class="idx">02 / Eat</p>
+    <h2>Meals that hit <br>your numbers.</h2>
+    <p class="lede">Snap a plate or a label, or just say what you ate. Plan the week, and Wingman fills it to your calories and protein.</p>
+    <p class="stat"><span class="num">3</span><small>ways to log: say it, snap it, scan the label</small></p></div>
+   <div class="pane"><p class="idx">03 / Recover</p>
+    <h2>Rest when <br>it counts.</h2>
+    <p class="lede">The figure lights what you worked, and each muscle shows how recovered it is. Sore spots stay out of tomorrow.</p>
+    <p class="stat"><span class="num">72%</span><small>recovered: shoulders and arms, two days on</small></p></div>
+   <div class="pane"><p class="idx">04 / Plan</p>
+    <h2>Your day, around <br>your training.</h2>
+    <p class="lede">Workouts, runs, meals and reminders on one line, fitted around what is already on your calendar.</p>
+    <p class="stat"><span class="num">6:30</span><small>tomorrow's briefing, before you get up</small></p></div>
   </div>
-  <div id="slotStory"></div>
-  <img class="fallback" src="assets/fig.webp" alt="" width="390" height="737">
+  <div class="phs" aria-hidden="true">
+   <div class="ph"><img src="assets/app/workout-rest.webp" alt="" loading="lazy"></div>
+   <div class="ph"><img src="assets/app/eat-week.webp" alt="" loading="lazy"></div>
+   <div class="ph"><img src="assets/app/figure.webp" alt="" loading="lazy"></div>
+   <div class="ph"><img src="assets/app/today.webp" alt="" loading="lazy"></div>
+  </div>
+  <div class="meter" aria-hidden="true"><span class="num" id="sceneNo">01</span><i><b id="sceneBar"></b></i><span class="num">04</span></div>
  </div></div>
 </section>
 
-<section id="jobs"><i class="anchor" id="awayOut"></i><div class="wrap">
-  <div class="head rv"><h2>Four jobs.<br><span>One calm coach.</span></h2><p class="lede">The parts of getting fit that usually take four apps and a notebook, in one place that knows about all of them.</p></div>
-  <div class="grid4">
-    <article class="card rv">
-      <div class="vig shot"><img src="assets/app/c-train.webp" alt="A logged deadlift set and the rest timer from the app" loading="lazy"></div>
-      <div class="lab">Train</div><h3>Weights that make sense</h3><p>Every set is suggested from your last lift, your goal and how rested you are. Tap Done and the rest timer starts. What you type always wins.</p>
-    </article>
-    <article class="card rv">
-      <div class="vig shot"><img src="assets/app/c-eat.webp" alt="The week plan in Eat, with calories and protein on target" loading="lazy"></div>
-      <div class="lab">Eat</div><h3>Meals that hit your numbers</h3><p>Snap a plate or a label, or just say what you ate. Plan the week and Wingman fills it to your calories and protein.</p>
-    </article>
-    <article class="card rv">
-      <div class="vig shot"><img src="assets/app/c-recover.webp" alt="The figure, front and back, lit for the muscles in today's workout" loading="lazy"></div>
-      <div class="lab">Recover</div><h3>Rest when it counts</h3><p>The figure lights what you worked, and each muscle shows how recovered it is. Sore spots stay out of tomorrow.</p>
-    </article>
-    <article class="card rv">
-      <div class="vig shot"><img src="assets/app/c-plan.webp" alt="The week strip on Plan, with workouts, runs and reminders" loading="lazy"></div>
-      <div class="lab">Plan</div><h3>Your week at a glance</h3><p>Workouts, runs, reminders and more on one strip, with Wingman fitting training around the rest of your life.</p>
-    </article>
-  </div>
-</div></section>
-
-<section class="upclose" id="upclose"><div class="wrap">
-  <div class="rv">
-    <div class="kicker"><i></i>On every exercise</div>
-    <h2>Every lift.<br><span>Lit where you feel it.</span></h2>
-    <p class="lede">Every exercise shows the muscles it works, glowing on the figure, and how recovered they are before you start. Pick a lift to see it.</p>
-    <div class="musrow" id="musrow" role="group" aria-label="Exercises">
-      <button aria-pressed="true" data-m="squat-m" data-ex="Back squat" data-w="245 lb × 5" data-h="Quads, glutes" data-p="85"><img src="assets/figures/squat-m-s.webp" alt="" loading="lazy">Squat</button>
-      <button aria-pressed="false" data-m="bench-m" data-ex="Bench press" data-w="190 lb × 8" data-h="Chest, shoulders, triceps" data-p="78"><img src="assets/figures/bench-m-s.webp" alt="" loading="lazy">Bench</button>
-      <button aria-pressed="false" data-m="rdl-f" data-ex="Romanian deadlift" data-w="155 lb × 8" data-h="Hamstrings, glutes, lower back" data-p="62"><img src="assets/figures/rdl-f-s.webp" alt="" loading="lazy">Hinge</button>
-      <button aria-pressed="false" data-m="pullup-m" data-ex="Pull-up" data-w="Bodyweight × 8" data-h="Back, biceps" data-p="45"><img src="assets/figures/pullup-m-s.webp" alt="" loading="lazy">Pull-up</button>
-      <button aria-pressed="false" data-m="press-f" data-ex="Overhead press" data-w="85 lb × 6" data-h="Shoulders, triceps" data-p="70"><img src="assets/figures/press-f-s.webp" alt="" loading="lazy">Press</button>
-      <button aria-pressed="false" data-m="curl-m" data-ex="Dumbbell curl" data-w="30 lb × 10" data-h="Biceps, forearms" data-p="90"><img src="assets/figures/curl-m-s.webp" alt="" loading="lazy">Curl</button>
-      <button aria-pressed="false" data-m="run-f" data-ex="Easy run" data-w="3.1 mi at 9:05" data-h="Calves, quads, hamstrings" data-p="55"><img src="assets/figures/run-f-s.webp" alt="" loading="lazy">Run</button>
-      <button aria-pressed="false" data-m="plank-f" data-ex="Plank" data-w="1:15 hold" data-h="Abs, obliques" data-p="100"><img src="assets/figures/plank-f-s.webp" alt="" loading="lazy">Plank</button>
-    </div>
-  </div>
-  <div class="lit rv" id="lit">
-    <img class="on" data-m="squat-m" src="assets/figures/squat-m.webp" alt="Wingman's line-drawn figure squatting with a barbell, quads and glutes lit" loading="lazy">
-    <img data-m="bench-m" src="assets/figures/bench-m.webp" alt="Wingman's line-drawn figure bench pressing, chest lit" loading="lazy">
-    <img data-m="rdl-f" src="assets/figures/rdl-f.webp" alt="Wingman's line-drawn figure in a Romanian deadlift, hamstrings and glutes lit" loading="lazy">
-    <img data-m="pullup-m" src="assets/figures/pullup-m.webp" alt="Wingman's line-drawn figure doing a pull-up, back lit" loading="lazy">
-    <img data-m="press-f" src="assets/figures/press-f.webp" alt="Wingman's line-drawn figure pressing a barbell overhead, shoulders lit" loading="lazy">
-    <img data-m="curl-m" src="assets/figures/curl-m.webp" alt="Wingman's line-drawn figure curling a dumbbell, biceps lit" loading="lazy">
-    <img data-m="run-f" src="assets/figures/run-f.webp" alt="Wingman's line-drawn figure running, legs lit" loading="lazy">
-    <img data-m="plank-f" src="assets/figures/plank-f.webp" alt="Wingman's line-drawn figure holding a plank, abs lit" loading="lazy">
-    <div class="coach glass" aria-live="polite">
-      <div class="who"><span id="coEx">Back squat</span><span>Suggested today</span></div>
-      <b id="coW">245 lb × 5</b>
-      <p id="coH">Quads, glutes</p>
-      <div class="gauge"><i id="coG" style="width:85%"></i></div>
-      <div class="ends"><span>Recovery</span><span id="coP">85% recovered</span></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="glowb" id="progress"><div class="wrap">
-  <div class="txt rv">
-    <div class="kicker"><i></i>Body</div>
+<section class="paper bodyb">
+  <div class="wrap g12 top rv">
     <h2>See what you worked.<br><span>Watch it recover.</span></h2>
-    <p class="lede">After every workout your figure lights the muscles you hit, then lets them fade as they recover. Wingman uses the same picture to choose what you train next.</p>
+    <div class="side">
+      <p class="lede">After every workout your figure lights the muscles you hit, then lets them fade as they recover. Wingman uses the same picture to choose what you train next.</p>
+      <ul class="rows"><li><span><i style="background:var(--mag)"></i>Worked today</span><span>Lit</span></li><li><span><i style="background:#8E6A88"></i>Recovering</span><span>Fading</span></li><li><span><i style="background:var(--ink)"></i>Ready</span><span>Plain line</span></li></ul>
+    </div>
   </div>
-  <div class="neonpair" id="neonPair"><div class="neonb"><img class="g" src="assets/neon-body-glow.webp" alt="" loading="lazy"><img src="assets/neon-body.webp" alt="Wingman's neon line drawing of a man's body, with light running along its lines" loading="lazy" width="672" height="1376"><canvas data-neon="m" aria-hidden="true"></canvas></div><div class="neonb f"><img class="g" src="assets/neon-body-f-glow.webp" alt="" loading="lazy"><img src="assets/neon-body-f.webp" alt="Wingman's neon line drawing of a woman's body, with light running along its lines" loading="lazy" width="667" height="1376"><canvas data-neon="f" aria-hidden="true"></canvas></div></div>
-  <div class="legend rv"><span><i style="background:var(--mag)"></i>Worked today</span><span><i style="background:#7a4f73"></i>Recovering</span><span><i style="background:#cfd3d8"></i>Ready</span></div>
-</div></section>
+  <div class="band">
+    <figure><div class="shot" id="shotM" data-fig="m" data-ink data-hot="0,0,1" role="img" aria-label="The man's chest, lit after a workout"></div><figcaption><b>Fig. 01</b>Chest, worked today</figcaption></figure>
+    <figure><div class="shot" id="shotF" data-fig="f" data-ink data-hot="1,0,0" role="img" aria-label="The woman's shoulder and arm, lit after a workout"></div><figcaption><b>Fig. 02</b>Shoulder and arm, worked today</figcaption></figure>
+  </div>
+</section>
 
-<section class="duo" id="friends"><div class="wrap">
-  <div class="feat">
-    <div class="ftxt rv">
-      <div class="kicker"><i></i>New: Friends</div>
-      <h2>Train with friends.<br><span>Even when you're apart.</span></h2>
-      <p class="lede">Share a finished workout with a tag for how it went. Your friends can do the same one, and you both hear about it when they finish.</p>
-      <ul>
-        <li><b>Do this workout.</b> The same lifts in the same order, with weights from your own history and anything your gym can't do swapped.</li>
-        <li><b>Done together.</b> When a friend finishes your workout, you both see a full-screen moment with your sets side by side.</li>
-        <li><b>A weekly board.</b> Effort points from workouts you share, with your friends or with everyone.</li>
-        <li><b>Private to start.</b> Only people you accept see your workouts, points and streak. Never your health data.</li>
-      </ul>
-    </div>
-    <div class="shots rv">
-      <figure><img src="assets/app/friends-shared.webp" alt="A friend's shared leg day with a Do this workout button" loading="lazy"><figcaption>A friend's workout, ready to do</figcaption></figure>
-      <figure><img src="assets/app/friends-finish.webp" alt="Workout done together: your sets, pounds moved and minutes beside your friend's" loading="lazy"><figcaption>Done together</figcaption></figure>
-      <figure><img src="assets/app/friends-board.webp" alt="This week's friends board with effort points" loading="lazy"><figcaption>This week's board</figcaption></figure>
-    </div>
-  </div>
-  <div class="feat flip" id="reels">
-    <div class="ftxt rv">
-      <div class="kicker"><i></i>New: Instagram reels</div>
-      <h2>Saw it on Instagram?<br><span>Save it to Wingman.</span></h2>
-      <p class="lede">Share a reel to Wingman and choose Recipe or Workout. The recipe or workout in the caption becomes something you can use.</p>
-      <ul>
-        <li><b>Recipes with the numbers done.</b> Ingredients, steps, calories and protein, ready to log or add to your week.</li>
-        <li><b>Workouts and circuits.</b> Saved as workouts you can start, or a circuit with its rounds.</li>
-        <li><b>The reel stays with it.</b> Show the reel right on the recipe, or open it in Instagram.</li>
-        <li><b>Undo in one tap.</b> A short note says what was saved, with Open and Undo.</li>
-      </ul>
-    </div>
-    <div class="shots rv">
-      <figure><img src="assets/app/reel-saved.webp" alt="A Saved from Instagram note on Today with Open and Undo, under the afternoon sky" loading="lazy"><figcaption>Saved from Instagram</figcaption></figure>
-      <figure><img src="assets/app/recipe.webp" alt="A recipe page with calories and protein a serving" loading="lazy"><figcaption>The recipe, numbers done</figcaption></figure>
-    </div>
-  </div>
-</div></section>
-
-<section class="app" id="app" style="padding-top:0"><div class="wrap">
-  <div class="rv">
-    <h2>The real app.<br><span>Only what's next.</span></h2>
-    <p class="lede">Five tabs: Today, Train, Eat, Body and Plan. Big numbers you can read mid-set, and nothing you have to dig for. These are real screens.</p>
-    <div class="tabs" role="tablist" id="tabs">
-      <button role="tab" aria-selected="true" data-v="0"><b>Today</b><p>Your day from the top: start the workout, log food, water and weight, then the morning briefing.</p></button>
-      <button role="tab" aria-selected="false" data-v="1"><b>Train</b><p>Today's workout with the muscles it hits, a length that fits your time, and supersets built in.</p></button>
-      <button role="tab" aria-selected="false" data-v="2"><b>A set</b><p>The suggested weight, the plates for each side, and the rest timer counting down in big numbers.</p></button>
-      <button role="tab" aria-selected="false" data-v="3"><b>Eat</b><p>The week of meals, filled to your calories and protein with one tap.</p></button>
-      <button role="tab" aria-selected="false" data-v="4"><b>Body</b><p>The figure shows each exercise and how recovered every muscle is.</p></button>
-      <button role="tab" aria-selected="false" data-v="5"><b>Plan</b><p>Your week of workouts, runs and reminders, and a weekly look back with three changes for next week.</p></button>
-    </div>
-  </div>
-  <div class="phone rv"><div class="scr">
-    <div class="isl"></div>
-    <img class="v on" src="assets/app/today.webp" alt="Wingman Today screen" >
-    <img class="v" src="assets/app/train-today.webp" alt="Wingman Train screen" loading="lazy" >
-    <img class="v" src="assets/app/workout-rest.webp" alt="Wingman A set screen" loading="lazy" >
-    <img class="v" src="assets/app/eat-week.webp" alt="Wingman Eat screen" loading="lazy" >
-    <img class="v" src="assets/app/figure.webp" alt="Wingman Body screen" loading="lazy" >
-    <img class="v" src="assets/app/plan.webp" alt="Wingman Plan screen" loading="lazy" >
-  </div></div>
-</div></section>
-
-<section class="gal" id="more" style="padding-top:0"><div class="wrap">
-  <div class="galhead rv"><h2>And plenty more.</h2><div class="galbtn"><button class="pill ghost" id="gPrev" aria-label="Previous screens">←</button><button class="pill ghost" id="gNext" aria-label="Next screens">→</button></div></div>
+<section class="gal" id="more"><div class="wrap">
+  <div class="galhead rv"><h2>The app.<br><span>Real screens, sample data.</span></h2><div class="galbtn"><button class="btn line" id="gPrev" aria-label="Previous screens">←</button><button class="btn line" id="gNext" aria-label="Next screens">→</button></div></div>
 </div>
 <div class="strip" id="strip" tabindex="0" aria-label="More app screens">
-  <figure><img src="assets/app/sky-sunrise.webp" alt="Today under a sunrise sky" loading="lazy"><figcaption>Today opens under the sky for the time it is</figcaption></figure>
-  <figure><img src="assets/app/sky-night.webp" alt="Today under a night sky with the Milky Way and a crescent moon" loading="lazy"><figcaption>Six skies, sunrise to stars</figcaption></figure>
+  <figure><img src="assets/app/extra-coached-workout.webp" alt="A workout built for you, sets and reps included" loading="lazy"><figcaption>A workout built for you, sets and reps included</figcaption></figure>
+  <figure><img src="assets/app/extra-form-report.webp" alt="A form report, rep by rep" loading="lazy"><figcaption>A form report, rep by rep</figcaption></figure>
+  <figure><img src="assets/app/extra-journal.webp" alt="Your day on one page" loading="lazy"><figcaption>Your day on one page</figcaption></figure>
+  <figure><img src="assets/app/extra-friends.webp" alt="Friends to train alongside" loading="lazy"><figcaption>Friends to train alongside</figcaption></figure>
+  <figure><img src="assets/app/extra-medicines.webp" alt="Medicines, logged with what to know" loading="lazy"><figcaption>Medicines, logged with what to know</figcaption></figure>
   <figure><img src="assets/app/swim.webp" alt="A swim from Apple Watch: lengths, strokes and pace" loading="lazy"><figcaption>A swim from Apple Watch: lengths, strokes and pace</figcaption></figure>
   <figure><img src="assets/app/habit-streak.webp" alt="A habit streak with its month" loading="lazy"><figcaption>A habit streak with its month</figcaption></figure>
   <figure><img src="assets/app/stamps-earned.webp" alt="Stamps earned in the logbook" loading="lazy"><figcaption>Stamps earned in the logbook</figcaption></figure>
+  <figure><img src="assets/app/stamps-secret.webp" alt="Secret stamps, found by surprise" loading="lazy"><figcaption>Secret stamps, found by surprise</figcaption></figure>
   <figure><img src="assets/app/stamps.webp" alt="Levels: every hour you train counts" loading="lazy"><figcaption>Levels: every hour you train counts</figcaption></figure>
   <figure><img src="assets/app/body-findings.webp" alt="What lines up with your best workouts" loading="lazy"><figcaption>What lines up with your best workouts</figcaption></figure>
   <figure><img src="assets/app/habits.webp" alt="Habits that tick themselves" loading="lazy"><figcaption>Habits that tick themselves</figcaption></figure>
   <figure><img src="assets/app/train-program.webp" alt="A program that moves when life does" loading="lazy"><figcaption>A program that moves when life does</figcaption></figure>
   <figure><img src="assets/app/recipe.webp" alt="Recipes with the numbers done" loading="lazy"><figcaption>Recipes with the numbers done</figcaption></figure>
+</div>
+</section>
+
+<section class="logo" id="logo"><div class="wrap">
+  <div class="markbox rv" aria-label="The Wingman logo playing its animations"><div class="bm" id="bigMark"></div></div>
 </div></section>
 
-<section id="list"><div class="wrap">
-  <div class="head rv"><h2>The long list.</h2><p class="lede">Everything it does, in six parts. Switch off any part you don't want, and the app forgets it's there.</p></div>
+<section id="list" style="padding-top:0"><div class="wrap">
+  <div class="head g12 rv"><h2>The long list.</h2><p class="lede">Everything it does, in five parts. Switch off any part you don't want, and the app forgets it's there.</p></div>
   <div class="list" id="groups"></div>
 </div></section>
 
-<section class="priv" style="border-block:1px solid var(--seam)"><div class="wrap rv">
-  <p class="big">Your health data stays on your phone.<br><span style="color:rgba(236,239,242,.5)">And in your own iCloud.</span></p>
+<section class="paper priv"><div class="wrap g12 rv">
+  <p class="big">Your health data stays on your phone.<br><span>And in your own iCloud.</span></p>
   <div class="facts">
     <div><b>Private by default</b>No ads, and nothing sold. Your workouts and meals sync through your private iCloud.</div>
     <div><b>Free when it's simple</b>Everyday questions run on your iPhone's own AI. Bigger jobs, like scanning a food photo, use AI credits.</div>
@@ -590,25 +295,26 @@ footer{font-family:var(--mono);font-size:12px}
 </div></section>
 
 <section class="faq" id="faq"><div class="wrap">
-  <div class="head rv"><h2>Questions.</h2></div>
+  <div class="head g12 rv"><h2>Questions.</h2></div>
   <div class="list" id="faqs"></div>
-</div><i class="anchor" id="awayIn"></i></section>
+</div></section>
 
-<section class="close"><div id="slotClose" aria-hidden="true"></div><div class="wrap rv">
+<section class="close"><div class="wrap rv">
   <div class="cm" id="closeMark"></div>
   <h2>Ready when you are.</h2>
-  <p class="lede" style="margin-inline:auto">Wingman Coach is coming soon to iPhone.</p>
-  <div class="cta" style="justify-content:center"><a class="pill solid" href="#top">Back to the top <span class="go">↑</span></a></div>
+  <p class="lede">Wingman Coach is coming soon to iPhone.</p>
+  <div class="cta"><a class="btn" href="#top">Back to the top</a></div>
 </div>
-<footer><div class="wrap"><span>© 2026 Wingman Coach</span><nav aria-label="Legal"><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="data-deletion">Deleting your data</a><a href="mailto:support@wingmancoach.net">support@wingmancoach.net</a></nav><span>Screens show sample data.</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Wingman Coach</span><nav class="legal" aria-label="Legal"><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="data-deletion">Deleting your data</a><a href="mailto:support@wingmancoach.net">support@wingmancoach.net</a></nav><span>Screens show sample data.</span></div></footer>
 </section>
 
 <script src="wingman-mark.js"></script>
-<script src="figure-scroll.js" defer></script>
+<script src="neon-depth.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),ease=x=>x*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t;
 
 // sound: off until the visitor turns it on
 const S={};['rest_done','rest_warning','set_start','stamp','workout_done'].forEach(n=>{S[n]=new Audio('assets/'+n+'.mp3');S[n].preload='auto'});
@@ -620,40 +326,52 @@ $('#snd').addEventListener('click',()=>{setSound(!soundOn);if(soundOn)play('set_
 
 // marks
 const M=window.WingmanMark;
-const nav=M&&M.mount($('#navMark'),{small:true,size:30});
-const big=M&&$('#bigMark')&&M.mount($('#bigMark'),{});
-const close=M&&M.mount($('#closeMark'),{icon:true,size:160});
+const nav=M&&M.mount($('#navMark'),{small:true,size:26});
+const big=M&&M.mount($('#bigMark'),{});
+const close=M&&M.mount($('#closeMark'),{icon:true,size:120});
 if(nav)nav.play('boot',{hold:.2});
 
-// up close: pick a muscle, and the big close-up and its card change
-{const lit=$('#lit');if(lit)$$('#musrow button').forEach(b=>b.addEventListener('click',()=>{
-  $$('#musrow button').forEach(o=>o.setAttribute('aria-pressed',o===b));
-  lit.querySelectorAll('img').forEach(i=>i.classList.toggle('on',i.dataset.m===b.dataset.m));
-  $('#coEx').textContent=b.dataset.ex;$('#coW').textContent=b.dataset.w;$('#coH').textContent=b.dataset.h;
-  $('#coG').style.width=b.dataset.p+'%';$('#coP').textContent=b.dataset.p+'% recovered';}));}
-
 // hero rest timer
-const arc=$('#ringArc'),num=$('#restNum'),hr=$('#heroRest');
-let restT=null,left=90,total=90;
+const num=$('#restNum'),hr=$('#heroRest');
+let restT=null,left=90;
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-const drawRest=()=>{num.textContent=left>0?fmt(left):'Go';arc.style.strokeDashoffset=(100.5*(1-left/total)).toFixed(1);};
-function runRest(sec,cue){clearInterval(restT);total=left=sec;hr.classList.remove('go');arc.setAttribute('stroke','#ECEFF2');$('#ringLab').textContent='Rest';drawRest();
+const drawRest=()=>{num.textContent=left>0?fmt(left):'Go'};
+function runRest(sec,cue){clearInterval(restT);left=sec;hr.classList.remove('go');$('#ringLab').textContent='Rest';drawRest();
   restT=setInterval(()=>{left--;if(cue&&left===3)play('rest_warning');
-    if(left<=0){clearInterval(restT);hr.classList.add('go');arc.setAttribute('stroke','#4FD27E');$('#ringLab').textContent='Go';drawRest();if(cue)play('rest_done');
+    if(left<=0){clearInterval(restT);hr.classList.add('go');$('#ringLab').textContent='Go';drawRest();if(cue)play('rest_done');
       setTimeout(()=>runRest(90,false),2600);return}drawRest()},1000)}
 if(!RM)runRest(90,false);
 $('#tryRest').addEventListener('click',()=>{if(!soundOn)setSound(true);runRest(6,true)});
 
-// the figure: figure-scroll.js
-
-// ticker
-const T=['Workouts','Weight suggestions','Rest timer','Food photo scan','Water','Recovery','Morning briefing','Evening wind-down','Runs and walks','Swims','Habits','Stamps','Widgets','Siri','Programs','Recipes'];
-
-// app tabs
-const views=$$('.scr .v'),tabs=$$('#tabs button');
-function show(i){tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===i));views.forEach((v,j)=>v.classList.toggle('on',j===i));
-  }
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(i));t.addEventListener('keydown',e=>{const d=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;if(d){e.preventDefault();const n=(i+d+tabs.length)%tabs.length;tabs[n].focus();show(n)}})});
+// the drawings: where each close-up looks, and how it moves with the page
+const NS=window.NeonShots,phone=()=>innerWidth<760;
+const sway=(s,t,px,py,rel)=>{s.tilt[0]=RM?0:px*.9+Math.sin(t*.32)*.3;s.tilt[1]=RM?0:rel*1.5+py*.45;s.light[0]=-.45+px*.5;s.light[1]=-.5+py*.3};
+// hero: the man, head to chest. The muscle named on the card is the one lit.
+const LIFTS=[['Bench press, set 3','190 lb','Chest, worked today',[0,0,1]],['Barbell curl, set 2','75 lb','Arms, worked today',[1,0,0]],['Hanging leg raise','12 reps','Core, worked today',[0,1,0]]];
+let li=0,hot=[0,0,1];
+if(!RM)setInterval(()=>{const c=$('#chip');c.classList.add('fade');li=(li+1)%LIFTS.length;setTimeout(()=>{const L=LIFTS[li];$('#chEx').textContent=L[0];$('#chW').textContent=L[1];$('#chM').textContent=L[2];c.classList.remove('fade')},450)},4600);
+const hero=NS.get('shotHero'),word=$('#heroWord');
+if(hero)hero.update=(s,t,px,py)=>{const p=clamp(scrollY/innerHeight,0,1.2),ph=phone();
+  const T=LIFTS[li][3];for(let i=0;i<3;i++)hot[i]+=(T[i]-hot[i])*.05;const pulse=RM?1:.82+.18*Math.sin(t*2.2);s.hot=hot.map(x=>x*pulse);
+  s.view=ph?{fx:.55,fy:.24,sx:.5,sy:.3+p*.1,h:.92-p*.06}:{fx:.56,fy:.28,sx:.69-px*.006,sy:.5+p*.16,h:.62-p*.06};
+  sway(s,t,px,py,p);
+  if(!RM)word.style.transform='translate3d('+(-px*14)+'px,'+(scrollY*.42-py*8)+'px,0)'};
+// four close-ups of the woman; the view glides from one to the next as you scroll
+const SC=[{fx:.2,fy:.4,h:.4,hot:[.85,0,0]},{fx:.52,fy:.55,h:.38,hot:[0,0,0]},{fx:.43,fy:.4,h:.82,hot:[.55,0,0]},{fx:.6,fy:.15,h:.3,hot:[0,0,0]}];
+const sc=NS.get('shotScenes'),sec=$('#scenes'),panes=$$('.pane'),phs=$$('.ph'),sw=$$('.swords span');let cur=-1;
+function scenes(s,t,px,py){const r=sec.getBoundingClientRect(),span=r.height-innerHeight,p=clamp(-r.top/span,0,1)*4,i=Math.min(3,Math.floor(p)),f=p-i,ph=phone();
+  const k=RM?0:ease(clamp((f-.62)/.38,0,1)),a=SC[i],b=SC[Math.min(3,i+1)];
+  if(s){s.view={fx:mix(a.fx,b.fx,k),fy:mix(a.fy,b.fy,k)+(RM?0:(f-.5)*.03),sx:ph?.5:.62,sy:ph?.3:.5,h:mix(a.h,b.h,k)*(ph?1.5:1)*(1+Math.sin(k*Math.PI)*.25)};
+   const pulse=RM?1:.82+.18*Math.sin(t*2.2);s.hot=a.hot.map((x,j)=>mix(x,b.hot[j],k)*pulse);sway(s,t,px,py,(f-.5)*.9+k*.6)}
+  if(i!==cur){cur=i;panes.forEach((e,j)=>e.classList.toggle('on',j===i));$('#sceneNo').textContent='0'+(i+1)}
+  $('#sceneBar').style.transform='scaleX('+(p/4)+')';
+  sw.forEach((e,j)=>{const d=p-j-.5,o=clamp(1-Math.abs(d)*1.9,0,1);e.style.opacity=o;if(o>0)e.style.transform='translate3d('+(-d*16-px*1.2)+'vw,calc(-50% + '+(-d*6)+'vh),0)'});
+  phs.forEach((e,j)=>{const d=p-j-.5,o=clamp(1.15-Math.abs(d)*2.3,0,1);e.style.opacity=o;if(o>0)e.style.transform=RM?'none':'translate3d(0,'+(-d*46)+'vh,0) rotateY('+(-16+px*5)+'deg) rotateX('+(d*10)+'deg)'})}
+if(sc&&sc.gl)sc.update=scenes;else{addEventListener('scroll',()=>scenes(null,0,0,0),{passive:true});scenes(null,0,0,0)}
+// paper band
+const band=(id,vd,vp)=>{const s=NS.get(id);if(s)s.update=(s,t,px,py)=>{const r=s.el.getBoundingClientRect(),rel=clamp((r.top+r.height/2-innerHeight/2)/innerHeight,-1,1),v=phone()?vp:vd;
+  s.view={fx:v[0],fy:v[1]+(RM?0:rel*.035),sx:.5,sy:.5,h:v[2]};const pulse=RM?1:.8+.2*Math.sin(t*2.2+r.left);s.hot=s.el.dataset.hot.split(',').map(x=>x*pulse);sway(s,t,px,py,rel)}};
+band('shotM',[.5,.38,.34],[.5,.38,.4]);band('shotF',[.3,.42,.38],[.3,.42,.44]);
 
 // logo: plays every animation in turn, on repeat
 const seq=[['boot',{hold:.6}],['rep',{reps:2}],['setDone',{}],['rest',{seconds:5}],['save',{}],['scan',{duration:2.4}],['trace',{duration:2.4}],['pulse',{bpm:96,duration:2.5}],['progress',{level:.6}],['celebrate',{}],['sleep',{}]];
@@ -668,10 +386,9 @@ st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();st
 // long list and questions
 const G=[
  ['Training','Programs, suggestions, rest and heart rate',[['Weights that adapt','Each set is suggested from your last lift, your goal and your recovery.'],['Swap anything','Press and hold an exercise to change it, remove it or pick one that fits the day.'],['No repeats','The same exercise never shows up twice in one workout.'],['Programs','Follow one as written, let it adapt, or let Wingman decide. Bring your own from a photo or a paste.'],['Live heart rate','From AirPods Pro or a chest strap, right next to your set.'],['Deloads','An easier week when your body asks for one, not only on a schedule.']]],
- ['Food','Photos, labels, recipes and water',[['Three ways to log','Describe it, photograph the plate, or photograph the label.'],['Recipes from Instagram','Share a reel to Wingman and the recipe in its caption becomes a recipe card.'],['Recipes and a meal plan','Plan the week, fill the gaps with one tap, and get a grocery list.'],['Water and supplements','Quick taps for glasses, and what is in your pre-workout.'],['Apple Health','Meals go to Apple Health, and food from other apps comes in.']]],
+ ['Food','Photos, labels, recipes and water',[['Three ways to log','Describe it, photograph the plate, or photograph the label.'],['Recipes and a meal plan','Plan the week, fill the gaps with one tap, and get a grocery list.'],['Water and supplements','Quick taps for glasses, and what is in your pre-workout.'],['Apple Health','Meals go to Apple Health, and food from other apps comes in.']]],
  ['Body','The figure, recovery and progress',[['The figure','A sculpted 3D body that lights the muscles each exercise works.'],['Recovery by muscle','Sore spots you mark are kept out of tomorrow.'],['Weight and body fat','Trends from a smart scale through Apple Health.'],['Baselines','Your best lifts and how they have moved, in one place.']]],
  ['Your day','Briefing, wind-down, calendar and habits',[['Morning briefing','The weather, your day and your workout before you get up.'],['Evening wind-down','Tomorrow at a glance, with reminders set in one tap.'],['Calendar and Reminders','Training fits around what is already on your day.'],['Habits','Reading, steps, water or anything else, with days off that do not break the run.'],['Ask your Wingman','Ask about your training or your week in plain words.']]],
- ['Friends','Shared workouts, boards and doing a friend\'s workout',[['Share a workout','With a tag for how it went, or keep it to yourself.'],['Do this workout','A friend\'s workout with your own weights, swapped for your gym.'],['Done together','A moment for both of you when a friend finishes your workout.'],['Weekly boards','Effort points with your friends, or with everyone.'],['Find people','By username, from your contacts, or with a follow link.'],['Private to start','Report or block anyone. Health data never goes to Friends.']]],
  ['Extras','Runs, swims, stamps and the Lock Screen',[['Runs, walks, hikes and rides','Big buttons while you move, then a glowing map of the route.'],['Swims','Pool lengths and strokes from your Apple Watch, or logged by hand.'],['Stamps','Lots of them. Some silly, some hard, many hidden.'],['Widgets and Live Activities','Your rest timer and your day on the Lock Screen.'],['Siri and Shortcuts','"Log a glass of water." "Start my workout."']]]];
 $('#groups').innerHTML=G.map((g,i)=>'<details'+(i===0?' open':'')+'><summary><span><b>'+g[0]+'</b><small>'+g[1]+'</small></span><span class="pm">+</span></summary><div class="items">'+g[2].map(x=>'<div><b>'+x[0]+'</b>'+x[1]+'</div>').join('')+'</div></details>').join('');
 const F=[
@@ -682,27 +399,6 @@ const F=[
  ['What does the AI cost?','Simple questions run on your iPhone for free. Bigger jobs, like reading a food photo or importing a program, use AI credits. Prices come with the launch.'],
  ['When can I get it?','It is being built now for iPhone. This page will say when it is ready.']];
 $('#faqs').innerHTML=F.map((f,i)=>'<details'+(i===0?' open':'')+'><summary><span><b>'+f[0]+'</b></span><span class="pm">+</span></summary><p>'+f[1]+'</p></details>').join('');
-
-// "See what you worked": the progress page's neon body, with lights racing along its lines
-{const NL={m:[[[682,227],[677,243],[661,247],[643,247],[615,241],[597,240],[570,226],[568,222],[551,215],[531,203],[528,193],[533,174],[518,172],[509,169],[494,153],[472,142],[472,121],[478,113],[484,112],[515,112],[525,107],[524,100],[516,94],[518,91],[510,86],[510,75],[500,73],[479,63],[482,56],[494,51],[509,48],[530,49],[562,67],[577,67]],[[781,121],[777,124],[777,131],[762,140],[762,158],[747,162],[734,171],[738,200],[732,203],[711,203],[708,205]],[[707,108],[702,102],[692,99],[682,86],[686,79],[702,69],[701,63],[683,65],[655,73],[662,87],[680,86]],[[417,239],[438,214],[436,206],[458,183],[458,170],[464,164],[464,160],[452,159],[439,164]],[[268,260],[271,255],[280,251],[400,223],[427,210],[433,209]],[[786,49],[793,51],[807,60],[808,72],[790,84],[765,82],[756,86],[744,89],[741,97],[728,105],[728,115]],[[774,596],[778,584],[778,570],[774,566],[766,565],[771,563],[762,549],[734,520],[734,506],[738,504],[738,483],[729,465],[717,450],[707,441],[705,437],[698,433],[658,427],[619,411],[577,403],[567,398],[565,392],[574,387],[560,383],[562,373],[557,369],[555,363],[568,355]],[[671,354],[677,351],[665,347],[665,344],[658,341],[638,334],[628,326],[624,326],[618,330],[618,340],[606,339],[580,340],[548,347],[546,350],[554,354],[574,355],[573,361]],[[448,427],[442,429],[417,428],[396,425],[385,427],[369,424],[359,419],[356,415],[315,398],[286,376]],[[768,357],[760,384],[744,395],[732,388],[713,370],[695,363],[688,355],[679,352]],[[793,286],[732,272],[701,272],[692,266],[643,252],[640,247]],[[527,598],[484,596],[454,591],[439,592],[412,585],[385,581],[371,566],[363,555],[350,529],[348,517],[293,483],[268,460],[268,453],[262,447],[251,444],[275,402],[278,391],[278,372],[272,371],[262,371]],[[185,274],[174,278],[153,296],[143,300],[125,322],[122,336],[125,372],[113,376],[103,382],[85,415],[83,424],[86,426],[88,445],[80,449],[74,478],[71,499],[74,513]],[[101,488],[100,496],[94,499],[91,505],[73,516],[74,536],[65,541],[64,555],[73,561],[77,594],[91,632],[118,664],[126,681],[137,685],[143,693]],[[884,444],[884,442],[891,438],[891,435],[888,423],[882,415],[854,386],[835,383],[844,378],[847,363],[847,346],[842,331],[829,321],[808,294],[795,286],[796,283],[781,276]],[[314,760],[299,755],[277,737],[234,719],[223,702],[208,658],[208,650],[202,645],[201,639]],[[208,647],[214,605],[213,580],[202,551],[198,548],[199,517],[195,515]],[[902,465],[909,464],[914,467],[927,485],[924,497],[911,512],[911,515],[900,520],[900,523],[909,525],[906,532],[874,549],[860,552],[841,549],[832,541]],[[312,819],[304,815],[292,817],[283,814],[281,809],[271,800],[266,783],[272,778],[275,777],[283,779],[290,786],[293,795],[302,802],[315,809],[332,810],[338,805],[327,797]],[[129,684],[128,688],[140,708],[141,722],[159,736],[159,759],[165,775],[164,791],[171,796]],[[435,654],[390,651],[379,647],[374,647],[359,640],[351,640],[345,635],[347,629],[359,626],[362,613],[379,593],[385,582]],[[713,484],[707,499],[713,507],[713,517],[707,529],[726,554],[729,561],[728,580]],[[564,645],[464,639],[426,638],[391,634]],[[933,939],[935,898],[929,895],[927,890],[923,834],[900,785],[900,779],[869,730],[860,727],[850,711],[850,706],[839,693],[833,690],[824,680],[823,670],[807,636],[801,634],[780,601],[772,599],[771,596],[762,594],[762,591]],[[551,707],[568,713],[577,719],[610,732],[632,751],[631,778],[621,819],[616,823],[609,844],[600,855],[597,866],[583,878],[574,901],[573,916],[564,933],[551,941]],[[359,692],[348,697],[350,699],[332,707],[311,711],[305,722],[310,745],[317,754],[317,759],[312,763],[314,774],[327,792],[327,797],[317,800],[320,805]],[[726,643],[676,647],[667,650],[652,650],[643,648],[568,646],[546,629],[546,625]],[[305,842],[308,845],[321,915],[333,944]],[[693,911],[695,908],[652,866],[635,839],[632,837],[629,839],[625,834],[616,831]],[[409,687],[427,688],[435,690],[448,691],[451,693],[528,704],[567,718],[574,717],[576,719],[573,719]],[[626,722],[534,695],[478,685]]],f:[[[343,705],[361,697],[382,693],[403,691],[424,692],[445,693],[466,695],[487,698],[508,701],[529,705],[550,711],[571,719],[592,724],[613,733],[621,743],[634,752],[640,762],[631,772],[628,782],[630,792],[625,802],[622,812],[619,823],[615,833],[609,843],[603,853],[595,863],[588,873],[583,883],[580,893],[576,903],[574,913],[562,922],[567,932],[565,942],[561,952],[549,961],[543,969]],[[438,205],[420,215],[409,225],[388,227],[367,234],[369,243],[379,254],[390,264],[399,274],[408,284],[417,294],[426,305],[435,315],[445,325],[463,334],[484,342],[505,347],[526,350],[547,350],[564,345],[582,341],[603,339],[624,342],[645,345],[666,349],[687,353],[708,359],[717,369],[726,379],[738,390],[756,398],[774,408],[775,417],[789,427],[801,434]],[[193,545],[198,555],[202,565],[207,575],[211,585],[208,595],[208,605],[208,616],[205,626],[204,636],[205,646],[204,656],[207,666],[210,677],[216,687],[219,697],[222,707],[231,717],[249,727],[270,735],[277,741],[292,751],[303,761],[310,771],[316,781],[324,791],[331,802],[327,810],[306,806],[291,796],[285,786],[271,777],[265,767],[265,765]],[[174,521],[186,511],[198,503],[214,494],[225,484],[231,474],[237,464],[243,453],[250,443],[253,433],[259,423],[276,416],[297,408],[312,398],[324,388],[333,378],[339,368],[348,358],[352,347],[357,337],[357,327],[355,317],[352,307],[349,297],[345,286],[340,276],[333,266],[324,256],[309,249],[321,241],[342,237],[363,235],[363,235]],[[741,485],[735,496],[735,506],[736,516],[744,526],[754,536],[763,547],[772,556],[781,566],[783,576],[781,586],[778,597],[787,606],[793,616],[804,626],[807,636],[816,645],[819,656],[823,666],[829,676],[817,685],[796,693],[781,703],[765,711],[757,722],[747,732],[744,735]],[[504,25],[520,18],[541,12],[562,15],[582,17],[603,22],[616,32],[613,42],[598,47],[577,44],[556,46],[535,49],[517,53],[505,63],[484,62],[477,52],[469,42],[478,33],[498,28],[517,23],[538,25],[559,29],[570,37],[565,42]],[[736,73],[754,76],[772,85],[777,95],[783,105],[774,113],[769,123],[769,133],[766,143],[766,153],[753,161],[736,167],[736,177],[738,188],[744,198],[724,203],[703,207],[711,215],[690,217],[669,214],[652,212]],[[67,494],[66,504],[63,515],[67,525],[67,535],[58,545],[58,555],[60,565],[67,575],[69,585],[72,595],[73,605],[76,616],[81,626],[90,636],[97,646],[105,656],[112,666],[123,677],[133,687],[138,695]],[[841,680],[847,690],[856,700],[865,710],[873,720],[880,730],[886,741],[894,751],[895,761],[901,771],[906,781],[910,791],[916,802],[921,812],[925,822],[934,831],[939,842],[942,852],[943,862],[946,872],[946,874]],[[573,390],[570,399],[591,405],[612,408],[630,416],[651,424],[672,430],[693,432],[708,440],[718,450],[726,460],[733,470],[739,480],[747,491],[748,501],[756,510],[766,520],[784,529],[804,537],[820,543],[820,543]],[[249,449],[264,457],[274,467],[288,477],[295,488],[307,496],[327,502],[337,512],[345,522],[339,532],[352,539],[358,549],[364,560],[372,570],[384,580],[405,584],[426,589],[444,596],[465,601],[466,601]],[[510,88],[511,97],[517,108],[523,116],[541,125],[553,134],[568,143],[552,149],[532,157],[522,163],[502,172],[492,182],[484,193],[486,203],[493,213],[493,223],[487,233],[471,243],[469,243]],[[862,380],[862,389],[873,399],[883,409],[891,419],[903,429],[907,439],[904,448],[913,458],[910,466],[897,461],[876,453],[855,450],[834,448],[816,438],[799,427],[786,417],[780,414]],[[159,275],[168,281],[154,291],[141,301],[129,310],[121,320],[117,331],[115,341],[117,351],[118,361],[118,371],[102,379],[94,390],[85,400],[81,410],[78,420],[66,430],[66,430]],[[679,267],[700,271],[721,273],[742,274],[763,279],[784,283],[805,290],[816,300],[825,310],[834,320],[846,331],[850,341],[852,351],[852,361],[847,371],[840,382],[840,386]],[[622,252],[643,256],[664,262],[679,270],[688,281],[700,291],[711,301],[721,311],[730,321],[741,331],[750,342],[756,352],[772,359],[780,350],[778,340],[775,336]],[[450,54],[448,64],[469,70],[487,78],[481,89],[465,94],[457,105],[447,113],[439,123],[427,132],[429,142],[442,152],[459,158],[478,163],[490,158]],[[444,475],[465,472],[486,470],[507,467],[528,464],[549,464],[570,462],[591,461],[612,461],[627,461],[648,461],[669,461],[690,462],[711,465],[721,470]],[[606,249],[625,255],[639,265],[648,275],[657,286],[663,296],[667,306],[670,316],[672,326],[666,336],[648,338],[633,328],[619,334],[622,340]],[[925,466],[930,472],[930,482],[934,492],[927,502],[918,512],[918,523],[912,533],[894,542],[874,550],[853,550],[835,542],[816,536],[804,536]],[[508,608],[525,616],[543,626],[556,636],[568,646],[589,648],[610,648],[631,649],[652,647],[673,646],[694,645],[715,644],[736,642],[742,642]],[[105,669],[111,679],[117,689],[126,698],[133,708],[135,718],[142,728],[154,738],[154,748],[154,758],[156,768],[162,778],[163,786]],[[318,837],[307,842],[304,852],[306,863],[309,873],[312,883],[313,893],[316,903],[318,914],[322,924],[328,934],[330,944],[330,945]],[[159,778],[159,788],[168,797],[186,805],[198,815],[208,825],[226,830],[247,834],[268,836],[289,838],[310,835],[328,839],[328,839]],[[616,46],[637,48],[657,44],[678,44],[699,49],[720,57],[729,67],[739,77],[742,87],[754,96],[762,104],[753,110]],[[621,820],[634,828],[640,839],[646,849],[651,859],[658,869],[667,879],[678,890],[693,899],[703,909],[715,919],[718,927]],[[715,483],[714,493],[715,504],[717,514],[712,524],[711,534],[718,544],[729,554],[732,564],[732,574],[730,584],[730,591]],[[351,628],[372,631],[393,634],[414,637],[435,638],[456,640],[477,640],[498,640],[519,642],[540,644],[561,645],[565,645]],[[291,717],[303,708],[306,698],[309,688],[312,677],[315,667],[321,657],[324,647],[334,637],[339,626],[342,622]],[[925,825],[927,835],[930,845],[931,855],[933,866],[934,876],[931,886],[931,896],[930,906],[931,915]]]};
-if(!RM)$$('canvas[data-neon]').forEach((cvn,ci)=>{const cx=cvn.getContext('2d'),L=NL[cvn.dataset.neon];let vis=false,w=0,h=0;
- // each line as evenly spaced points, so a light moves at a steady speed
- const P=L.map(l=>{const o=[];for(let i=0;i<l.length-1;i++){const a=l[i],b=l[i+1],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],(b[1]-a[1])*2.05)/6));for(let k=0;k<n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])}o.push(l[l.length-1]);return o});
- const fit=()=>{const r=cvn.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=cvn.width=Math.round(r.width*d);h=cvn.height=Math.round(r.height*d)};
- new ResizeObserver(fit).observe(cvn);fit();
- new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cvn);
- const draw=now=>{requestAnimationFrame(draw);if(!vis||!w)return;cx.clearRect(0,0,w,h);const t=now/1000+ci*.7;cx.lineCap='round';cx.lineJoin='round';
-  P.forEach((p,i)=>{const lap=1.5+(i%5)*.22,turn=((t/lap+i*.37)%1)*1.9,tail=.3;if(turn>1+tail)return;
-   const a=Math.max(0,turn-tail),b=Math.min(1,turn),i0=Math.floor(a*(p.length-1)),i1=Math.ceil(b*(p.length-1));if(i1<=i0)return;
-   const fade=Math.sin(Math.min(1,turn/(1+tail))*Math.PI);
-   for(const[lw,col,blur]of[[w*.016,'rgba(224,75,198,'+(.5*fade)+')',w*.03],[w*.006,'rgba(255,235,250,'+fade+')',w*.012]]){
-    cx.beginPath();cx.moveTo(p[i0][0]/1000*w,p[i0][1]/1000*h);for(let k=i0+1;k<=i1;k++)cx.lineTo(p[k][0]/1000*w,p[k][1]/1000*h);
-    cx.lineWidth=lw;cx.strokeStyle=col;cx.shadowColor='rgba(224,75,198,.9)';cx.shadowBlur=blur;cx.stroke()}});};
- requestAnimationFrame(draw)})}
-
-// the neon figures drift against the scroll
-{const np=$('#neonPair');if(np&&!RM){let q=false;const go=()=>{q=false;const r=np.getBoundingClientRect(),c=(r.top+r.height/2-innerHeight/2)/innerHeight;np.style.transform='translateY('+(c*-70).toFixed(1)+'px)'};
- addEventListener('scroll',()=>{if(!q){q=true;requestAnimationFrame(go)}},{passive:true});go()}}
 
 // reveal on scroll, nav hairline, closing mark
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
