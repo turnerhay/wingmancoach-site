@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /u/
+
+Sitemap: https://wingmancoach.net/sitemap.xml

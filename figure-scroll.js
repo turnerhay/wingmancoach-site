@@ -215,7 +215,7 @@ function start(buf){
   let dirty=true;addEventListener('resize',size);size();
 
   // ---------- where the figure is: slots in the page ----------
-  const stage=$('.hero .stage'),story=$('#story'),sSlot=$('#slotStory'),cSlot=$('#slotClose'),panes=$$('#story .pane'),marks=$$('#story .rail i'),fillEl=$('#story .rail b');
+  const stage=$('.hero .stage'),story=$('#story'),sSlot=$('#slotStory'),cSlot=$('#slotClose'),panes=$$('#story .lpane'),marks=$$('#story .rail i'),fillEl=$('#story .rail b');
   const awayOut=$('#awayOut'),awayIn=$('#awayIn'),chip=$('#chip');
   const mob=()=>W<760;
   const boxOf=(el,dx)=>{const r=el.getBoundingClientRect();return{cx:r.left+r.width*(dx==null?.5:dx),cy:r.top+r.height/2,h:r.height}};
@@ -251,7 +251,7 @@ function start(buf){
     return{box:{cx:W+b.h*.4,cy:b.cy,h:b.h},pose:poseAt(MV.walk,scrollY/220*.55),yaw:-80*D,glow:glowOf({12:.5,13:.5,14:.6}),op:1,bar:null}}
   function closeState(now){const b=closeBox();if(!b)return{box:{cx:W*1.3,cy:H/2,h:H*.7},pose:stand,yaw:0,glow:glowOf({}),op:0,bar:null};
     const t=(now-t0)/1000;return{box:b,pose:cheer,yaw:RM?-.35:-.35+Math.sin(t*.5)*.25,glow:glowOf({2:.9,3:.7,4:.6,7:.6,12:.7,11:.5,14:.5}),op:1,bar:null}}
-  const SL=[{el:stage,f:heroState},{el:sSlot,f:storyState},{el:awayOut,f:awayOutState},{el:awayIn,f:awayInState},{el:cSlot,f:closeState}];
+  const SL=[{el:awayIn,f:awayOutState},{el:sSlot,f:storyState},{el:awayOut,f:awayOutState}];
   const anchorY=el=>{const r=el.getBoundingClientRect();return r.top+r.height/2};
   const angDiff=(a,b)=>{let d=(b-a)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;return d};
 
