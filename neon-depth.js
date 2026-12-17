@@ -63,9 +63,11 @@ function make(el){
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));return t};
  let left=3;
- ['line','aux','reg'].forEach((n,i)=>{const t=tex(i),im=new Image();im.onload=()=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);
+ // The three drawings load when the figure is about a screen away, so figures further down don't slow the first view.
+ const load=()=>['line','aux','reg'].forEach((n,i)=>{const t=tex(i),im=new Image();im.onload=()=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);
    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);if(!--left){s.ready=true;el.classList.add('ready')}};
   im.onerror=()=>{el.classList.add('nogl');still(s)};im.src='assets/'+n+'-'+key+'.webp'});
+ const near=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){near.disconnect();load()}},{rootMargin:'100% 0px'});near.observe(el);
  s.litTex=tex(3);s.lit=document.createElement('canvas');s.lx=s.lit.getContext('2d');
  gl.uniform1i(s.U.uLine,0);gl.uniform1i(s.U.uAux,1);gl.uniform1i(s.U.uReg,2);gl.uniform1i(s.U.uLit,3);
  gl.uniform2f(s.U.uTexel,4/fig.w*1.5,4/fig.h*1.5);
