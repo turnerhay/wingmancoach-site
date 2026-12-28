@@ -414,7 +414,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 20px}footer .legal a{color:var
   <div class="wrap g12 feat rv">
     <div class="txt"><p class="idx">06</p>
       <h3>Share your journey however you choose.<br><span>Or don’t.</span></h3>
-      <p class="lede">Share a workout with friends, keep it all to yourself, or anything in between. Your health data stays on your iPhone and in your own iCloud.</p></div>
+      <p class="lede">Share a workout with friends, keep it all to yourself, or anything in between. Friends never see your health data.</p></div>
     <div class="ph2"><img src="assets/app/friends-profile.webp" alt="A friend’s profile with the workouts they chose to share" loading="lazy" decoding="async"></div>
   </div>
   <div class="wrap g12 feat rv flip">
@@ -456,11 +456,11 @@ footer .legal{display:flex;flex-wrap:wrap;gap:6px 20px}footer .legal a{color:var
 </div></section>
 
 <section class="paper priv"><div class="wrap g12 rv">
-  <p class="big">Your health data stays on your phone.<br><span>And in your own iCloud.</span></p>
+  <p class="big">Your logs live on your phone.<br><span>And in your own iCloud.</span></p>
   <div class="facts">
     <div><b>Private by default</b>No ads, and nothing sold. Your workouts and meals sync through your private iCloud.</div>
     <div><b>Free when it's simple</b>Everyday questions run on your iPhone's own AI. Bigger jobs, like scanning a food photo, use AI credits.</div>
-    <div><b>Only what's needed leaves</b>When a photo is scanned, just that photo goes out, for that one scan.</div>
+    <div><b>Only what's needed leaves</b>A food photo goes out on its own, for that one scan. Before Claude reads your logs the first time, Wingman shows you what will go and asks.</div>
   </div>
 </div></section>
 
@@ -564,7 +564,7 @@ const G=[
  ['Extras','Runs, swims, stamps and the Lock Screen',[['Runs, walks, hikes and rides','Big buttons while you move, then a glowing map of the route.'],['Swims','Pool lengths and strokes from your Apple Watch, or logged by hand.'],['Stamps','Lots of them. Some silly, some hard, many hidden.'],['Widgets and Live Activities','Your rest timer and your day on the Lock Screen.'],['Siri and Shortcuts','"Log a glass of water." "Start my workout."']]]];
 $('#groups').innerHTML=G.map((g,i)=>'<details'+(i===0?' open':'')+'><summary><span><b>'+g[0]+'</b><small>'+g[1]+'</small></span><span class="pm">+</span></summary><div class="items">'+g[2].map(x=>'<div><b>'+x[0]+'</b>'+x[1]+'</div>').join('')+'</div></details>').join('');
 const F=[
- ['Do I need an Apple Watch?','No. Wingman reads Apple Health from whatever you already have, or nothing at all. A Watch app comes later.'],
+ ['Do I need an Apple Watch?','No. Wingman reads Apple Health from whatever you already have, or nothing at all. If you have a Watch, there is an app for it too.'],
  ['Can I use it only for workouts?','Yes. Every part can be switched off: use it just to train, just to log food, or just to plan your day.'],
  ['Will it push me too hard?','Every suggestion is checked before you see it, so weights, sets and reps always make sense, and sleep and soreness come first. Anything you type wins over a suggestion.'],
  ['Can I bring my old workouts?','Yes. Import your history from another app\'s export file, and Wingman starts from where you left off.'],
